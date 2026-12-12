@@ -352,114 +352,116 @@ export default function RealisticCandleFlame({
         ctx.save();
         ctx.globalCompositeOperation = "lighter";
 
-        // Layer A: Broad soft warm atmospheric candlelight glow
+        // Layer A: Tight, clean photographic golden corona (zero muddy wide fog!)
         const auraR = Math.max(
           4,
-          52 * flameScale * Math.min(1.12, easeInt) * lumFlicker
+          28 * flameScale * Math.min(1.08, easeInt) * lumFlicker
         );
         const aura = ctx.createRadialGradient(
-          baseX + swayX * 0.22,
+          baseX + swayX * 0.2,
           centerY,
           1,
-          baseX + swayX * 0.15,
+          baseX + swayX * 0.14,
           centerY,
           auraR
         );
         aura.addColorStop(
           0,
-          `rgba(255, 206, 118, ${(0.34 * st.intensity * lumFlicker).toFixed(3)})`
+          `rgba(255, 214, 128, ${(0.2 * st.intensity * lumFlicker).toFixed(3)})`
         );
         aura.addColorStop(
-          0.32,
-          `rgba(255, 148, 44, ${(0.16 * st.intensity * lumFlicker).toFixed(3)})`
+          0.42,
+          `rgba(255, 152, 42, ${(0.075 * st.intensity * lumFlicker).toFixed(3)})`
         );
         aura.addColorStop(
-          0.68,
-          `rgba(224, 96, 18, ${(0.045 * st.intensity).toFixed(3)})`
+          0.78,
+          `rgba(224, 96, 18, ${(0.015 * st.intensity).toFixed(3)})`
         );
         aura.addColorStop(1, "rgba(200, 70, 0, 0)");
         ctx.fillStyle = aura;
         ctx.beginPath();
-        ctx.arc(baseX + swayX * 0.15, centerY, auraR, 0, Math.PI * 2);
+        ctx.arc(baseX + swayX * 0.14, centerY, auraR, 0, Math.PI * 2);
         ctx.fill();
 
-        // Layer B: Soft outer golden-orange halo envelope (zero software blur!)
-        const softHaloR = Math.max(3, flameH * 0.72);
+        // Layer B: Tight inner luminance rim hugging the teardrop silhouette
+        const softHaloR = Math.max(3, flameH * 0.52);
         const softHalo = ctx.createRadialGradient(
-          baseX + swayX * 0.25,
+          baseX + swayX * 0.22,
           wickTipY - flameH * 0.44,
           1,
-          baseX + swayX * 0.2,
+          baseX + swayX * 0.18,
           wickTipY - flameH * 0.46,
           softHaloR
         );
         softHalo.addColorStop(
           0,
-          `rgba(255, 205, 96, ${(0.48 * st.intensity).toFixed(3)})`
+          `rgba(255, 212, 108, ${(0.26 * st.intensity).toFixed(3)})`
         );
         softHalo.addColorStop(
-          0.52,
-          `rgba(255, 138, 28, ${(0.2 * st.intensity).toFixed(3)})`
+          0.55,
+          `rgba(255, 140, 28, ${(0.08 * st.intensity).toFixed(3)})`
         );
         softHalo.addColorStop(1, "rgba(255, 95, 12, 0)");
         ctx.fillStyle = softHalo;
         ctx.beginPath();
         ctx.ellipse(
-          baseX + swayX * 0.22,
+          baseX + swayX * 0.2,
           wickTipY - flameH * 0.45,
-          flameW * 1.45,
-          flameH * 0.78,
-          swayX * 0.018,
+          flameW * 0.96,
+          flameH * 0.56,
+          swayX * 0.016,
           0,
           Math.PI * 2
         );
         ctx.fill();
 
-        // Layer C: Primary outer golden-amber flame plume
+        // Layer C: Crisp, sharp-edged golden-amber flame teardrop
+        ctx.globalCompositeOperation = "source-over";
         traceFlamePath(
           ctx,
           baseX,
-          wickTipY + 0.5,
-          flameW,
+          wickTipY + 0.4,
+          flameW * 0.94,
           flameH,
           swayX,
           bellyShiftX
         );
         const outerGrad = ctx.createLinearGradient(
           baseX,
-          wickTipY + 2,
+          wickTipY + 1,
           baseX + swayX,
           wickTipY - flameH
         );
         outerGrad.addColorStop(
           0,
-          `rgba(255, 178, 66, ${(0.35 * st.intensity).toFixed(3)})`
+          `rgba(255, 178, 66, ${(0.45 * st.intensity).toFixed(3)})`
         );
         outerGrad.addColorStop(
           0.22,
-          `rgba(255, 224, 128, ${(0.92 * st.intensity).toFixed(3)})`
+          `rgba(255, 232, 146, ${(0.97 * st.intensity).toFixed(3)})`
         );
         outerGrad.addColorStop(
-          0.62,
-          `rgba(255, 182, 54, ${(0.94 * st.intensity).toFixed(3)})`
+          0.6,
+          `rgba(255, 186, 56, ${(0.98 * st.intensity).toFixed(3)})`
         );
         outerGrad.addColorStop(
-          0.88,
-          `rgba(255, 118, 22, ${(0.68 * st.intensity).toFixed(3)})`
+          0.86,
+          `rgba(255, 124, 24, ${(0.88 * st.intensity).toFixed(3)})`
         );
         outerGrad.addColorStop(
           1,
-          `rgba(255, 86, 10, ${(0.06 * st.intensity).toFixed(3)})`
+          `rgba(255, 88, 12, ${(0.22 * st.intensity).toFixed(3)})`
         );
         ctx.fillStyle = outerGrad;
         ctx.fill();
 
-        // Layer D: Incandescent white-hot inner flame core
+        // Layer D: Razor-bright incandescent white-hot inner flame core
+        ctx.globalCompositeOperation = "lighter";
         traceFlamePath(
           ctx,
           baseX + swayX * 0.08,
-          wickTipY - flameH * 0.08,
-          flameW * 0.58,
+          wickTipY - flameH * 0.09,
+          flameW * 0.56,
           flameH * 0.72,
           swayX * 0.72,
           bellyShiftX * 0.65
@@ -468,55 +470,55 @@ export default function RealisticCandleFlame({
           baseX,
           wickTipY - flameH * 0.06,
           baseX + swayX * 0.72,
-          wickTipY - flameH * 0.8
+          wickTipY - flameH * 0.82
         );
         coreGrad.addColorStop(
           0,
-          `rgba(255, 244, 198, ${(0.55 * st.intensity).toFixed(3)})`
+          `rgba(255, 248, 212, ${(0.65 * st.intensity).toFixed(3)})`
         );
         coreGrad.addColorStop(
-          0.32,
-          `rgba(255, 254, 245, ${(0.98 * st.intensity).toFixed(3)})`
+          0.3,
+          `rgba(255, 255, 252, ${(1.0 * st.intensity).toFixed(3)})`
         );
         coreGrad.addColorStop(
-          0.75,
-          `rgba(255, 246, 204, ${(0.88 * st.intensity).toFixed(3)})`
+          0.74,
+          `rgba(255, 248, 212, ${(0.94 * st.intensity).toFixed(3)})`
         );
         coreGrad.addColorStop(
           1,
-          `rgba(255, 212, 112, ${(0.1 * st.intensity).toFixed(3)})`
+          `rgba(255, 218, 122, ${(0.18 * st.intensity).toFixed(3)})`
         );
         ctx.fillStyle = coreGrad;
         ctx.fill();
 
-        // Layer E: Translucent cobalt-blue combustion cup at the flame base
-        const blueH = Math.max(2, flameH * 0.25);
-        const blueW = Math.max(2, flameW * 0.78);
+        // Layer E: Crisp delicate cobalt-blue combustion cup hugging the base
+        const blueH = Math.max(2, flameH * 0.21);
+        const blueW = Math.max(2, flameW * 0.66);
         const blueGrad = ctx.createRadialGradient(
           baseX,
           wickTipY + 1,
-          blueW * 0.12,
+          blueW * 0.14,
           baseX,
-          wickTipY - blueH * 0.2,
-          blueW * 0.95
+          wickTipY - blueH * 0.18,
+          blueW * 0.88
         );
         blueGrad.addColorStop(0, "rgba(30, 88, 220, 0)");
         blueGrad.addColorStop(
-          0.45,
-          `rgba(64, 146, 255, ${(0.56 * st.intensity).toFixed(3)})`
+          0.48,
+          `rgba(56, 138, 255, ${(0.44 * st.intensity).toFixed(3)})`
         );
         blueGrad.addColorStop(
-          0.78,
-          `rgba(112, 186, 255, ${(0.3 * st.intensity).toFixed(3)})`
+          0.8,
+          `rgba(104, 178, 255, ${(0.22 * st.intensity).toFixed(3)})`
         );
         blueGrad.addColorStop(1, "rgba(80, 160, 255, 0)");
         ctx.fillStyle = blueGrad;
         ctx.beginPath();
         ctx.ellipse(
           baseX + swayX * 0.04,
-          wickTipY - blueH * 0.15,
-          blueW * 0.72,
-          blueH * 0.65,
+          wickTipY - blueH * 0.14,
+          blueW * 0.66,
+          blueH * 0.56,
           0,
           0,
           Math.PI * 2
@@ -598,7 +600,7 @@ export default function RealisticCandleFlame({
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="pointer-events-none block h-[152px] w-[116px]"
+      className="pointer-events-none block h-[152px] w-[116px] mix-blend-screen"
     />
   );
 }

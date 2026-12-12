@@ -39,22 +39,65 @@ function buildGoogleCalendarUrl() {
 }
 
 /**
- * Wide Square Luxury Editorial Christmas Invitation Card:
- * - Seamless 1:1 (1024x1024) midnight-blue velvet & silver artwork with zero overlaps
- * - Clean unlit candle base (invitation-card-unlit.jpg) that ignites realistically
- *   from exact black wicks on hover/tap with subtle color reveal
- * - Horizontal 5-column editorial date/time/venue band bounded by twin silver hairlines
+ * Responsive Luxury Editorial Christmas Invitation Card:
+ * - Native aspect-locked artwork per device with ZERO cropping or overlaps:
+ *     Mobile  (<640px):  818x1024 portrait  (invitation-mobile-unlit.jpg)
+ *     Tablet  (640-1023): 1024x1024 square  (invitation-tablet-unlit.jpg)
+ *     Desktop (>=1024px): 1024x724 landscape (invitation-desktop-unlit.jpg)
+ * - Crisp, haze-free live candle flames anchored to exact black wicks on every device
+ * - Hero-style brushed silver "Salvator Mundi" logo + horizontal 5-column editorial strip
  */
+type DeviceVariant = "mobile" | "tablet" | "desktop";
+
+const WICK_ANCHORS: Record<
+  DeviceVariant,
+  {
+    lower: { top: string; right: string; scale: number };
+    upper: { top: string; right: string; scale: number };
+  }
+> = {
+  mobile: {
+    lower: { top: "69.55%", right: "19.01%", scale: 0.56 },
+    upper: { top: "54.7%", right: "8.41%", scale: 0.62 },
+  },
+  tablet: {
+    lower: { top: "69.45%", right: "18.91%", scale: 0.84 },
+    upper: { top: "54.6%", right: "10.57%", scale: 0.9 },
+  },
+  desktop: {
+    lower: { top: "66.0%", right: "15.12%", scale: 0.84 },
+    upper: { top: "49.65%", right: "8.50%", scale: 0.9 },
+  },
+};
+
 export default function InvitationScroll({
   onOpenRsvp,
   rsvpGuestName,
 }: InvitationScrollProps) {
   const [statusMessage, setStatusMessage] = useState("");
   const [isCardHovered, setIsCardHovered] = useState(false);
+  const [device, setDevice] = useState<DeviceVariant>("desktop");
 
   const breezeRef = useRef(0);
   const breezeRafRef = useRef(0);
   const lastPointerXRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    const mqDesktop = window.matchMedia("(min-width: 1024px)");
+    const mqTablet = window.matchMedia("(min-width: 640px)");
+    const updateDevice = () => {
+      if (mqDesktop.matches) setDevice("desktop");
+      else if (mqTablet.matches) setDevice("tablet");
+      else setDevice("mobile");
+    };
+    updateDevice();
+    mqDesktop.addEventListener("change", updateDevice);
+    mqTablet.addEventListener("change", updateDevice);
+    return () => {
+      mqDesktop.removeEventListener("change", updateDevice);
+      mqTablet.removeEventListener("change", updateDevice);
+    };
+  }, []);
 
   useEffect(() => {
     return () => {
@@ -120,12 +163,14 @@ export default function InvitationScroll({
     }
   };
 
+  const anchors = WICK_ANCHORS[device];
+
   return (
     <section
       id="invitation"
-      className="scroll-mt-20 relative mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24"
+      className="scroll-mt-20 relative mx-auto max-w-6xl px-3.5 py-14 sm:px-6 sm:py-22"
     >
-      {/* Wide 1:1 Square Editorial Luxury Invitation Card — Single Intact 1024x1024 Artwork */}
+      {/* Native Per-Device Aspect-Locked Editorial Invitation Card */}
       <motion.article
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -135,43 +180,74 @@ export default function InvitationScroll({
         onMouseLeave={handleCardPointerLeave}
         onTouchStart={() => setIsCardHovered(true)}
         onPointerMove={handleCardPointerMove}
-        className={`relative mx-auto w-full max-w-[900px] sm:aspect-square overflow-hidden rounded-2xl border bg-[#0e192a] transition-all duration-700 ${
+        className={`relative mx-auto w-full max-w-[440px] aspect-[818/1024] sm:max-w-[740px] sm:aspect-square lg:max-w-[980px] lg:aspect-[1024/724] overflow-hidden rounded-2xl border bg-[#0e192a] transition-all duration-700 ${
           isCardHovered
-            ? "border-[#dceaf6]/50 shadow-[0_34px_95px_rgba(2,6,16,0.96),0_0_45px_rgba(252,214,132,0.16)]"
+            ? "border-[#dceaf6]/50 shadow-[0_34px_95px_rgba(2,6,16,0.96),0_0_40px_rgba(252,214,132,0.12)]"
             : "border-[#c6d7e6]/25 shadow-[0_30px_86px_rgba(2,6,16,0.92)]"
         }`}
       >
-        {/* Single 100% Seamless Intact 1024x1024 Artwork (Exact Wick Alignment on Both Candles) */}
+        {/* Seamless Responsive Per-Device Unlit Artworks (Mobile 4:5 | Tablet 1:1 | Desktop 4:3) */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
         >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/images/invitation-card-unlit.jpg?v=square1024"
-            alt=""
-            draggable={false}
-            className={`h-full w-full object-cover sm:object-fill transition-all duration-700 ${
-              isCardHovered
-                ? "brightness-[1.1] saturate-[1.35] contrast-[1.04]"
-                : "brightness-[0.74] saturate-[0.74] contrast-[1.02]"
-            }`}
-          />
+          <picture className="block h-full w-full">
+            <source
+              media="(min-width: 1024px)"
+              srcSet="/images/invitation-desktop-unlit.jpg"
+            />
+            <source
+              media="(min-width: 640px)"
+              srcSet="/images/invitation-tablet-unlit.jpg"
+            />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/invitation-mobile-unlit.jpg"
+              alt=""
+              draggable={false}
+              className={`h-full w-full object-fill transition-all duration-700 ${
+                isCardHovered
+                  ? "brightness-[1.08] saturate-[1.3] contrast-[1.04]"
+                  : "brightness-[0.76] saturate-[0.76] contrast-[1.02]"
+              }`}
+            />
+          </picture>
 
-          {/* Warm Candlelight Glow Illuminating Both Wax Crowns, Brass Holder & Ribbon on Hover */}
+          {/* Crisp Localized Wax-Crown Micro-Glow Only (Zero Hazy Blur Fog Over Text/Sky!) */}
           <div
-            className={`pointer-events-none absolute right-[2%] bottom-[16%] h-[46%] w-[40%] rounded-full transition-opacity duration-700 ${
-              isCardHovered ? "animate-wax-glow opacity-100" : "opacity-0"
+            className={`pointer-events-none absolute z-10 h-14 w-14 -translate-x-1/2 -translate-y-1/2 rounded-full mix-blend-screen transition-opacity duration-500 ${
+              isCardHovered ? "opacity-90" : "opacity-0"
             }`}
             style={{
+              top: anchors.upper.top,
+              right: anchors.upper.right,
+              transform: "translate(50%, -18%)",
               background:
-                "radial-gradient(ellipse at 65% 58%, rgba(255, 206, 112, 0.36) 0%, rgba(242, 148, 48, 0.14) 48%, transparent 76%)",
-              filter: "blur(16px)",
+                "radial-gradient(circle, rgba(255, 224, 148, 0.42) 0%, rgba(255, 162, 56, 0.14) 48%, transparent 74%)",
+            }}
+          />
+          <div
+            className={`pointer-events-none absolute z-10 h-12 w-12 -translate-x-1/2 -translate-y-1/2 rounded-full mix-blend-screen transition-opacity duration-500 ${
+              isCardHovered ? "opacity-85" : "opacity-0"
+            }`}
+            style={{
+              top: anchors.lower.top,
+              right: anchors.lower.right,
+              transform: "translate(50%, -18%)",
+              background:
+                "radial-gradient(circle, rgba(255, 224, 148, 0.38) 0%, rgba(255, 162, 56, 0.12) 48%, transparent 74%)",
             }}
           />
 
-          {/* Live Physics Candle Flame #1 — Anchored Dead-On Lower Candle Black Wick (x=830.4, y=711 -> right 18.91%, top 69.45%) */}
-          <div className="pointer-events-none absolute top-[69.45%] right-[18.91%] z-20 hidden sm:block translate-x-1/2 -translate-y-[82%] scale-[0.86] md:scale-[0.94] origin-[50%_82%]">
+          {/* Live Crisp Physics Candle Flame #1 — Lower Candle Black Wick */}
+          <div
+            className="pointer-events-none absolute z-20 origin-[50%_82%]"
+            style={{
+              top: anchors.lower.top,
+              right: anchors.lower.right,
+              transform: `translate(50%, -82%) scale(${anchors.lower.scale})`,
+            }}
+          >
             <RealisticCandleFlame
               isLit={isCardHovered}
               seed={11}
@@ -180,13 +256,20 @@ export default function InvitationScroll({
             />
           </div>
 
-          {/* Live Physics Candle Flame #2 — Anchored Dead-On Upper Candle Black Wick (x=915.8, y=559 -> right 10.57%, top 54.6%) */}
-          <div className="pointer-events-none absolute top-[54.6%] right-[10.57%] z-20 hidden sm:block translate-x-1/2 -translate-y-[82%] scale-[0.92] md:scale-[1.02] origin-[50%_82%]">
+          {/* Live Crisp Physics Candle Flame #2 — Upper Candle Black Wick */}
+          <div
+            className="pointer-events-none absolute z-20 origin-[50%_82%]"
+            style={{
+              top: anchors.upper.top,
+              right: anchors.upper.right,
+              transform: `translate(50%, -82%) scale(${anchors.upper.scale})`,
+            }}
+          >
             <RealisticCandleFlame
               isLit={isCardHovered}
               seed={17}
               breezeRef={breezeRef}
-              flameScale={1.04}
+              flameScale={1.02}
             />
           </div>
 
@@ -195,22 +278,22 @@ export default function InvitationScroll({
             className="pointer-events-none absolute inset-0"
             style={{
               background:
-                "radial-gradient(ellipse 56% 52% at 50% 52%, rgba(8, 17, 32, 0.42) 0%, transparent 74%)",
+                "radial-gradient(ellipse 56% 52% at 50% 52%, rgba(8, 17, 32, 0.38) 0%, transparent 74%)",
             }}
           />
         </div>
 
         {/* Clean Horizontal Editorial Invitation Composition Framed Inside the Wide Silver Border */}
-        <div className="relative z-10 flex h-full min-h-[640px] sm:min-h-0 flex-col items-center justify-between px-6 pt-28 pb-12 text-center sm:px-14 sm:pt-[17.5%] sm:pb-[8%]">
+        <div className="relative z-10 flex h-full flex-col items-center justify-between px-6 pt-[19%] pb-[8.5%] text-center sm:px-14 sm:pt-[17.5%] sm:pb-[8%] lg:px-20 lg:pt-[16.5%] lg:pb-[7%]">
           {/* Upper Header: Two-line Eyebrow + Hero-Style Metallic "Salvator Mundi" Logo + Invitation Line */}
           <header className="flex w-full max-w-[640px] flex-col items-center">
-            <p className="font-display text-[9.5px] sm:text-[10.5px] font-medium uppercase leading-[1.65] tracking-[0.3em] sm:tracking-[0.34em] text-[#dceaf6]/90 drop-shadow-[0_2px_8px_rgba(2,8,20,0.95)]">
+            <p className="font-display text-[8px] min-[400px]:text-[9px] sm:text-[10.5px] font-medium uppercase leading-[1.55] sm:leading-[1.65] tracking-[0.24em] sm:tracking-[0.34em] text-[#dceaf6]/90 drop-shadow-[0_2px_8px_rgba(2,8,20,0.95)]">
               Together With Our Community
               <span className="block">In the Spirit of Bethlehem</span>
             </p>
 
             {/* Hero-Style Brushed Silver Calligraphic "Salvator Mundi" Logo */}
-            <h2 className="mt-2 sm:mt-2.5 w-[205px] min-[400px]:w-[235px] sm:w-[255px] md:w-[285px]">
+            <h2 className="mt-1 sm:mt-2 w-[142px] min-[400px]:w-[168px] sm:w-[245px] lg:w-[235px]">
               <span className="sr-only">Salvator Mundi</span>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -223,106 +306,106 @@ export default function InvitationScroll({
               />
             </h2>
 
-            <p className="mt-2 sm:mt-2.5 font-display text-[10px] sm:text-[11.5px] font-medium uppercase tracking-[0.24em] sm:tracking-[0.3em] text-[#eef7fb]/92 drop-shadow-[0_2px_8px_rgba(2,8,20,0.95)]">
+            <p className="mt-1 sm:mt-2 font-display text-[8px] min-[400px]:text-[9px] sm:text-[11.5px] font-medium uppercase tracking-[0.18em] sm:tracking-[0.3em] text-[#eef7fb]/92 drop-shadow-[0_2px_8px_rgba(2,8,20,0.95)]">
               We Invite You to Join Our Christmas Carol Service
             </p>
           </header>
 
           {/* Signature Horizontal Editorial Band (Twin Silver Hairlines + 5 Balanced Columns) */}
-          <div className="my-6 sm:my-0 w-full max-w-[600px] md:max-w-[630px]">
+          <div className="my-1.5 sm:my-0 w-full max-w-[300px] min-[400px]:max-w-[330px] sm:max-w-[580px] lg:max-w-[680px]">
             {/* Top Full-Width Silver Hairline */}
             <div
               aria-hidden="true"
               className="h-px w-full bg-gradient-to-r from-[#c6d7e6]/20 via-[#dceaf6]/75 to-[#c6d7e6]/20"
             />
 
-            {/* Desktop 5-Column Editorial Row (Matches Reference Layout) */}
-            <div className="hidden sm:grid sm:grid-cols-[1.2fr_1px_0.62fr_1px_0.78fr_1px_0.68fr_1px_1.2fr] items-center py-5 text-[#eef7fb] drop-shadow-[0_2px_8px_rgba(2,8,20,0.95)]">
+            {/* Desktop & Tablet 5-Column Editorial Row */}
+            <div className="hidden sm:grid sm:grid-cols-[1.2fr_1px_0.62fr_1px_0.78fr_1px_0.68fr_1px_1.2fr] items-center py-4 lg:py-3.5 text-[#eef7fb] drop-shadow-[0_2px_8px_rgba(2,8,20,0.95)]">
               {/* Col 1: Evening Hour */}
               <div className="px-2 text-center">
-                <p className="font-display text-[10.5px] md:text-[11px] uppercase leading-[1.55] tracking-[0.16em] text-[#e6f1fa]">
+                <p className="font-display text-[10px] lg:text-[11px] uppercase leading-[1.5] tracking-[0.15em] text-[#e6f1fa]">
                   Six O&apos;Clock in the
                   <span className="block">Evening</span>
                 </p>
-                <p className="mt-1 font-body text-[11px] italic text-[#c6d7e6]/80">
+                <p className="mt-0.5 font-body text-[11px] italic text-[#c6d7e6]/80">
                   Doors Open 5:30 PM
                 </p>
               </div>
 
-              <span aria-hidden="true" className="h-12 w-px bg-[#dceaf6]/50" />
+              <span aria-hidden="true" className="h-11 w-px bg-[#dceaf6]/50" />
 
               {/* Col 2: Month */}
-              <div className="px-2 text-center font-display text-lg md:text-[1.3rem] uppercase tracking-[0.14em] text-[#eef7fb]">
+              <div className="px-2 text-center font-display text-lg lg:text-[1.3rem] uppercase tracking-[0.14em] text-[#eef7fb]">
                 Dec
               </div>
 
-              <span aria-hidden="true" className="h-12 w-px bg-[#dceaf6]/50" />
+              <span aria-hidden="true" className="h-11 w-px bg-[#dceaf6]/50" />
 
               {/* Col 3: Weekday + Large Numeral Date */}
               <div className="px-2 text-center">
-                <span className="block font-display text-[11px] uppercase tracking-[0.22em] text-[#dceaf6]/90">
+                <span className="block font-display text-[10.5px] uppercase tracking-[0.22em] text-[#dceaf6]/90">
                   Mon
                 </span>
-                <span className="mt-0.5 block font-display text-[2.35rem] md:text-[2.65rem] font-normal leading-none tracking-[0.04em] text-[#fff8e3]">
+                <span className="mt-0.5 block font-display text-[2.2rem] lg:text-[2.55rem] font-normal leading-none tracking-[0.04em] text-[#fff8e3]">
                   21
                 </span>
               </div>
 
-              <span aria-hidden="true" className="h-12 w-px bg-[#dceaf6]/50" />
+              <span aria-hidden="true" className="h-11 w-px bg-[#dceaf6]/50" />
 
               {/* Col 4: Year */}
-              <div className="px-2 text-center font-display text-lg md:text-[1.3rem] tracking-[0.1em] text-[#eef7fb]">
+              <div className="px-2 text-center font-display text-lg lg:text-[1.3rem] tracking-[0.1em] text-[#eef7fb]">
                 2026
               </div>
 
-              <span aria-hidden="true" className="h-12 w-px bg-[#dceaf6]/50" />
+              <span aria-hidden="true" className="h-11 w-px bg-[#dceaf6]/50" />
 
               {/* Col 5: Sanctuary Venue */}
               <div className="px-2 text-center">
-                <p className="font-display text-[10.5px] md:text-[11px] uppercase leading-[1.55] tracking-[0.16em] text-[#e6f1fa]">
+                <p className="font-display text-[10px] lg:text-[11px] uppercase leading-[1.5] tracking-[0.15em] text-[#e6f1fa]">
                   Grand Sanctuary
                   <span className="block">Hall</span>
                 </p>
-                <p className="mt-1 font-body text-[11px] italic text-[#c6d7e6]/80">
+                <p className="mt-0.5 font-body text-[11px] italic text-[#c6d7e6]/80">
                   Royal Midnight Vigil
                 </p>
               </div>
             </div>
 
             {/* Mobile Clean Two-Tier Editorial Band (< 640px) */}
-            <div className="flex flex-col items-center gap-4 py-5 sm:hidden text-[#eef7fb] drop-shadow-[0_2px_8px_rgba(2,8,20,0.95)]">
-              <div className="grid w-full max-w-[260px] grid-cols-[1fr_1px_1.15fr_1px_1fr] items-center">
-                <span className="font-display text-base uppercase tracking-[0.14em]">
+            <div className="flex flex-col items-center gap-2 py-2.5 sm:hidden text-[#eef7fb] drop-shadow-[0_2px_8px_rgba(2,8,20,0.95)]">
+              <div className="grid w-full max-w-[210px] grid-cols-[1fr_1px_1.15fr_1px_1fr] items-center">
+                <span className="font-display text-xs min-[400px]:text-sm uppercase tracking-[0.14em]">
                   Dec
                 </span>
-                <span aria-hidden="true" className="h-10 w-px bg-[#dceaf6]/50" />
+                <span aria-hidden="true" className="h-7 w-px bg-[#dceaf6]/50" />
                 <div>
-                  <span className="block font-display text-[10px] uppercase tracking-[0.22em] text-[#dceaf6]/90">
+                  <span className="block font-display text-[8px] uppercase tracking-[0.2em] text-[#dceaf6]/90">
                     Mon
                   </span>
-                  <span className="block font-display text-[2.1rem] leading-none text-[#fff8e3]">
+                  <span className="block font-display text-[1.45rem] min-[400px]:text-[1.65rem] leading-none text-[#fff8e3]">
                     21
                   </span>
                 </div>
-                <span aria-hidden="true" className="h-10 w-px bg-[#dceaf6]/50" />
-                <span className="font-display text-base tracking-[0.1em]">
+                <span aria-hidden="true" className="h-7 w-px bg-[#dceaf6]/50" />
+                <span className="font-display text-xs min-[400px]:text-sm tracking-[0.1em]">
                   2026
                 </span>
               </div>
 
-              <div className="h-px w-36 bg-[#dceaf6]/30" />
+              <div className="h-px w-28 bg-[#dceaf6]/30" />
 
-              <div className="grid w-full grid-cols-[1fr_1px_1fr] items-center gap-x-3">
-                <p className="font-display text-[9.5px] uppercase leading-[1.55] tracking-[0.15em] text-[#e6f1fa]">
+              <div className="grid w-full grid-cols-[1fr_1px_1fr] items-center gap-x-2">
+                <p className="font-display text-[8px] min-[400px]:text-[8.5px] uppercase leading-[1.4] tracking-[0.12em] text-[#e6f1fa]">
                   6:00 PM Evening
-                  <span className="block font-body text-[11px] normal-case italic tracking-normal text-[#c6d7e6]/85">
+                  <span className="block font-body text-[9.5px] normal-case italic tracking-normal text-[#c6d7e6]/85">
                     Doors Open 5:30 PM
                   </span>
                 </p>
-                <span aria-hidden="true" className="h-8 w-px bg-[#dceaf6]/40" />
-                <p className="font-display text-[9.5px] uppercase leading-[1.55] tracking-[0.15em] text-[#e6f1fa]">
+                <span aria-hidden="true" className="h-6 w-px bg-[#dceaf6]/40" />
+                <p className="font-display text-[8px] min-[400px]:text-[8.5px] uppercase leading-[1.4] tracking-[0.12em] text-[#e6f1fa]">
                   Grand Sanctuary Hall
-                  <span className="block font-body text-[11px] normal-case italic tracking-normal text-[#c6d7e6]/85">
+                  <span className="block font-body text-[9.5px] normal-case italic tracking-normal text-[#c6d7e6]/85">
                     Royal Midnight Vigil
                   </span>
                 </p>
@@ -336,30 +419,30 @@ export default function InvitationScroll({
             />
           </div>
 
-          {/* Lower Closing Message + Graceful Script Line + Action Buttons (Safely Centered Away from Candles) */}
-          <footer className="w-full max-w-[460px]">
-            <p className="font-display text-[9.5px] sm:text-[11px] uppercase leading-relaxed tracking-[0.22em] sm:tracking-[0.26em] text-[#e6f1fa]/92 drop-shadow-[0_2px_8px_rgba(2,8,20,0.95)]">
+          {/* Lower Closing Message + Graceful Script Line + Action Buttons */}
+          <footer className="w-full max-w-[300px] min-[400px]:max-w-[340px] sm:max-w-[480px]">
+            <p className="font-display text-[7.5px] min-[400px]:text-[8.5px] sm:text-[10.5px] uppercase leading-relaxed tracking-[0.16em] sm:tracking-[0.26em] text-[#e6f1fa]/92 drop-shadow-[0_2px_8px_rgba(2,8,20,0.95)]">
               We Look Forward to Celebrating This Holy Evening With You!
             </p>
 
             {/* Graceful Script Line Matching "Reception to follow" */}
-            <p className="mt-2.5 sm:mt-3 whitespace-nowrap font-script text-[1.25rem] min-[400px]:text-[1.45rem] sm:text-[1.85rem] tracking-[0.015em] text-[#dceaf6] drop-shadow-[0_2px_10px_rgba(2,8,20,0.95)]">
+            <p className="mt-1 sm:mt-2 whitespace-nowrap font-script text-[1.02rem] min-[400px]:text-[1.18rem] sm:text-[1.7rem] tracking-[0.015em] text-[#dceaf6] drop-shadow-[0_2px_10px_rgba(2,8,20,0.95)]">
               Sacred Carols &middot; Candlelight &middot; Fellowship
             </p>
 
-            <p className="mt-1 font-body text-xs sm:text-[13px] italic tracking-[0.04em] text-[#c6d7e6]/80">
+            <p className="mt-0.5 font-body text-[10px] sm:text-[12.5px] italic tracking-[0.04em] text-[#c6d7e6]/80">
               Attire: Royal Midnight Blue &amp; Silver Formal
             </p>
 
             {/* Row 1: RSVP & Add to Calendar on one clean line; Row 2: Share Button */}
-            <div className="mt-5 sm:mt-6 flex flex-col items-center gap-2.5">
-              <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+            <div className="mt-2.5 sm:mt-4 flex flex-col items-center gap-1.5 sm:gap-2">
+              <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-3">
                 <button
                   type="button"
                   onClick={onOpenRsvp}
-                  className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#dceaf6]/70 bg-gradient-to-b from-[#1a3c6b]/85 to-[#0b1f3f]/90 px-5 py-2.5 sm:px-6 font-display text-[10px] sm:text-[10.5px] font-medium uppercase tracking-[0.2em] text-[#eef7fb] shadow-[0_8px_22px_rgba(2,8,20,0.75)] backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-[#fce7b2] hover:text-white"
+                  className="inline-flex cursor-pointer items-center gap-1.5 sm:gap-2 rounded-full border border-[#dceaf6]/70 bg-gradient-to-b from-[#1a3c6b]/85 to-[#0b1f3f]/90 px-3.5 py-1.5 sm:px-5 sm:py-2 font-display text-[8.5px] sm:text-[10px] font-medium uppercase tracking-[0.14em] sm:tracking-[0.2em] text-[#eef7fb] shadow-[0_8px_22px_rgba(2,8,20,0.75)] backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-[#fce7b2] hover:text-white"
                 >
-                  <Ticket className="h-3.5 w-3.5 text-[#fce7b2]" />
+                  <Ticket className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-[#fce7b2]" />
                   <span>
                     {rsvpGuestName ? "View Your Royal Pass" : "Reserve Your Seat"}
                   </span>
@@ -374,9 +457,9 @@ export default function InvitationScroll({
                       "Opening Google Calendar with Salvator Mundi event details..."
                     )
                   }
-                  className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#c6d7e6]/45 bg-[#081934]/75 px-5 py-2.5 font-display text-[10px] sm:text-[10.5px] uppercase tracking-[0.18em] text-[#eef7fb] shadow-[0_6px_18px_rgba(2,8,20,0.65)] backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-[#fce7b2]/75 hover:bg-[#122e59]/85"
+                  className="inline-flex cursor-pointer items-center gap-1.5 sm:gap-2 rounded-full border border-[#c6d7e6]/45 bg-[#081934]/75 px-3.5 py-1.5 sm:px-5 sm:py-2 font-display text-[8.5px] sm:text-[10px] uppercase tracking-[0.14em] sm:tracking-[0.18em] text-[#eef7fb] shadow-[0_6px_18px_rgba(2,8,20,0.65)] backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-[#fce7b2]/75 hover:bg-[#122e59]/85"
                 >
-                  <CalendarPlus className="h-3.5 w-3.5 text-[#fce7b2]" />
+                  <CalendarPlus className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-[#fce7b2]" />
                   <span>Add to Calendar</span>
                 </a>
               </div>
@@ -384,9 +467,9 @@ export default function InvitationScroll({
               <button
                 type="button"
                 onClick={handleShare}
-                className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#c6d7e6]/35 bg-[#07152c]/68 px-5 py-2 font-display text-[9.5px] sm:text-[10px] uppercase tracking-[0.2em] text-[#dceaf6] backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-[#dceaf6]/75 hover:bg-[#112a52]/80 hover:text-white"
+                className="inline-flex cursor-pointer items-center gap-1.5 sm:gap-2 rounded-full border border-[#c6d7e6]/35 bg-[#07152c]/68 px-4 py-1 sm:px-5 sm:py-1.5 font-display text-[8px] sm:text-[9.5px] uppercase tracking-[0.16em] sm:tracking-[0.2em] text-[#dceaf6] backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-[#dceaf6]/75 hover:bg-[#112a52]/80 hover:text-white"
               >
-                <Share2 className="h-3.5 w-3.5 text-[#dceaf6]" />
+                <Share2 className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-[#dceaf6]" />
                 <span>Share Invitation</span>
               </button>
             </div>
@@ -395,7 +478,7 @@ export default function InvitationScroll({
               <p
                 role="status"
                 aria-live="polite"
-                className="mt-2 font-body text-sm italic text-[#fce7b2]"
+                className="mt-1.5 font-body text-xs sm:text-sm italic text-[#fce7b2]"
               >
                 {statusMessage}
               </p>

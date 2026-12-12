@@ -2,7 +2,18 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Check, Download, Loader2, Send, Sparkles, X } from "lucide-react";
+import {
+  Calendar,
+  Check,
+  Clock,
+  Download,
+  Loader2,
+  MapPin,
+  Pencil,
+  Send,
+  Sparkles,
+  X,
+} from "lucide-react";
 
 export interface RsvpRecord {
   name: string;
@@ -253,24 +264,38 @@ export default function RsvpModal({
             exit={{ opacity: 0, scale: 0.95, y: 14 }}
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="royal-glass-card relative max-h-[92dvh] w-full max-w-lg overflow-y-auto rounded-2xl p-6 sm:p-8"
+            className="relative max-h-[92dvh] w-full max-w-[500px] overflow-y-auto rounded-[24px] border border-[#dceaf6]/25 bg-gradient-to-b from-[#0d2244]/95 via-[#07152d]/98 to-[#040c1b]/98 p-6 sm:p-7 shadow-[0_32px_90px_rgba(0,0,0,0.88),inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-xl"
           >
+            {/* Subtle Top Starlight Halo Inside Modal */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-0 h-32 rounded-t-[24px]"
+              style={{
+                background:
+                  "radial-gradient(ellipse 70% 80% at 50% 0%, rgba(252, 231, 178, 0.14) 0%, rgba(110, 168, 240, 0.08) 50%, transparent 100%)",
+              }}
+            />
+
             <button
               type="button"
               onClick={onClose}
               aria-label="Close RSVP dialog"
-              className="absolute top-4 right-4 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#8ea4b8]/35 bg-[#081832]/80 text-[#c6d7e6] transition hover:border-[#eef7fb] hover:text-white"
+              className="absolute top-4 right-4 z-20 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#c6d7e6]/25 bg-[#071630]/80 text-[#c6d7e6] transition hover:border-[#fce7b2]/70 hover:bg-[#122b54] hover:text-white"
             >
               <X className="h-4 w-4" />
             </button>
 
-            <header className="pr-10">
-              <p className="font-display text-[11px] uppercase tracking-[0.24em] text-[#fce7b2]">
-                Royal Guest Registry
-              </p>
+            <header className="relative z-10 text-center">
+              <div className="inline-flex items-center gap-2">
+                <span className="h-px w-6 bg-gradient-to-r from-transparent to-[#fce7b2]/70" />
+                <p className="font-display text-[10px] uppercase tracking-[0.28em] text-[#fce7b2]">
+                  Royal Guest Registry
+                </p>
+                <span className="h-px w-6 bg-gradient-to-l from-transparent to-[#fce7b2]/70" />
+              </div>
               <h2
                 id="rsvp-modal-title"
-                className="mt-1 font-display text-2xl font-medium tracking-[0.06em] text-[#eef7fb]"
+                className="mt-1.5 font-display text-[1.45rem] sm:text-[1.65rem] font-medium tracking-[0.07em] text-silver-gradient"
               >
                 {editing ? "Confirm Your Presence" : "Your Royal Invitation Pass"}
               </h2>
@@ -372,56 +397,137 @@ export default function RsvpModal({
               </form>
             ) : (
               savedRecord && (
-                <div className="mt-6">
-                  {/* Embossed Digital Sanctuary Entry Pass */}
-                  <div className="relative overflow-hidden rounded-xl border border-[#fce7b2]/45 bg-gradient-to-br from-[#10294e] via-[#091a36] to-[#050d1d] p-5 text-center shadow-[0_14px_34px_rgba(0,0,0,0.65)]">
-                    <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full border border-[#fce7b2]/70 bg-[#1a3c6b] text-[#fce7b2] shadow-[0_0_20px_rgba(252,231,178,0.3)]">
-                      <Check className="h-6 w-6" />
-                    </div>
-                    <p className="font-display text-[10px] uppercase tracking-[0.26em] text-[#fce7b2]">
-                      Admit {savedRecord.count}{" "}
-                      {savedRecord.count === "1" ? "Guest" : "Guests"} •{" "}
-                      {savedRecord.passCode}
-                    </p>
-                    <h3 className="mt-1.5 font-display text-2xl text-[#eef7fb]">
-                      {savedRecord.name}
-                    </h3>
-                    <p className="font-body text-sm text-[#a8bacd]">
-                      {savedRecord.email}
-                    </p>
+                <div className="relative z-10 mt-5">
+                  {/* Bespoke Luxury Embossed Sanctuary Ticket Pass */}
+                  <div className="relative overflow-hidden rounded-2xl border border-[#fce7b2]/40 bg-gradient-to-b from-[#112c56] via-[#0a1d3d] to-[#051024] shadow-[0_18px_42px_rgba(0,0,0,0.72),inset_0_1px_0_rgba(255,248,224,0.18)]">
+                    {/* Subtle Midnight Celestial Glow Inside Ticket */}
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0"
+                      style={{
+                        background:
+                          "radial-gradient(ellipse 80% 50% at 50% 0%, rgba(252, 231, 178, 0.14) 0%, transparent 70%)",
+                      }}
+                    />
 
-                    <div className="my-4 h-px bg-gradient-to-r from-transparent via-[#8ea4b8]/45 to-transparent" />
+                    {/* Ornamental Champagne-Gold Corner Filigree Brackets */}
+                    <span aria-hidden="true" className="pointer-events-none absolute top-2.5 left-2.5 h-3.5 w-3.5 border-t border-l border-[#fce7b2]/55 rounded-tl-[3px]" />
+                    <span aria-hidden="true" className="pointer-events-none absolute top-2.5 right-2.5 h-3.5 w-3.5 border-t border-r border-[#fce7b2]/55 rounded-tr-[3px]" />
+                    <span aria-hidden="true" className="pointer-events-none absolute bottom-2.5 left-2.5 h-3.5 w-3.5 border-b border-l border-[#fce7b2]/55 rounded-bl-[3px]" />
+                    <span aria-hidden="true" className="pointer-events-none absolute bottom-2.5 right-2.5 h-3.5 w-3.5 border-b border-r border-[#fce7b2]/55 rounded-br-[3px]" />
 
-                    <p className="font-display text-xs tracking-[0.14em] text-[#dceaf6]">
-                      MONDAY, 21 DECEMBER 2026 • 6:00 PM
-                    </p>
-                    <p className="mt-0.5 font-body text-sm italic text-[#a8bacd]">
-                      Grand Sanctuary Hall • Doors Open 5:30 PM
-                    </p>
+                    {/* Upper Ticket Portion: Royal Seal + Guest Identity */}
+                    <div className="relative px-5 pt-6 pb-5 text-center sm:px-6">
+                      {/* Double-Ring Embossed Royal Confirmation Medallion */}
+                      <div className="relative mx-auto mb-3.5 flex h-13 w-13 items-center justify-center">
+                        <div className="absolute inset-0 rounded-full border border-[#fce7b2]/35 bg-[#fce7b2]/10 blur-[2px]" />
+                        <div className="relative flex h-11 w-11 items-center justify-center rounded-full border border-[#fce7b2]/80 bg-gradient-to-b from-[#234a82] to-[#0d2244] text-[#fce7b2] shadow-[0_0_24px_rgba(252,231,178,0.35)]">
+                          <Check className="h-5 w-5 stroke-[2.2]" />
+                        </div>
+                      </div>
 
-                    {savedRecord.note && (
-                      <p className="mt-3 rounded-lg border border-[#8ea4b8]/20 bg-[#050c1a]/60 px-3 py-2 font-body text-sm italic text-[#fce7b2]/90">
-                        <Sparkles className="mr-1 inline h-3.5 w-3.5" />
-                        &ldquo;{savedRecord.note}&rdquo;
+                      {/* Guest Admittance & Pass Code Pill */}
+                      <div className="inline-flex items-center gap-2 rounded-full border border-[#fce7b2]/35 bg-[#061226]/70 px-3.5 py-1 shadow-inner">
+                        <span className="font-display text-[9.5px] uppercase tracking-[0.22em] text-[#fce7b2]">
+                          Admit {savedRecord.count}{" "}
+                          {savedRecord.count === "1" ? "Guest" : "Guests"}
+                        </span>
+                        <span className="h-1 w-1 rounded-full bg-[#fce7b2]/70" />
+                        <span className="font-display text-[9.5px] tracking-[0.2em] text-[#eef7fb]">
+                          {savedRecord.passCode}
+                        </span>
+                      </div>
+
+                      <h3 className="mt-3 font-display text-[1.65rem] sm:text-[1.85rem] font-medium tracking-[0.08em] text-[#ffffff] drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]">
+                        {savedRecord.name}
+                      </h3>
+                      <p className="mt-0.5 font-body text-sm italic text-[#b9cde0]">
+                        {savedRecord.email}
                       </p>
-                    )}
+                    </div>
+
+                    {/* Authentic Luxury Ticket Scalloped Side Notches + Perforated Gold Hairline */}
+                    <div className="relative flex items-center px-3">
+                      <span
+                        aria-hidden="true"
+                        className="absolute -left-3 h-6 w-6 rounded-full border border-[#fce7b2]/35 bg-[#061124]"
+                      />
+                      <div className="w-full border-t border-dashed border-[#fce7b2]/30" />
+                      <span
+                        aria-hidden="true"
+                        className="absolute -right-3 h-6 w-6 rounded-full border border-[#fce7b2]/35 bg-[#061124]"
+                      />
+                    </div>
+
+                    {/* Lower Ticket Stub: 3-Column Mini Editorial Event Grid */}
+                    <div className="relative px-4 pt-4 pb-5 sm:px-6">
+                      <div className="grid grid-cols-3 divide-x divide-[#c6d7e6]/20 text-center">
+                        <div className="px-1.5">
+                          <Calendar className="mx-auto mb-1 h-3.5 w-3.5 text-[#fce7b2]/85" />
+                          <p className="font-display text-[9px] uppercase tracking-[0.16em] text-[#9eb5cc]">
+                            Date
+                          </p>
+                          <p className="mt-0.5 font-display text-[11px] sm:text-xs tracking-[0.06em] text-[#eef7fb]">
+                            Mon, 21 Dec
+                          </p>
+                        </div>
+
+                        <div className="px-1.5">
+                          <Clock className="mx-auto mb-1 h-3.5 w-3.5 text-[#fce7b2]/85" />
+                          <p className="font-display text-[9px] uppercase tracking-[0.16em] text-[#9eb5cc]">
+                            Time
+                          </p>
+                          <p className="mt-0.5 font-display text-[11px] sm:text-xs tracking-[0.06em] text-[#eef7fb]">
+                            6:00 PM
+                          </p>
+                        </div>
+
+                        <div className="px-1.5">
+                          <MapPin className="mx-auto mb-1 h-3.5 w-3.5 text-[#fce7b2]/85" />
+                          <p className="font-display text-[9px] uppercase tracking-[0.16em] text-[#9eb5cc]">
+                            Venue
+                          </p>
+                          <p className="mt-0.5 font-display text-[11px] sm:text-xs tracking-[0.04em] text-[#eef7fb]">
+                            Sanctuary Hall
+                          </p>
+                        </div>
+                      </div>
+
+                      <p className="mt-3 text-center font-body text-xs italic text-[#a8bacd]">
+                        Doors Open 5:30 PM &middot; Royal Midnight Blue &amp; Silver Formal
+                      </p>
+
+                      {savedRecord.note && (
+                        <div className="mt-3.5 rounded-xl border border-[#fce7b2]/25 bg-[#040d1e]/65 px-3.5 py-2.5 text-center">
+                          <p className="font-body text-sm italic text-[#fce7b2]/95">
+                            <Sparkles className="mr-1.5 inline h-3.5 w-3.5 text-[#fce7b2]" />
+                            &ldquo;{savedRecord.note}&rdquo;
+                          </p>
+                        </div>
+                      )}
+                    </div>
                   </div>
 
-                  <p className="mt-3 text-center font-body text-sm italic text-[#a8bacd]">
+                  {/* Subtle Sync Status Line */}
+                  <p className="mt-3 text-center font-body text-xs sm:text-sm italic text-[#a8bacd]">
                     {syncNotice ||
                       (savedRecord.synced
                         ? "Confirmed & sent to the Sanctuary Guest Registry."
                         : "Your digital invitation pass has been saved on this device.")}
                   </p>
 
-                  {/* Pass Actions: Download PNG + Optional WhatsApp Confirm */}
-                  <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5">
+                  {/* Primary Action Dock: Download Pass & Optional Send via WhatsApp */}
+                  <div
+                    className={`mt-4 grid grid-cols-1 gap-2.5 ${
+                      whatsappUrl ? "min-[420px]:grid-cols-2" : ""
+                    }`}
+                  >
                     <button
                       type="button"
                       onClick={handleDownloadPass}
-                      className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#fce7b2]/55 bg-[#10264a]/70 px-4 py-2 font-display text-[10px] uppercase tracking-[0.16em] text-[#fce7b2] transition hover:border-[#fce7b2] hover:bg-[#19396b]"
+                      className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#fce7b2]/65 bg-gradient-to-b from-[#234576]/90 to-[#11274a]/95 px-4 py-2.5 font-display text-[10px] font-medium uppercase tracking-[0.18em] text-[#fff8e3] shadow-[0_8px_22px_rgba(2,8,20,0.65)] transition hover:-translate-y-0.5 hover:border-[#fce7b2] hover:shadow-[0_10px_26px_rgba(252,231,178,0.2)]"
                     >
-                      <Download className="h-3.5 w-3.5" />
+                      <Download className="h-3.5 w-3.5 text-[#fce7b2]" />
                       <span>Download Pass</span>
                     </button>
 
@@ -430,26 +536,28 @@ export default function RsvpModal({
                         href={whatsappUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#8ea4b8]/55 bg-[#091c38]/80 px-4 py-2 font-display text-[10px] uppercase tracking-[0.16em] text-[#eef7fb] transition hover:border-white"
+                        className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#5eead4]/40 bg-gradient-to-b from-[#0d3b3e]/85 to-[#072229]/95 px-4 py-2.5 font-display text-[10px] font-medium uppercase tracking-[0.18em] text-[#e6fffb] shadow-[0_8px_22px_rgba(2,8,20,0.65)] transition hover:-translate-y-0.5 hover:border-[#5eead4]/80"
                       >
-                        <Send className="h-3.5 w-3.5 text-[#fce7b2]" />
+                        <Send className="h-3.5 w-3.5 text-[#5eead4]" />
                         <span>Send via WhatsApp</span>
                       </a>
                     )}
                   </div>
 
-                  <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
+                  {/* Secondary Footer Row */}
+                  <div className="mt-3 flex items-center justify-between gap-3 border-t border-[#c6d7e6]/15 pt-3">
                     <button
                       type="button"
                       onClick={() => setEditing(true)}
-                      className="cursor-pointer rounded-full border border-[#5a7ca3]/65 px-5 py-2.5 font-display text-xs uppercase tracking-[0.14em] text-[#dceaf6] transition hover:border-[#eef7fb]"
+                      className="inline-flex cursor-pointer items-center gap-1.5 font-display text-[10px] uppercase tracking-[0.16em] text-[#b9cde0] transition hover:text-[#fce7b2]"
                     >
-                      Update Details
+                      <Pencil className="h-3 w-3" />
+                      <span>Update Details</span>
                     </button>
                     <button
                       type="button"
                       onClick={onClose}
-                      className="cursor-pointer rounded-full border border-[#eef7fb]/75 bg-gradient-to-b from-[#2c5586] to-[#0d2447] px-6 py-2.5 font-display text-xs uppercase tracking-[0.15em] text-[#eef7fb] transition hover:border-white"
+                      className="cursor-pointer rounded-full border border-[#c6d7e6]/35 bg-[#0a1d3b]/75 px-4 py-1.5 font-display text-[10px] uppercase tracking-[0.16em] text-[#eef7fb] transition hover:border-[#eef7fb] hover:bg-[#13315e]"
                     >
                       Return to Invitation
                     </button>
