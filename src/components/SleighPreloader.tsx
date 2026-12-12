@@ -338,7 +338,7 @@ export default function SleighPreloader({
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.3 }}
-          className="fixed inset-0 z-50 flex flex-col items-center justify-center overflow-hidden px-5 sm:px-6 select-none"
+          className="fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden px-5 sm:px-6 select-none"
         >
           {/* Royal Velvet Theatre Curtain Valance & Golden Rod Along Top Edge (Appears as Curtains Part) */}
           <motion.div
