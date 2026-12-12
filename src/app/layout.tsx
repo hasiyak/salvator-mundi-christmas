@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     images: [
       {
         url: "/images/invitation-card-bg.jpg",
-        width: 818,
+        width: 1024,
         height: 1024,
         alt: "Salvator Mundi — Annual Christmas Carol Service Invitation",
       },
