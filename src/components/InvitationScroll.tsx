@@ -148,7 +148,7 @@ export default function InvitationScroll({
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/images/invitation-card-unlit.jpg"
+            src="/images/invitation-card-unlit.jpg?v=square1024"
             alt=""
             draggable={false}
             className={`h-full w-full object-cover sm:object-fill transition-all duration-700 ${
@@ -170,8 +170,8 @@ export default function InvitationScroll({
             }}
           />
 
-          {/* Live Physics Candle Flame #1 — Anchored Dead-On Lower Candle Black Wick (x=831, y=713 -> right 18.85%, top 69.45%) */}
-          <div className="pointer-events-none absolute top-[69.45%] right-[18.85%] z-20 hidden sm:block translate-x-1/2 -translate-y-[82%] scale-[0.86] md:scale-[0.94] origin-[50%_82%]">
+          {/* Live Physics Candle Flame #1 — Anchored Dead-On Lower Candle Black Wick (x=830.4, y=711 -> right 18.91%, top 69.45%) */}
+          <div className="pointer-events-none absolute top-[69.45%] right-[18.91%] z-20 hidden sm:block translate-x-1/2 -translate-y-[82%] scale-[0.86] md:scale-[0.94] origin-[50%_82%]">
             <RealisticCandleFlame
               isLit={isCardHovered}
               seed={11}
@@ -180,8 +180,8 @@ export default function InvitationScroll({
             />
           </div>
 
-          {/* Live Physics Candle Flame #2 — Anchored Dead-On Upper Candle Black Wick (x=916, y=561 -> right 10.55%, top 54.6%) */}
-          <div className="pointer-events-none absolute top-[54.6%] right-[10.55%] z-20 hidden sm:block translate-x-1/2 -translate-y-[82%] scale-[0.92] md:scale-[1.02] origin-[50%_82%]">
+          {/* Live Physics Candle Flame #2 — Anchored Dead-On Upper Candle Black Wick (x=915.8, y=559 -> right 10.57%, top 54.6%) */}
+          <div className="pointer-events-none absolute top-[54.6%] right-[10.57%] z-20 hidden sm:block translate-x-1/2 -translate-y-[82%] scale-[0.92] md:scale-[1.02] origin-[50%_82%]">
             <RealisticCandleFlame
               isLit={isCardHovered}
               seed={17}
@@ -201,19 +201,29 @@ export default function InvitationScroll({
         </div>
 
         {/* Clean Horizontal Editorial Invitation Composition Framed Inside the Wide Silver Border */}
-        <div className="relative z-10 flex h-full min-h-[640px] sm:min-h-0 flex-col items-center justify-between px-6 pt-28 pb-12 text-center sm:px-14 sm:pt-[19.5%] sm:pb-[8.5%]">
-          {/* Upper Header: Two-line Eyebrow + Grand Wide Serif Title + Clean Invitation Line */}
-          <header className="w-full max-w-[640px]">
-            <p className="font-display text-[9.5px] sm:text-[11px] font-medium uppercase leading-[1.7] tracking-[0.3em] sm:tracking-[0.34em] text-[#dceaf6]/90 drop-shadow-[0_2px_8px_rgba(2,8,20,0.95)]">
+        <div className="relative z-10 flex h-full min-h-[640px] sm:min-h-0 flex-col items-center justify-between px-6 pt-28 pb-12 text-center sm:px-14 sm:pt-[17.5%] sm:pb-[8%]">
+          {/* Upper Header: Two-line Eyebrow + Hero-Style Metallic "Salvator Mundi" Logo + Invitation Line */}
+          <header className="flex w-full max-w-[640px] flex-col items-center">
+            <p className="font-display text-[9.5px] sm:text-[10.5px] font-medium uppercase leading-[1.65] tracking-[0.3em] sm:tracking-[0.34em] text-[#dceaf6]/90 drop-shadow-[0_2px_8px_rgba(2,8,20,0.95)]">
               Together With Our Community
               <span className="block">In the Spirit of Bethlehem</span>
             </p>
 
-            <h2 className="mt-4 sm:mt-5 font-display text-[1.95rem] min-[400px]:text-[2.35rem] sm:text-[3.15rem] md:text-[3.55rem] font-medium uppercase leading-[1.08] tracking-[0.14em] sm:tracking-[0.18em] text-silver-gradient drop-shadow-[0_4px_18px_rgba(2,8,20,0.95)]">
-              Salvator Mundi
+            {/* Hero-Style Brushed Silver Calligraphic "Salvator Mundi" Logo */}
+            <h2 className="mt-2 sm:mt-2.5 w-[205px] min-[400px]:w-[235px] sm:w-[255px] md:w-[285px]">
+              <span className="sr-only">Salvator Mundi</span>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/salvator-mundi-hero.png"
+                alt="Salvator Mundi"
+                width={864}
+                height={560}
+                draggable={false}
+                className="block h-auto w-full object-contain brightness-[0.94] contrast-[1.1] drop-shadow-[0_8px_22px_rgba(2,8,20,0.95)]"
+              />
             </h2>
 
-            <p className="mt-3.5 sm:mt-4 font-display text-[10px] sm:text-[12px] font-medium uppercase tracking-[0.24em] sm:tracking-[0.3em] text-[#eef7fb]/92 drop-shadow-[0_2px_8px_rgba(2,8,20,0.95)]">
+            <p className="mt-2 sm:mt-2.5 font-display text-[10px] sm:text-[11.5px] font-medium uppercase tracking-[0.24em] sm:tracking-[0.3em] text-[#eef7fb]/92 drop-shadow-[0_2px_8px_rgba(2,8,20,0.95)]">
               We Invite You to Join Our Christmas Carol Service
             </p>
           </header>

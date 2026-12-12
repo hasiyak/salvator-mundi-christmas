@@ -76,6 +76,7 @@ export default function RsvpModal({
       savedRecord?.passCode ||
       `SM-2026-${Math.floor(1000 + Math.random() * 9000)}`;
 
+    const now = new Date();
     const payload = {
       name: name.trim(),
       email: email.trim(),
@@ -83,23 +84,40 @@ export default function RsvpModal({
       note: note.trim(),
       passCode: code,
       event: "Salvator Mundi — Monday, 21 December 2026 · 6:00 PM",
-      submittedAt: new Date().toISOString(),
+      submittedAt: now.toISOString(),
+      submittedAtLocal: now.toLocaleString("en-GB", {
+        dateStyle: "medium",
+        timeStyle: "short",
+      }),
     };
 
     let synced = false;
     if (RSVP_ENDPOINT) {
+      const isGoogleAppsScript = RSVP_ENDPOINT.includes("script.google.com");
       try {
-        const res = await fetch(RSVP_ENDPOINT, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Accept: "application/json",
-          },
-          body: JSON.stringify(payload),
-        });
-        synced = res.ok;
+        if (isGoogleAppsScript) {
+          // Google Apps Script Web Apps redirect POST responses; text/plain + no-cors
+          // avoids CORS preflight errors while delivering the full JSON payload to doPost(e).
+          await fetch(RSVP_ENDPOINT, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload),
+          });
+          synced = true;
+        } else {
+          const res = await fetch(RSVP_ENDPOINT, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Accept: "application/json",
+            },
+            body: JSON.stringify(payload),
+          });
+          synced = res.ok;
+        }
       } catch {
-        // Fallback for Google Apps Script CORS opaque response
+        // Fallback opaque POST for custom endpoints without CORS headers
         try {
           await fetch(RSVP_ENDPOINT, {
             method: "POST",
