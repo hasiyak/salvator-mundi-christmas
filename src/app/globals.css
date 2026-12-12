@@ -407,6 +407,27 @@ body {
   animation: star-pulse 6s ease-in-out infinite;
 }
 
+/* Subtle photographic candlelight warmth pulse (100% sharp, zero transform blur) */
+@keyframes candle-breathe {
+  0%,
+  100% {
+    filter: brightness(1.04) saturate(1.2) contrast(1.04);
+  }
+  28% {
+    filter: brightness(1.09) saturate(1.26) contrast(1.05);
+  }
+  56% {
+    filter: brightness(1.03) saturate(1.18) contrast(1.03);
+  }
+  78% {
+    filter: brightness(1.1) saturate(1.27) contrast(1.05);
+  }
+}
+
+.animate-candle-breathe {
+  animation: candle-breathe 3.4s ease-in-out infinite;
+}
+
 /* Realistic organic live candle flame dance (asymmetric breeze sway, stretch & luminance pulse) */
 @keyframes real-flame-dance {
   0% {

@@ -1,10 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { CalendarPlus, Share2, Ticket } from "lucide-react";
 import { EVENT_INFO } from "@/data/eventData";
-import RealisticCandleFlame from "./RealisticCandleFlame";
 
 interface InvitationScrollProps {
   onOpenRsvp: () => void;
@@ -40,102 +39,20 @@ function buildGoogleCalendarUrl() {
 
 /**
  * Responsive Luxury Editorial Christmas Invitation Card:
- * - Native aspect-locked artwork per device with ZERO cropping or overlaps:
- *     Mobile  (<640px):  818x1024 portrait  (invitation-mobile-unlit.jpg)
- *     Tablet  (640-1023): 1024x1024 square  (invitation-tablet-unlit.jpg)
- *     Desktop (>=1024px): 1024x724 landscape (invitation-desktop-unlit.jpg)
- * - Crisp, haze-free live candle flames anchored to exact black wicks on every device
+ * - Single-pass 4:4:4 full-sharpness artworks per device (ZERO resampling blur):
+ *     Mobile  (<640px):  818x1360 tall portrait
+ *     Tablet  (640-1023): 1024x1180 spacious portrait
+ *     Desktop (>=1024px): 1024x860 wide landscape
+ * - 100% photographic unlit -> lit candle ignition crossfade on hover/tap
+ *   (razor-sharp real flames, zero blurry canvas artifacts, zero double-flames!)
  * - Hero-style brushed silver "Salvator Mundi" logo + horizontal 5-column editorial strip
  */
-type DeviceVariant = "mobile" | "tablet" | "desktop";
-
-const WICK_ANCHORS: Record<
-  DeviceVariant,
-  {
-    lower: { top: string; right: string; scale: number };
-    upper: { top: string; right: string; scale: number };
-  }
-> = {
-  mobile: {
-    lower: { top: "77.05%", right: "19.01%", scale: 0.56 },
-    upper: { top: "65.85%", right: "8.41%", scale: 0.62 },
-  },
-  tablet: {
-    lower: { top: "73.32%", right: "18.91%", scale: 0.8 },
-    upper: { top: "60.45%", right: "10.57%", scale: 0.86 },
-  },
-  desktop: {
-    lower: { top: "71.35%", right: "15.12%", scale: 0.82 },
-    upper: { top: "57.62%", right: "8.50%", scale: 0.88 },
-  },
-};
-
 export default function InvitationScroll({
   onOpenRsvp,
   rsvpGuestName,
 }: InvitationScrollProps) {
   const [statusMessage, setStatusMessage] = useState("");
   const [isCardHovered, setIsCardHovered] = useState(false);
-  const [device, setDevice] = useState<DeviceVariant>("desktop");
-
-  const breezeRef = useRef(0);
-  const breezeRafRef = useRef(0);
-  const lastPointerXRef = useRef<number | null>(null);
-
-  useEffect(() => {
-    const mqDesktop = window.matchMedia("(min-width: 1024px)");
-    const mqTablet = window.matchMedia("(min-width: 640px)");
-    const updateDevice = () => {
-      if (mqDesktop.matches) setDevice("desktop");
-      else if (mqTablet.matches) setDevice("tablet");
-      else setDevice("mobile");
-    };
-    updateDevice();
-    mqDesktop.addEventListener("change", updateDevice);
-    mqTablet.addEventListener("change", updateDevice);
-    return () => {
-      mqDesktop.removeEventListener("change", updateDevice);
-      mqTablet.removeEventListener("change", updateDevice);
-    };
-  }, []);
-
-  useEffect(() => {
-    return () => {
-      if (breezeRafRef.current) cancelAnimationFrame(breezeRafRef.current);
-    };
-  }, []);
-
-  const scheduleBreezeDecay = () => {
-    if (breezeRafRef.current) return;
-    const decay = () => {
-      breezeRef.current *= 0.92;
-      if (Math.abs(breezeRef.current) < 0.002) {
-        breezeRef.current = 0;
-        breezeRafRef.current = 0;
-        return;
-      }
-      breezeRafRef.current = requestAnimationFrame(decay);
-    };
-    breezeRafRef.current = requestAnimationFrame(decay);
-  };
-
-  const handleCardPointerMove = (e: React.PointerEvent<HTMLElement>) => {
-    if (lastPointerXRef.current !== null) {
-      const dx = e.clientX - lastPointerXRef.current;
-      const push = Math.max(-1, Math.min(1, dx * 0.03));
-      breezeRef.current = Math.max(
-        -1.2,
-        Math.min(1.2, breezeRef.current * 0.72 + push)
-      );
-      scheduleBreezeDecay();
-    }
-    lastPointerXRef.current = e.clientX;
-  };
-
-  const handleCardPointerLeave = () => {
-    setIsCardHovered(false);
-    lastPointerXRef.current = null;
-  };
 
   const googleCalendarUrl = buildGoogleCalendarUrl();
 
@@ -163,8 +80,6 @@ export default function InvitationScroll({
     }
   };
 
-  const anchors = WICK_ANCHORS[device];
-
   return (
     <section
       id="invitation"
@@ -177,75 +92,62 @@ export default function InvitationScroll({
         viewport={{ once: true, amount: 0.14 }}
         transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
         onMouseEnter={() => setIsCardHovered(true)}
-        onMouseLeave={handleCardPointerLeave}
-        onTouchStart={() => setIsCardHovered(true)}
-        onPointerMove={handleCardPointerMove}
+        onMouseLeave={() => setIsCardHovered(false)}
+        onTouchStart={() => setIsCardHovered((v) => !v)}
         className={`relative mx-auto w-full max-w-[440px] aspect-[818/1360] sm:max-w-[740px] sm:aspect-[1024/1180] lg:max-w-[960px] lg:aspect-[1024/860] overflow-hidden rounded-2xl border bg-[#0e192a] transition-all duration-700 ${
           isCardHovered
             ? "border-[#dceaf6]/50 shadow-[0_34px_95px_rgba(2,6,16,0.96),0_0_38px_rgba(252,214,132,0.12)]"
             : "border-[#c6d7e6]/25 shadow-[0_30px_86px_rgba(2,6,16,0.92)]"
         }`}
       >
-        {/* Seamless Spacious Per-Device Unlit Artworks (Mobile 818x1360 | Tablet 1024x1180 | Desktop 1024x860) */}
+        {/* Crisp Dual-Layer 4:4:4 Photographic Unlit -> Lit Candle Crossfade (100% Sharp, Zero Blur!) */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
         >
+          {/* Base Layer (Rest): Cool Muted Midnight Card With Clean Unlit Candles */}
           <picture className="block h-full w-full">
             <source
               media="(min-width: 1024px)"
-              srcSet="/images/invitation-desktop-v2.jpg?v=clean2"
+              srcSet="/images/invitation-desktop-unlit-v3.jpg"
             />
             <source
               media="(min-width: 640px)"
-              srcSet="/images/invitation-tablet-v2.jpg?v=clean2"
+              srcSet="/images/invitation-tablet-unlit-v3.jpg"
             />
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/images/invitation-mobile-v2.jpg?v=clean2"
+              src="/images/invitation-mobile-unlit-v3.jpg"
               alt=""
               draggable={false}
-              className={`h-full w-full object-fill transition-all duration-700 ${
-                isCardHovered
-                  ? "brightness-[1.08] saturate-[1.28] contrast-[1.04]"
-                  : "brightness-[0.76] saturate-[0.74] contrast-[1.02]"
-              }`}
+              className="h-full w-full object-fill brightness-[0.76] saturate-[0.74] contrast-[1.02]"
             />
           </picture>
 
-          {/* Pure, Single Crisp Live Candle Flame #1 — Lower Candle Black Wick (Zero Ghost Glows!) */}
-          <div
-            className="pointer-events-none absolute z-20 origin-[50%_82%]"
-            style={{
-              top: anchors.lower.top,
-              right: anchors.lower.right,
-              transform: `translate(50%, -82%) scale(${anchors.lower.scale})`,
-            }}
+          {/* Lit Layer (Hover/Tap): 100% Untouched Original Razor-Sharp Photographic Lit Candles + Full Color Reveal */}
+          <picture
+            className={`absolute inset-0 block h-full w-full transition-opacity duration-700 ease-out ${
+              isCardHovered ? "opacity-100" : "opacity-0"
+            }`}
           >
-            <RealisticCandleFlame
-              isLit={isCardHovered}
-              seed={11}
-              breezeRef={breezeRef}
-              flameScale={0.94}
+            <source
+              media="(min-width: 1024px)"
+              srcSet="/images/invitation-desktop-lit-v3.jpg"
             />
-          </div>
-
-          {/* Pure, Single Crisp Live Candle Flame #2 — Upper Candle Black Wick (Zero Ghost Glows!) */}
-          <div
-            className="pointer-events-none absolute z-20 origin-[50%_82%]"
-            style={{
-              top: anchors.upper.top,
-              right: anchors.upper.right,
-              transform: `translate(50%, -82%) scale(${anchors.upper.scale})`,
-            }}
-          >
-            <RealisticCandleFlame
-              isLit={isCardHovered}
-              seed={17}
-              breezeRef={breezeRef}
-              flameScale={1.0}
+            <source
+              media="(min-width: 640px)"
+              srcSet="/images/invitation-tablet-lit-v3.jpg"
             />
-          </div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/invitation-mobile-lit-v3.jpg"
+              alt=""
+              draggable={false}
+              className={`h-full w-full object-fill brightness-[1.06] saturate-[1.22] contrast-[1.04] ${
+                isCardHovered ? "animate-candle-breathe" : ""
+              }`}
+            />
+          </picture>
 
           {/* Subtle Center Legibility Cushion keeping editorial typography razor-sharp */}
           <div
