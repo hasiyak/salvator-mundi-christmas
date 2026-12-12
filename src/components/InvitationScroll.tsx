@@ -125,7 +125,7 @@ export default function InvitationScroll({
       id="invitation"
       className="scroll-mt-20 relative mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-24"
     >
-      {/* Wide Clean Formal Luxury Invitation Card — Single Intact Uncropped Artwork (Zero Overlaps!) */}
+      {/* Wide Clean Formal Luxury Invitation Card — Single Intact 818:1024 Artwork (Zero Overlaps!) */}
       <motion.article
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -135,13 +135,13 @@ export default function InvitationScroll({
         onMouseLeave={handleCardPointerLeave}
         onTouchStart={() => setIsCardHovered(true)}
         onPointerMove={handleCardPointerMove}
-        className={`relative mx-auto w-full max-w-[740px] sm:aspect-[740/980] overflow-hidden rounded-2xl border bg-[#0e192a] transition-all duration-700 ${
+        className={`relative mx-auto w-full max-w-[780px] sm:aspect-[818/1024] overflow-hidden rounded-2xl border bg-[#0e192a] transition-all duration-700 ${
           isCardHovered
             ? "border-[#dceaf6]/50 shadow-[0_34px_95px_rgba(2,6,16,0.96),0_0_45px_rgba(252,214,132,0.16)]"
             : "border-[#c6d7e6]/25 shadow-[0_30px_86px_rgba(2,6,16,0.92)]"
         }`}
       >
-        {/* Single 100% Seamless Intact Artwork (Zero Duplicated Bows, Zero Misaligned Borders, Exact Wick Alignment!) */}
+        {/* Single 100% Seamless Intact 818x1024 Artwork (Exact Wick Alignment on Both Full Candles!) */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
@@ -158,20 +158,20 @@ export default function InvitationScroll({
             }`}
           />
 
-          {/* Warm Candlelight Glow Illuminating Wax Crowns, Brass Holder & Ribbon on Hover */}
+          {/* Warm Candlelight Glow Illuminating Both Wax Crowns, Brass Holder & Ribbon on Hover */}
           <div
-            className={`pointer-events-none absolute right-[-4%] bottom-[16%] h-[48%] w-[46%] rounded-full transition-opacity duration-700 ${
+            className={`pointer-events-none absolute right-[2%] bottom-[16%] h-[48%] w-[46%] rounded-full transition-opacity duration-700 ${
               isCardHovered ? "animate-wax-glow opacity-100" : "opacity-0"
             }`}
             style={{
               background:
-                "radial-gradient(ellipse at 78% 58%, rgba(255, 206, 112, 0.36) 0%, rgba(242, 148, 48, 0.14) 48%, transparent 76%)",
+                "radial-gradient(ellipse at 65% 58%, rgba(255, 206, 112, 0.36) 0%, rgba(242, 148, 48, 0.14) 48%, transparent 76%)",
               filter: "blur(16px)",
             }}
           />
 
-          {/* Live Physics Candle Flame #1 — Anchored Dead-On Lower Candle Black Wick */}
-          <div className="pointer-events-none absolute top-[69.7%] right-[12.9%] z-20 translate-x-1/2 -translate-y-[82%] scale-[0.58] sm:scale-[0.9] origin-[50%_82%]">
+          {/* Live Physics Candle Flame #1 — Anchored Dead-On Lower Candle Black Wick (x=663, y=716 -> right 18.95%, top 69.7%) */}
+          <div className="pointer-events-none absolute top-[69.7%] right-[18.95%] z-20 translate-x-1/2 -translate-y-[82%] scale-[0.58] sm:scale-[0.9] origin-[50%_82%]">
             <RealisticCandleFlame
               isLit={isCardHovered}
               seed={11}
@@ -180,8 +180,8 @@ export default function InvitationScroll({
             />
           </div>
 
-          {/* Live Physics Candle Flame #2 — Anchored Dead-On Upper Candle Black Wick */}
-          <div className="pointer-events-none absolute top-[54.7%] right-[0.4%] z-20 translate-x-1/2 -translate-y-[82%] scale-[0.64] sm:scale-[0.98] origin-[50%_82%]">
+          {/* Live Physics Candle Flame #2 — Anchored Dead-On Upper Candle Black Wick (x=749, y=567 -> right 8.44%, top 55.1%) */}
+          <div className="pointer-events-none absolute top-[55.1%] right-[8.44%] z-20 translate-x-1/2 -translate-y-[82%] scale-[0.64] sm:scale-[0.98] origin-[50%_82%]">
             <RealisticCandleFlame
               isLit={isCardHovered}
               seed={17}
