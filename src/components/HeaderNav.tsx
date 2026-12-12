@@ -2,7 +2,14 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronRight, Menu, RotateCcw, Snowflake, Sparkles, X } from "lucide-react";
+import {
+  ChevronRight,
+  Menu,
+  RotateCcw,
+  Snowflake,
+  Sparkles,
+  X,
+} from "lucide-react";
 import type { SnowMode } from "./CrystalSnowfall";
 
 interface HeaderNavProps {
@@ -49,7 +56,7 @@ export default function HeaderNav({
 }: HeaderNavProps) {
   const [activeId, setActiveId] = useState<string>("");
   const [mobileOpen, setMobileOpen] = useState(false);
-  const headerRef = useRef<HTMLElement | null>(null);
+  const navRef = useRef<HTMLElement | null>(null);
   const scrollCheckTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Track active section cleanly as the user scrolls
@@ -58,8 +65,8 @@ export default function HeaderNav({
 
     const updateActive = () => {
       rafId = 0;
-      const headerH = headerRef.current?.offsetHeight ?? 60;
-      const probeY = headerH + window.innerHeight * 0.28;
+      const navH = navRef.current?.offsetHeight ?? 64;
+      const probeY = navH + window.innerHeight * 0.28;
 
       if (window.scrollY < 160) {
         setActiveId("");
@@ -71,7 +78,7 @@ export default function HeaderNav({
         const el = document.getElementById(item.id);
         if (!el) continue;
         const rect = el.getBoundingClientRect();
-        if (rect.top <= probeY && rect.bottom > headerH) {
+        if (rect.top <= probeY && rect.bottom > navH) {
           current = item.id;
         }
       }
@@ -94,6 +101,23 @@ export default function HeaderNav({
     };
   }, []);
 
+  // Close mobile menu cleanly on Escape or when resizing to desktop
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileOpen(false);
+    };
+    const onResize = () => {
+      if (window.innerWidth >= 768) setMobileOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    window.addEventListener("resize", onResize);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("resize", onResize);
+    };
+  }, [mobileOpen]);
+
   useEffect(() => {
     return () => {
       if (scrollCheckTimerRef.current) {
@@ -102,52 +126,59 @@ export default function HeaderNav({
     };
   }, []);
 
+  const scrollToTarget = useCallback((targetId: string) => {
+    if (scrollCheckTimerRef.current) {
+      clearTimeout(scrollCheckTimerRef.current);
+    }
+
+    // Notify OrderOfService not to shift scroll height mid-navigation
+    window.dispatchEvent(
+      new CustomEvent("nav-scroll-lock", {
+        detail: { until: Date.now() + 950 },
+      })
+    );
+
+    if (targetId === "top") {
+      setActiveId("");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.history.replaceState(null, "", "#top");
+      return;
+    }
+
+    const targetEl = document.getElementById(targetId);
+    if (!targetEl) return;
+
+    const navH = navRef.current?.offsetHeight ?? 64;
+    const computeTargetTop = () =>
+      Math.max(
+        0,
+        targetEl.getBoundingClientRect().top + window.scrollY - navH - 8
+      );
+
+    setActiveId(targetId);
+    window.scrollTo({ top: computeTargetTop(), behavior: "smooth" });
+    window.history.replaceState(null, "", `#${targetId}`);
+
+    // Gentle settle check in case above-fold height shifted slightly during scroll
+    scrollCheckTimerRef.current = setTimeout(() => {
+      const expected = computeTargetTop();
+      if (Math.abs(window.scrollY - expected) > 28) {
+        window.scrollTo({ top: expected, behavior: "smooth" });
+      }
+    }, 650);
+  }, []);
+
   const handleNavigate = useCallback(
     (e: React.MouseEvent<HTMLAnchorElement>, targetId: string) => {
       e.preventDefault();
-      setMobileOpen(false);
-
-      if (scrollCheckTimerRef.current) {
-        clearTimeout(scrollCheckTimerRef.current);
+      if (mobileOpen) {
+        setMobileOpen(false);
+        requestAnimationFrame(() => scrollToTarget(targetId));
+      } else {
+        scrollToTarget(targetId);
       }
-
-      // Notify sections with dynamic scroll accordions (OrderOfService) not to shift layout mid-navigation
-      window.dispatchEvent(
-        new CustomEvent("nav-scroll-lock", {
-          detail: { until: Date.now() + 950 },
-        })
-      );
-
-      if (targetId === "top") {
-        setActiveId("");
-        window.scrollTo({ top: 0, behavior: "smooth" });
-        window.history.replaceState(null, "", "#top");
-        return;
-      }
-
-      const targetEl = document.getElementById(targetId);
-      if (!targetEl) return;
-
-      const headerH = headerRef.current?.offsetHeight ?? 60;
-      const computeTargetTop = () =>
-        Math.max(
-          0,
-          targetEl.getBoundingClientRect().top + window.scrollY - headerH - 8
-        );
-
-      setActiveId(targetId);
-      window.scrollTo({ top: computeTargetTop(), behavior: "smooth" });
-      window.history.replaceState(null, "", `#${targetId}`);
-
-      // Gentle settle check in case above-fold height shifted slightly during scroll
-      scrollCheckTimerRef.current = setTimeout(() => {
-        const expected = computeTargetTop();
-        if (Math.abs(window.scrollY - expected) > 28) {
-          window.scrollTo({ top: expected, behavior: "smooth" });
-        }
-      }, 650);
     },
-    []
+    [mobileOpen, scrollToTarget]
   );
 
   const snowShortLabel =
@@ -158,126 +189,134 @@ export default function HeaderNav({
         : "Off";
 
   return (
-    <header
-      ref={headerRef}
-      className="sticky top-0 z-40 border-b border-[#c6d7e6]/12 bg-[#040a17]/78 shadow-[0_8px_32px_rgba(2,6,16,0.42)] backdrop-blur-xl"
-    >
-      <nav
-        aria-label="Primary Navigation"
-        className="mx-auto flex min-h-[64px] sm:min-h-[76px] max-w-6xl items-center justify-between gap-2 sm:gap-4 px-3.5 py-3 sm:px-8 sm:py-3.5"
-      >
-        {/* Brand Crest Matching Hero Salvator Mundi Ornate Calligraphic Lettering + Silver Shimmer on Hover */}
-        <a
-          href="#top"
-          onClick={(e) => handleNavigate(e, "top")}
-          className="font-morris-roman-alt nav-brand-silver shrink-0 text-[1.45rem] min-[400px]:text-[1.7rem] sm:text-[2.1rem] leading-none font-normal tracking-[0.04em] drop-shadow-[0_2px_12px_rgba(3,8,18,0.85)]"
+    <>
+      <header className="sticky top-0 z-50 border-b border-[#c6d7e6]/12 bg-[#040a17]/82 shadow-[0_8px_32px_rgba(2,6,16,0.45)] backdrop-blur-xl">
+        <nav
+          ref={navRef}
+          aria-label="Primary Navigation"
+          className="mx-auto flex min-h-[64px] sm:min-h-[76px] max-w-6xl items-center justify-between gap-2 sm:gap-4 px-4 py-3 sm:px-8 sm:py-3.5"
         >
-          Salvator Mundi
-        </a>
+          {/* Brand Crest Matching Hero Salvator Mundi Ornate Calligraphic Lettering + Silver Shimmer on Hover */}
+          <a
+            href="#top"
+            onClick={(e) => handleNavigate(e, "top")}
+            className="font-morris-roman-alt nav-brand-silver shrink-0 text-[1.55rem] min-[400px]:text-[1.75rem] sm:text-[2.1rem] leading-none font-normal tracking-[0.04em] drop-shadow-[0_2px_12px_rgba(3,8,18,0.85)]"
+          >
+            Salvator Mundi
+          </a>
 
-        {/* Clean Centered Desktop Section Links */}
-        <ul className="hidden items-center gap-8 lg:gap-11 md:flex">
-          {NAV_ITEMS.map((item) => {
-            const isActive = activeId === item.id;
-            return (
-              <li key={item.href}>
-                <a
-                  href={item.href}
-                  onClick={(e) => handleNavigate(e, item.id)}
-                  aria-current={isActive ? "location" : undefined}
-                  className={`relative inline-block py-1.5 font-display text-[11px] sm:text-[11.5px] font-medium uppercase tracking-[0.22em] transition-colors duration-200 ${
-                    isActive
-                      ? "text-[#fff8e3] drop-shadow-[0_0_12px_rgba(252,231,178,0.45)]"
-                      : "text-[#c6d7e6]/80 hover:text-[#eef7fb]"
-                  }`}
-                >
-                  {item.label}
-                  <span
-                    aria-hidden="true"
-                    className={`pointer-events-none absolute inset-x-0 -bottom-1 h-[1.5px] bg-gradient-to-r from-transparent via-[#fce7b2] to-transparent transition-opacity duration-300 ${
-                      isActive ? "opacity-100" : "opacity-0"
+          {/* Clean Centered Desktop Section Links */}
+          <ul className="hidden items-center gap-8 lg:gap-11 md:flex">
+            {NAV_ITEMS.map((item) => {
+              const isActive = activeId === item.id;
+              return (
+                <li key={item.href}>
+                  <a
+                    href={item.href}
+                    onClick={(e) => handleNavigate(e, item.id)}
+                    aria-current={isActive ? "location" : undefined}
+                    className={`relative inline-block py-1.5 font-display text-[11px] sm:text-[11.5px] font-medium uppercase tracking-[0.22em] transition-colors duration-200 ${
+                      isActive
+                        ? "text-[#fff8e3] drop-shadow-[0_0_12px_rgba(252,231,178,0.45)]"
+                        : "text-[#c6d7e6]/80 hover:text-[#eef7fb]"
                     }`}
-                  />
-                </a>
-              </li>
-            );
-          })}
-        </ul>
+                  >
+                    {item.label}
+                    <span
+                      aria-hidden="true"
+                      className={`pointer-events-none absolute inset-x-0 -bottom-1 h-[1.5px] bg-gradient-to-r from-transparent via-[#fce7b2] to-transparent transition-opacity duration-300 ${
+                        isActive ? "opacity-100" : "opacity-0"
+                      }`}
+                    />
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
 
-        {/* Clean Minimal Ghost Controls */}
-        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
-          <button
-            type="button"
-            onClick={onCycleSnow}
-            className="inline-flex h-8 sm:h-9 cursor-pointer items-center gap-1.5 sm:gap-2 rounded-full border border-[#c6d7e6]/22 bg-[#08152b]/45 px-2.5 sm:px-4 font-display text-[9.5px] sm:text-[10.5px] uppercase tracking-[0.14em] sm:tracking-[0.16em] text-[#dceaf6]/90 backdrop-blur-md transition-all duration-200 hover:border-[#fce7b2]/55 hover:bg-[#0e2244]/65 hover:text-white"
-          >
-            <Snowflake
-              className={`h-3.5 w-3.5 shrink-0 text-[#dceaf6] ${
-                snowMode !== "off" ? "animate-spin" : "opacity-40"
+          {/* Clean Minimal Ghost Controls */}
+          <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
+            <button
+              type="button"
+              onClick={onCycleSnow}
+              className="inline-flex h-8 sm:h-9 cursor-pointer items-center gap-1.5 sm:gap-2 rounded-full border border-[#c6d7e6]/22 bg-[#08152b]/50 px-3 sm:px-4 font-display text-[9.5px] sm:text-[10.5px] uppercase tracking-[0.14em] sm:tracking-[0.16em] text-[#dceaf6]/90 backdrop-blur-md transition-all duration-200 hover:border-[#fce7b2]/55 hover:bg-[#0e2244]/65 hover:text-white"
+            >
+              <Snowflake
+                className={`h-3.5 w-3.5 shrink-0 text-[#dceaf6] ${
+                  snowMode !== "off" ? "animate-spin" : "opacity-40"
+                }`}
+                style={{
+                  animationDuration: snowMode === "blizzard" ? "2.4s" : "10s",
+                }}
+              />
+              <span>
+                <span className="hidden sm:inline">Snow: </span>
+                {snowShortLabel}
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={onReplaySleigh}
+              title="Replay Christmas Intro"
+              aria-label="Replay Christmas Intro"
+              className="hidden sm:inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#c6d7e6]/22 bg-[#08152b]/50 text-[#c6d7e6]/90 backdrop-blur-md transition-all duration-200 hover:border-[#fce7b2]/55 hover:bg-[#0e2244]/65 hover:text-[#fff8e3]"
+            >
+              <RotateCcw className="h-3.5 w-3.5" />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setMobileOpen((v) => !v)}
+              aria-expanded={mobileOpen}
+              aria-controls="mobile-nav-drawer"
+              aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+              className={`inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border backdrop-blur-md transition-all duration-200 md:hidden ${
+                mobileOpen
+                  ? "border-[#fce7b2]/70 bg-[#142c54]/90 text-[#fff8e3]"
+                  : "border-[#c6d7e6]/28 bg-[#08152b]/65 text-[#dceaf6] hover:border-[#fce7b2]/55 hover:text-white"
               }`}
-              style={{
-                animationDuration: snowMode === "blizzard" ? "2.4s" : "10s",
-              }}
-            />
-            <span>
-              <span className="hidden min-[400px]:inline">Snow: </span>
-              {snowShortLabel}
-            </span>
-          </button>
+            >
+              {mobileOpen ? (
+                <X className="h-4 w-4" />
+              ) : (
+                <Menu className="h-4 w-4" />
+              )}
+            </button>
+          </div>
+        </nav>
+      </header>
 
-          <button
-            type="button"
-            onClick={onReplaySleigh}
-            title="Replay Christmas Intro"
-            aria-label="Replay Christmas Intro"
-            className="inline-flex h-8 w-8 sm:h-9 sm:w-9 cursor-pointer items-center justify-center rounded-full border border-[#c6d7e6]/22 bg-[#08152b]/45 text-[#c6d7e6]/90 backdrop-blur-md transition-all duration-200 hover:border-[#fce7b2]/55 hover:bg-[#0e2244]/65 hover:text-[#fff8e3]"
-          >
-            <RotateCcw className="h-3.5 w-3.5" />
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setMobileOpen((v) => !v)}
-            aria-expanded={mobileOpen}
-            aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-            className="inline-flex h-8 w-8 sm:h-9 sm:w-9 cursor-pointer items-center justify-center rounded-full border border-[#c6d7e6]/22 bg-[#08152b]/45 text-[#c6d7e6] backdrop-blur-md transition-all duration-200 hover:border-[#fce7b2]/55 hover:text-white md:hidden"
-          >
-            {mobileOpen ? (
-              <X className="h-4 w-4" />
-            ) : (
-              <Menu className="h-4 w-4" />
-            )}
-          </button>
-        </div>
-      </nav>
-
-      {/* Bespoke Royal Frosted Glass Mobile Navigation Drawer */}
+      {/* Mobile Navigation Backdrop & Floating Royal Drawer (Rendered Outside <header> for Exact Scroll & Tap Handling!) */}
       <AnimatePresence>
         {mobileOpen && (
           <>
-            {/* Tap-outside translucent midnight scrim */}
             <motion.div
               key="mobile-scrim"
+              aria-hidden="true"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2 }}
               onClick={() => setMobileOpen(false)}
-              className="fixed inset-x-0 top-[65px] bottom-0 z-30 bg-[#020612]/65 backdrop-blur-sm md:hidden"
+              className="fixed inset-0 z-40 bg-[#020612]/70 backdrop-blur-sm md:hidden"
             />
 
             <motion.div
+              id="mobile-nav-drawer"
               key="mobile-drawer"
-              initial={{ opacity: 0, y: -12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-              className="relative z-40 mx-3 mt-2 mb-3 overflow-hidden rounded-2xl border border-[#dceaf6]/22 bg-gradient-to-b from-[#0c1f3f]/96 via-[#07142b]/98 to-[#040b18]/98 p-4 shadow-[0_24px_64px_rgba(2,6,16,0.92),inset_0_1px_0_rgba(255,248,224,0.14)] backdrop-blur-2xl md:hidden"
+              role="dialog"
+              aria-label="Mobile Navigation"
+              initial={{ opacity: 0, y: -12, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -10, scale: 0.98 }}
+              transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
+              className="fixed inset-x-3 top-[74px] sm:top-[84px] z-50 max-h-[calc(100dvh-96px)] overflow-y-auto rounded-2xl border border-[#dceaf6]/24 bg-gradient-to-b from-[#0c1f3f]/98 via-[#07142b]/98 to-[#040b18]/99 p-4 shadow-[0_24px_64px_rgba(2,6,16,0.95),inset_0_1px_0_rgba(255,248,224,0.14)] backdrop-blur-2xl md:hidden"
             >
               {/* Subtle top champagne-gold celestial aura */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 top-0 h-20"
+                className="pointer-events-none absolute inset-x-0 top-0 h-20 rounded-t-2xl"
                 style={{
                   background:
                     "radial-gradient(ellipse 75% 90% at 50% 0%, rgba(252, 231, 178, 0.12) 0%, transparent 75%)",
@@ -300,24 +339,24 @@ export default function HeaderNav({
                   return (
                     <motion.li
                       key={item.href}
-                      initial={{ opacity: 0, x: -8 }}
+                      initial={{ opacity: 0, x: -6 }}
                       animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: idx * 0.045, duration: 0.24 }}
+                      transition={{ delay: idx * 0.04, duration: 0.22 }}
                     >
                       <a
                         href={item.href}
                         onClick={(e) => handleNavigate(e, item.id)}
-                        className={`group flex items-center justify-between rounded-xl border px-3.5 py-2.5 transition-all duration-200 ${
+                        className={`group flex items-center justify-between rounded-xl border px-3.5 py-2.5 transition-all duration-200 active:scale-[0.99] ${
                           isActive
-                            ? "border-[#fce7b2]/50 bg-gradient-to-r from-[#183868]/85 via-[#10284e]/85 to-[#0a1c3a]/75 shadow-[0_6px_20px_rgba(2,8,20,0.6),inset_0_1px_0_rgba(252,231,178,0.2)]"
-                            : "border-[#c6d7e6]/12 bg-[#081730]/55 hover:border-[#dceaf6]/35 hover:bg-[#0f264b]/70"
+                            ? "border-[#fce7b2]/55 bg-gradient-to-r from-[#183868]/90 via-[#10284e]/90 to-[#0a1c3a]/80 shadow-[0_6px_20px_rgba(2,8,20,0.6),inset_0_1px_0_rgba(252,231,178,0.2)]"
+                            : "border-[#c6d7e6]/14 bg-[#081730]/65 hover:border-[#dceaf6]/35 hover:bg-[#0f264b]/75"
                         }`}
                       >
                         <div className="flex items-center gap-3">
                           <span
                             className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border font-display text-[10px] tracking-[0.06em] transition ${
                               isActive
-                                ? "border-[#fce7b2]/70 bg-[#fce7b2]/15 text-[#fce7b2]"
+                                ? "border-[#fce7b2]/75 bg-[#fce7b2]/15 text-[#fce7b2]"
                                 : "border-[#c6d7e6]/25 bg-[#061226]/80 text-[#9eb5cc] group-hover:border-[#dceaf6]/50 group-hover:text-[#eef7fb]"
                             }`}
                           >
@@ -357,7 +396,7 @@ export default function HeaderNav({
                 <button
                   type="button"
                   onClick={onCycleSnow}
-                  className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#c6d7e6]/22 bg-[#07152c]/80 px-3 py-2 font-display text-[9.5px] uppercase tracking-[0.16em] text-[#dceaf6] transition hover:border-[#fce7b2]/55 hover:text-white"
+                  className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#c6d7e6]/22 bg-[#07152c]/85 px-3 py-2.5 font-display text-[9.5px] uppercase tracking-[0.16em] text-[#dceaf6] transition active:scale-[0.98] hover:border-[#fce7b2]/55 hover:text-white"
                 >
                   <Snowflake className="h-3.5 w-3.5 text-[#fce7b2]" />
                   <span>Snow: {snowShortLabel}</span>
@@ -368,7 +407,7 @@ export default function HeaderNav({
                     setMobileOpen(false);
                     onReplaySleigh();
                   }}
-                  className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#c6d7e6]/22 bg-[#07152c]/80 px-3 py-2 font-display text-[9.5px] uppercase tracking-[0.16em] text-[#dceaf6] transition hover:border-[#fce7b2]/55 hover:text-white"
+                  className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#c6d7e6]/22 bg-[#07152c]/85 px-3 py-2.5 font-display text-[9.5px] uppercase tracking-[0.16em] text-[#dceaf6] transition active:scale-[0.98] hover:border-[#fce7b2]/55 hover:text-white"
                 >
                   <RotateCcw className="h-3.5 w-3.5 text-[#fce7b2]" />
                   <span>Replay Intro</span>
@@ -378,6 +417,6 @@ export default function HeaderNav({
           </>
         )}
       </AnimatePresence>
-    </header>
+    </>
   );
 }
