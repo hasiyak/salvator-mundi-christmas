@@ -17,108 +17,102 @@ import SilverDivider from "./SilverDivider";
  * resting quietly inside corners/spots of each liturgy card ("thenin thana tika tika")
  * without ever obstructing or covering card text.
  */
+/**
+ * Refined, natural winter snowdrifts & icy frost resting 100% FLUSH against
+ * the inner card border (zero floating gap!) with soft powdery gradients and fine frost specks.
+ */
 function CardInnerSnowPatches({ seed }: { seed: number }) {
   const flip = seed % 2 === 1;
-  const flakes = [
-    { x: "5%", y: "15%", size: 2.8, op: 0.62 },
-    { x: "11%", y: "82%", size: 2.5, op: 0.55 },
-    { x: "18%", y: "28%", size: 2.0, op: 0.44 },
-    { x: "27%", y: "10%", size: 2.2, op: 0.48 },
-    { x: "38%", y: "90%", size: 2.6, op: 0.46 },
-    { x: "52%", y: "14%", size: 1.9, op: 0.42 },
-    { x: "66%", y: "12%", size: 2.3, op: 0.5 },
-    { x: "79%", y: "22%", size: 2.8, op: 0.58 },
-    { x: "88%", y: "14%", size: 2.4, op: 0.56 },
-    { x: "93%", y: "72%", size: 2.7, op: 0.58 },
-    { x: "82%", y: "88%", size: 2.4, op: 0.52 },
-    { x: "70%", y: "84%", size: 2.0, op: 0.44 },
-    { x: "22%", y: "74%", size: 2.1, op: 0.42 },
-    { x: "90%", y: "46%", size: 2.0, op: 0.42 },
-    { x: "8%", y: "52%", size: 1.8, op: 0.38 },
+  const specks = [
+    { x: "7%", y: "18%", size: 2.2, op: 0.55 },
+    { x: "14%", y: "84%", size: 2.4, op: 0.6 },
+    { x: "26%", y: "92%", size: 1.8, op: 0.5 },
+    { x: "44%", y: "12%", size: 1.6, op: 0.38 },
+    { x: "68%", y: "14%", size: 2.0, op: 0.45 },
+    { x: "82%", y: "22%", size: 2.3, op: 0.52 },
+    { x: "90%", y: "80%", size: 2.5, op: 0.62 },
+    { x: "78%", y: "90%", size: 2.1, op: 0.55 },
+    { x: "93%", y: "48%", size: 1.7, op: 0.4 },
+    { x: "6%", y: "62%", size: 1.8, op: 0.42 },
   ];
 
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 overflow-hidden rounded-xl select-none"
+      className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit] select-none"
     >
-      {/* Prominent natural powdery snow drift patch tucked into bottom corner */}
-      <div
-        className={`absolute bottom-0 ${flip ? "left-0" : "right-0"} w-36 sm:w-48 opacity-[0.48]`}
-        style={{
-          maskImage:
-            "radial-gradient(ellipse 84% 92% at 50% 100%, black 0%, rgba(0,0,0,0.72) 48%, transparent 84%)",
-          WebkitMaskImage:
-            "radial-gradient(ellipse 84% 92% at 50% 100%, black 0%, rgba(0,0,0,0.72) 48%, transparent 84%)",
-        }}
+      {/* Flush Bottom-Edge Natural Settled Snow Bank (Zero Gap Against Bottom Border!) */}
+      <svg
+        viewBox="0 0 400 28"
+        preserveAspectRatio="none"
+        className={`absolute inset-x-0 bottom-0 h-[18px] w-full ${
+          flip ? "-scale-x-100" : ""
+        }`}
+        fill="none"
       >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/images/card-snow-cap.png"
-          alt=""
-          draggable={false}
-          className={`block h-auto w-full brightness-[1.06] ${flip ? "-scale-x-100" : ""}`}
+        <defs>
+          <linearGradient id={`flushSnowBot-${seed}`} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#e8f4ff" stopOpacity="0.44" />
+            <stop offset="55%" stopColor="#cfe5f8" stopOpacity="0.28" />
+            <stop offset="100%" stopColor="#b0d2f0" stopOpacity="0.46" />
+          </linearGradient>
+        </defs>
+        {/* Two organic low snowbanks sitting completely flush against y=28 (bottom border) */}
+        <path
+          d="M0 28 L0 19 C22 14 52 17 82 22 C110 26 135 28 168 28 L230 28 C264 28 294 21 330 14 C358 9 382 12 400 17 L400 28 Z"
+          fill={`url(#flushSnowBot-${seed})`}
         />
-      </div>
+        {/* Crisp soft white crest along the flush snowbank */}
+        <path
+          d="M0 19 C22 14 52 17 82 22 C110 26 135 28 168 28 M230 28 C264 28 294 21 330 14 C358 9 382 12 400 17"
+          stroke="#ffffff"
+          strokeOpacity="0.42"
+          strokeWidth="1.2"
+          strokeLinecap="round"
+        />
+      </svg>
 
-      {/* Secondary smaller powdery snow patch tucked along the opposite bottom side */}
-      <div
-        className={`absolute bottom-0 ${flip ? "right-4" : "left-4"} w-24 sm:w-32 opacity-[0.34]`}
-        style={{
-          maskImage:
-            "radial-gradient(ellipse 80% 88% at 50% 100%, black 0%, rgba(0,0,0,0.6) 44%, transparent 82%)",
-          WebkitMaskImage:
-            "radial-gradient(ellipse 80% 88% at 50% 100%, black 0%, rgba(0,0,0,0.6) 44%, transparent 82%)",
-        }}
+      {/* Flush Top-Corner Subtle Frost Rim Clinging Directly to Top Border (Zero Gap!) */}
+      <svg
+        viewBox="0 0 400 18"
+        preserveAspectRatio="none"
+        className={`absolute inset-x-0 top-0 h-[12px] w-full ${
+          flip ? "" : "-scale-x-100"
+        }`}
+        fill="none"
       >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/images/card-snow-cap.png"
-          alt=""
-          draggable={false}
-          className={`block h-auto w-full brightness-[1.05] ${flip ? "" : "-scale-x-100"}`}
+        <defs>
+          <linearGradient id={`flushSnowTop-${seed}`} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#eef7ff" stopOpacity="0.38" />
+            <stop offset="100%" stopColor="#b8d8f4" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+        <path
+          d="M0 0 L155 0 C122 5 88 9 52 11 C28 12 10 10 0 13 Z"
+          fill={`url(#flushSnowTop-${seed})`}
         />
-      </div>
+      </svg>
 
-      {/* Soft snow frost dusting tucked quietly into the opposite top corner */}
+      {/* Soft Icy Corner Frost Mist Hugging the Rounded Glass Border */}
       <div
-        className={`absolute top-0 ${flip ? "right-1" : "left-1"} w-28 sm:w-36 opacity-[0.32] -scale-y-100`}
-        style={{
-          maskImage:
-            "radial-gradient(ellipse 78% 88% at 50% 100%, black 0%, rgba(0,0,0,0.55) 45%, transparent 82%)",
-          WebkitMaskImage:
-            "radial-gradient(ellipse 78% 88% at 50% 100%, black 0%, rgba(0,0,0,0.55) 45%, transparent 82%)",
-        }}
-      >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/images/card-snow-cap.png"
-          alt=""
-          draggable={false}
-          className="block h-auto w-full brightness-[1.05]"
-        />
-      </div>
-
-      {/* Icy winter rime glow clinging to corners */}
-      <div
-        className={`absolute -bottom-5 ${flip ? "-left-5" : "-right-5"} h-28 w-36 rounded-full`}
+        className={`absolute bottom-0 ${flip ? "left-0" : "right-0"} h-20 w-36`}
         style={{
           background:
-            "radial-gradient(circle, rgba(226, 244, 255, 0.28) 0%, rgba(186, 220, 248, 0.08) 54%, transparent 78%)",
-          filter: "blur(6px)",
+            "radial-gradient(ellipse 90% 85% at 80% 100%, rgba(226, 244, 255, 0.2) 0%, rgba(186, 220, 248, 0.06) 52%, transparent 80%)",
+          transform: flip ? "scaleX(-1)" : undefined,
         }}
       />
       <div
-        className={`absolute -top-5 ${flip ? "-right-5" : "-left-5"} h-22 w-32 rounded-full`}
+        className={`absolute top-0 ${flip ? "right-0" : "left-0"} h-14 w-32`}
         style={{
           background:
-            "radial-gradient(circle, rgba(226, 244, 255, 0.22) 0%, transparent 74%)",
-          filter: "blur(6px)",
+            "radial-gradient(ellipse 90% 85% at 15% 0%, rgba(226, 244, 255, 0.16) 0%, transparent 78%)",
+          transform: flip ? "scaleX(-1)" : undefined,
         }}
       />
 
-      {/* Scattered delicate powdery snow specks resting here and there inside the glass */}
-      {flakes.map((f, i) => (
+      {/* Fine Glistening Snow & Frost Crystal Specks Inside the Card */}
+      {specks.map((f, i) => (
         <span
           key={i}
           className="absolute rounded-full bg-[#eef7ff]"
@@ -129,42 +123,10 @@ function CardInnerSnowPatches({ seed }: { seed: number }) {
             width: `${f.size}px`,
             height: `${f.size}px`,
             opacity: f.op,
-            boxShadow: "0 0 5px rgba(226, 242, 255, 0.85)",
+            boxShadow: "0 0 4px rgba(226, 242, 255, 0.85)",
           }}
         />
       ))}
-
-      {/* Delicate translucent frost crystal accents tucked near corners */}
-      <svg
-        viewBox="0 0 24 24"
-        className={`absolute ${flip ? "left-4 bottom-3" : "right-4 bottom-3"} h-4 w-4 text-[#eef7fb]/55`}
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.35"
-        strokeLinecap="round"
-      >
-        <path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" />
-      </svg>
-      <svg
-        viewBox="0 0 24 24"
-        className={`absolute ${flip ? "right-10 top-3" : "left-10 top-3"} h-3 w-3 text-[#eef7fb]/45`}
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.4"
-        strokeLinecap="round"
-      >
-        <path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" />
-      </svg>
-      <svg
-        viewBox="0 0 24 24"
-        className={`absolute ${flip ? "right-6 bottom-4" : "left-6 bottom-4"} h-2.5 w-2.5 text-[#dceaf6]/40`}
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.4"
-        strokeLinecap="round"
-      >
-        <path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" />
-      </svg>
     </div>
   );
 }

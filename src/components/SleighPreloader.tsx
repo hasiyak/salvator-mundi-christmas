@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 
 interface SleighPreloaderProps {
@@ -31,6 +31,8 @@ export default function SleighPreloader({
   visible,
   onFinish,
 }: SleighPreloaderProps) {
+  const [isParting, setIsParting] = useState(false);
+
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const trackRef = useRef<HTMLDivElement | null>(null);
   const innerTubeRef = useRef<HTMLDivElement | null>(null);
@@ -46,8 +48,12 @@ export default function SleighPreloader({
   const pctTextRef = useRef<HTMLSpanElement | null>(null);
 
   useEffect(() => {
-    if (!visible) return;
+    if (!visible) {
+      setIsParting(false);
+      return;
+    }
 
+    setIsParting(false);
     if (pctTextRef.current) {
       pctTextRef.current.textContent = "0%";
     }
@@ -111,8 +117,9 @@ export default function SleighPreloader({
     }
 
     const sparkles: SparkleDot[] = [];
-    const duration = 3300;
-    const holdAtFullMs = 760;
+    const duration = 3200;
+    const holdAtFullMs = 520;
+    const partingDurationMs = 1050;
     const startTime = performance.now();
     let prevNow = startTime;
     let lastPct = -1;
@@ -121,16 +128,22 @@ export default function SleighPreloader({
     let treeSparkleBurstDone = false;
     let rafId = 0;
     let finishTimer: ReturnType<typeof setTimeout> | null = null;
+    let partingStarted = false;
     let finished = false;
 
-    const finishOnce = () => {
-      if (finished) return;
-      finished = true;
-      onFinish();
+    const triggerPartingReveal = () => {
+      if (partingStarted) return;
+      partingStarted = true;
+      setIsParting(true);
+      finishTimer = setTimeout(() => {
+        if (finished) return;
+        finished = true;
+        onFinish();
+      }, partingDurationMs);
     };
 
     // Safety fallback in case requestAnimationFrame is throttled in a background tab
-    const safetyTimer = setTimeout(finishOnce, duration + holdAtFullMs + 1400);
+    const safetyTimer = setTimeout(triggerPartingReveal, duration + holdAtFullMs + 1400);
 
     const frame = (now: number) => {
       const dtMs = Math.min(34, Math.max(4, now - prevNow));
@@ -303,9 +316,7 @@ export default function SleighPreloader({
       if (elapsed < duration + holdAtFullMs) {
         rafId = requestAnimationFrame(frame);
       } else {
-        finishTimer = setTimeout(() => {
-          finishOnce();
-        }, 40);
+        triggerPartingReveal();
       }
     };
 
@@ -325,26 +336,93 @@ export default function SleighPreloader({
         <motion.div
           key="sleigh-preloader"
           initial={{ opacity: 1 }}
-          exit={{ opacity: 0, scale: 1.015 }}
-          transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed inset-0 z-50 flex flex-col items-center justify-center overflow-hidden bg-[#040c1a] px-6 select-none"
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.3 }}
+          className="fixed inset-0 z-50 flex flex-col items-center justify-center overflow-hidden px-5 sm:px-6 select-none"
         >
-          {/* Real Old Jerusalem Starry Midnight Archway Backdrop */}
-          <div
+          {/* Left Midnight Sanctuary Gate Panel (Parts Smoothly Left at 100%) */}
+          <motion.div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-cover bg-center bg-no-repeat scale-105"
-            style={{
-              backgroundImage: 'url("/images/jerusalem-night-bg.jpg")',
-            }}
-          />
+            initial={{ x: "0%" }}
+            animate={isParting ? { x: "-100%" } : { x: "0%" }}
+            transition={{ duration: 1.02, delay: 0.14, ease: [0.76, 0, 0.24, 1] }}
+            className="pointer-events-none absolute inset-y-0 left-0 w-1/2 overflow-hidden bg-[#040c1a] will-change-transform"
+          >
+            <div
+              className="absolute inset-y-0 left-0 w-[200%] bg-cover bg-center bg-no-repeat scale-105"
+              style={{
+                backgroundImage: 'url("/images/jerusalem-night-bg.jpg")',
+              }}
+            />
+            <div
+              className="absolute inset-y-0 left-0 w-[200%]"
+              style={{
+                background:
+                  "radial-gradient(ellipse 75% 68% at 50% 48%, rgba(6, 18, 38, 0.48) 0%, rgba(4, 11, 24, 0.78) 65%, rgba(3, 8, 18, 0.92) 100%)",
+              }}
+            />
+            {/* Gleaming Gold-Silver Sanctuary Door Inner Trim */}
+            <div
+              className={`absolute inset-y-0 right-0 w-[1.5px] transition-opacity duration-300 ${
+                isParting ? "opacity-100" : "opacity-0"
+              }`}
+              style={{
+                background:
+                  "linear-gradient(180deg, transparent 0%, rgba(252, 231, 178, 0.85) 30%, rgba(255, 252, 240, 1) 50%, rgba(252, 231, 178, 0.85) 70%, transparent 100%)",
+                boxShadow: "0 0 18px rgba(252, 231, 178, 0.9)",
+              }}
+            />
+          </motion.div>
 
-          {/* Balanced Dark Midnight Vignette */}
-          <div
+          {/* Right Midnight Sanctuary Gate Panel (Parts Smoothly Right at 100%) */}
+          <motion.div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0"
+            initial={{ x: "0%" }}
+            animate={isParting ? { x: "100%" } : { x: "0%" }}
+            transition={{ duration: 1.02, delay: 0.14, ease: [0.76, 0, 0.24, 1] }}
+            className="pointer-events-none absolute inset-y-0 right-0 w-1/2 overflow-hidden bg-[#040c1a] will-change-transform"
+          >
+            <div
+              className="absolute inset-y-0 right-0 w-[200%] bg-cover bg-center bg-no-repeat scale-105"
+              style={{
+                backgroundImage: 'url("/images/jerusalem-night-bg.jpg")',
+              }}
+            />
+            <div
+              className="absolute inset-y-0 right-0 w-[200%]"
+              style={{
+                background:
+                  "radial-gradient(ellipse 75% 68% at 50% 48%, rgba(6, 18, 38, 0.48) 0%, rgba(4, 11, 24, 0.78) 65%, rgba(3, 8, 18, 0.92) 100%)",
+              }}
+            />
+            {/* Gleaming Gold-Silver Sanctuary Door Inner Trim */}
+            <div
+              className={`absolute inset-y-0 left-0 w-[1.5px] transition-opacity duration-300 ${
+                isParting ? "opacity-100" : "opacity-0"
+              }`}
+              style={{
+                background:
+                  "linear-gradient(180deg, transparent 0%, rgba(252, 231, 178, 0.85) 30%, rgba(255, 252, 240, 1) 50%, rgba(252, 231, 178, 0.85) 70%, transparent 100%)",
+                boxShadow: "0 0 18px rgba(252, 231, 178, 0.9)",
+              }}
+            />
+          </motion.div>
+
+          {/* Radiant Bethlehem Starlight Burst Blooming as the Sanctuary Gates Part */}
+          <motion.div
+            aria-hidden="true"
+            initial={{ opacity: 0, scale: 0.35 }}
+            animate={
+              isParting
+                ? { opacity: [0, 0.95, 0], scale: [0.35, 1.45, 2.2] }
+                : { opacity: 0, scale: 0.35 }
+            }
+            transition={{ duration: 0.95, ease: [0.22, 1, 0.36, 1] }}
+            className="pointer-events-none absolute top-1/2 left-1/2 z-30 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full"
             style={{
               background:
-                "radial-gradient(ellipse 75% 68% at 50% 48%, rgba(6, 18, 38, 0.48) 0%, rgba(4, 11, 24, 0.78) 65%, rgba(3, 8, 18, 0.92) 100%)",
+                "radial-gradient(circle, rgba(255, 252, 238, 0.92) 0%, rgba(252, 231, 178, 0.48) 28%, rgba(196, 226, 252, 0.14) 58%, transparent 78%)",
+              filter: "blur(14px)",
             }}
           />
 
@@ -352,10 +430,21 @@ export default function SleighPreloader({
           <canvas
             ref={canvasRef}
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 z-10 h-full w-full"
+            className={`pointer-events-none absolute inset-0 z-10 h-full w-full transition-opacity duration-500 ${
+              isParting ? "opacity-0" : "opacity-100"
+            }`}
           />
 
-          <div className="relative z-20 flex w-full max-w-2xl flex-col items-center text-center">
+          <motion.div
+            initial={{ opacity: 1, scale: 1, y: 0 }}
+            animate={
+              isParting
+                ? { opacity: 0, scale: 1.07, y: -12 }
+                : { opacity: 1, scale: 1, y: 0 }
+            }
+            transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+            className="relative z-20 flex w-full max-w-2xl flex-col items-center text-center"
+          >
             {/* Centered Hero "Salvator Mundi" Logo Artwork */}
             <div className="w-[min(78vw,360px)] sm:w-[min(52vw,400px)] aspect-[864/560]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -569,7 +658,7 @@ export default function SleighPreloader({
                 </span>
               </p>
             </div>
-          </div>
+          </motion.div>
         </motion.div>
       )}
     </AnimatePresence>

@@ -125,7 +125,7 @@ export default function InvitationScroll({
       id="invitation"
       className="scroll-mt-20 relative mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-24"
     >
-      {/* Generous Wide Formal Luxury Invitation Card */}
+      {/* Wide Clean Formal Luxury Invitation Card — Single Intact Uncropped Artwork (Zero Overlaps!) */}
       <motion.article
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -135,144 +135,67 @@ export default function InvitationScroll({
         onMouseLeave={handleCardPointerLeave}
         onTouchStart={() => setIsCardHovered(true)}
         onPointerMove={handleCardPointerMove}
-        className={`relative mx-auto w-full max-w-[820px] min-h-[640px] sm:min-h-[780px] overflow-hidden rounded-2xl border bg-[#0e192a] transition-all duration-700 ${
+        className={`relative mx-auto w-full max-w-[740px] sm:aspect-[740/980] overflow-hidden rounded-2xl border bg-[#0e192a] transition-all duration-700 ${
           isCardHovered
             ? "border-[#dceaf6]/50 shadow-[0_34px_95px_rgba(2,6,16,0.96),0_0_45px_rgba(252,214,132,0.16)]"
             : "border-[#c6d7e6]/25 shadow-[0_30px_86px_rgba(2,6,16,0.92)]"
         }`}
       >
-        {/* Seamless Extended Double Silver Border Lines Connecting Widened Left & Right Frames */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-[12%] top-[3.1%] z-10 flex flex-col gap-[5px] opacity-55"
-        >
-          <span className="h-px w-full bg-gradient-to-r from-[#c6d7e6]/80 via-[#dceaf6]/70 to-[#c6d7e6]/80" />
-          <span className="h-px w-full bg-gradient-to-r from-[#c6d7e6]/45 via-[#dceaf6]/45 to-[#c6d7e6]/45" />
-        </div>
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-[12%] bottom-[3.6%] z-10 flex flex-col gap-[5px] opacity-55"
-        >
-          <span className="h-px w-full bg-gradient-to-r from-[#c6d7e6]/45 via-[#dceaf6]/45 to-[#c6d7e6]/45" />
-          <span className="h-px w-full bg-gradient-to-r from-[#c6d7e6]/80 via-[#dceaf6]/70 to-[#c6d7e6]/80" />
-        </div>
-
-        {/* Uncropped Exact-Aspect Invitation Artwork (Left Bow, Center Star, Right Unlit Candles) */}
+        {/* Single 100% Seamless Intact Artwork (Zero Duplicated Bows, Zero Misaligned Borders, Exact Wick Alignment!) */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
         >
-          {/* Ambient Starry Midnight Sky Backing */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/invitation-card-unlit.jpg"
+            alt=""
+            draggable={false}
+            className={`h-full w-full object-fill transition-all duration-700 ${
+              isCardHovered
+                ? "brightness-[1.1] saturate-[1.35] contrast-[1.04]"
+                : "brightness-[0.74] saturate-[0.74] contrast-[1.02]"
+            }`}
+          />
+
+          {/* Warm Candlelight Glow Illuminating Wax Crowns, Brass Holder & Ribbon on Hover */}
           <div
-            className="absolute inset-0"
+            className={`pointer-events-none absolute right-[-4%] bottom-[16%] h-[48%] w-[46%] rounded-full transition-opacity duration-700 ${
+              isCardHovered ? "animate-wax-glow opacity-100" : "opacity-0"
+            }`}
             style={{
               background:
-                "radial-gradient(ellipse 70% 55% at 50% 24%, rgba(28, 52, 86, 0.55) 0%, rgba(14, 25, 42, 0.92) 65%, #0b1525 100%)",
+                "radial-gradient(ellipse at 78% 58%, rgba(255, 206, 112, 0.36) 0%, rgba(242, 148, 48, 0.14) 48%, transparent 76%)",
+              filter: "blur(16px)",
             }}
           />
 
-          {/* Center Bethlehem Star ONLY (uncropped 682:1024, responsive height on mobile) */}
-          <div className="pointer-events-none absolute top-0 left-1/2 h-[480px] sm:h-full aspect-[682/1024] -translate-x-1/2">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/images/invitation-card-unlit.jpg"
-              alt=""
-              draggable={false}
-              className={`h-full w-full object-fill mix-blend-lighten transition-all duration-700 ${
-                isCardHovered
-                  ? "opacity-92 brightness-[1.14] saturate-[1.35]"
-                  : "opacity-65 brightness-[0.82] saturate-[0.85]"
-              }`}
-              style={{
-                maskImage:
-                  "linear-gradient(to right, transparent 0%, transparent 40%, black 47%, black 55%, transparent 62%, transparent 100%)",
-                WebkitMaskImage:
-                  "linear-gradient(to right, transparent 0%, transparent 40%, black 47%, black 55%, transparent 62%, transparent 100%)",
-              }}
+          {/* Live Physics Candle Flame #1 — Anchored Dead-On Lower Candle Black Wick */}
+          <div className="pointer-events-none absolute top-[69.7%] right-[12.9%] z-20 translate-x-1/2 -translate-y-[82%] scale-[0.58] sm:scale-[0.9] origin-[50%_82%]">
+            <RealisticCandleFlame
+              isLit={isCardHovered}
+              seed={11}
+              breezeRef={breezeRef}
+              flameScale={0.94}
             />
           </div>
 
-          {/* Left Velvet Bow, Silver Bauble & Pine Frame (scales cleanly on mobile without overlapping center) */}
-          <div className="pointer-events-none absolute top-0 left-0 h-[430px] sm:h-full aspect-[682/1024]">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/images/invitation-card-unlit.jpg"
-              alt=""
-              draggable={false}
-              className={`h-full w-full object-fill transition-all duration-700 ${
-                isCardHovered
-                  ? "opacity-98 brightness-[1.12] saturate-[1.38] contrast-[1.04]"
-                  : "opacity-80 brightness-[0.72] saturate-[0.74]"
-              }`}
-              style={{
-                maskImage:
-                  "linear-gradient(to right, black 0%, black 34%, transparent 50%)",
-                WebkitMaskImage:
-                  "linear-gradient(to right, black 0%, black 34%, transparent 50%)",
-              }}
+          {/* Live Physics Candle Flame #2 — Anchored Dead-On Upper Candle Black Wick */}
+          <div className="pointer-events-none absolute top-[54.7%] right-[0.4%] z-20 translate-x-1/2 -translate-y-[82%] scale-[0.64] sm:scale-[0.98] origin-[50%_82%]">
+            <RealisticCandleFlame
+              isLit={isCardHovered}
+              seed={17}
+              breezeRef={breezeRef}
+              flameScale={1.04}
             />
           </div>
 
-          {/* Right Pine, Filigree & Candles (uncropped 682:1024 -> EXACT wick coordinates on mobile & desktop!) */}
-          <div className="pointer-events-none absolute bottom-0 sm:top-0 right-0 h-[460px] sm:h-full aspect-[682/1024]">
-            {/* Clean Unlit Candle Artwork (charred black wicks clearly visible, zero fake dark circles) */}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/images/invitation-card-unlit.jpg"
-              alt=""
-              draggable={false}
-              className={`h-full w-full object-fill transition-all duration-700 ${
-                isCardHovered
-                  ? "opacity-98 brightness-[1.12] saturate-[1.38] contrast-[1.04]"
-                  : "opacity-80 brightness-[0.7] saturate-[0.72]"
-              }`}
-              style={{
-                maskImage:
-                  "linear-gradient(to left, black 0%, black 34%, transparent 52%)",
-                WebkitMaskImage:
-                  "linear-gradient(to left, black 0%, black 34%, transparent 52%)",
-              }}
-            />
-
-            {/* Warm Candlelight Glow Illuminating Wax Crowns, Brass Holder & Ribbon on Hover */}
-            <div
-              className={`pointer-events-none absolute right-[-4%] bottom-[16%] h-[50%] w-[56%] rounded-full transition-opacity duration-700 ${
-                isCardHovered ? "animate-wax-glow opacity-100" : "opacity-0"
-              }`}
-              style={{
-                background:
-                  "radial-gradient(ellipse at 78% 58%, rgba(255, 206, 112, 0.36) 0%, rgba(242, 148, 48, 0.14) 48%, transparent 76%)",
-                filter: "blur(16px)",
-              }}
-            />
-
-            {/* Live Physics Candle Flame #1 — Anchored Dead-On Lower Candle Black Wick */}
-            <div className="pointer-events-none absolute top-[69.7%] right-[12.9%] z-20 translate-x-1/2 -translate-y-[82%] scale-[0.58] sm:scale-[0.9] origin-[50%_82%]">
-              <RealisticCandleFlame
-                isLit={isCardHovered}
-                seed={11}
-                breezeRef={breezeRef}
-                flameScale={0.94}
-              />
-            </div>
-
-            {/* Live Physics Candle Flame #2 — Anchored Dead-On Upper Candle Black Wick */}
-            <div className="pointer-events-none absolute top-[54.7%] right-[0.4%] z-20 translate-x-1/2 -translate-y-[82%] scale-[0.64] sm:scale-[0.98] origin-[50%_82%]">
-              <RealisticCandleFlame
-                isLit={isCardHovered}
-                seed={17}
-                breezeRef={breezeRef}
-                flameScale={1.04}
-              />
-            </div>
-          </div>
-
-          {/* Subtle Center Legibility Cushion */}
+          {/* Subtle Center Legibility Cushion keeping text razor-sharp */}
           <div
             className="pointer-events-none absolute inset-0"
             style={{
               background:
-                "radial-gradient(ellipse 52% 56% at 50% 54%, rgba(8, 17, 32, 0.35) 0%, transparent 74%)",
+                "radial-gradient(ellipse 52% 56% at 50% 54%, rgba(8, 17, 32, 0.36) 0%, transparent 74%)",
             }}
           />
         </div>
