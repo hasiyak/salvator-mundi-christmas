@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Menu, RotateCcw, Snowflake, X } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import { ChevronRight, Menu, RotateCcw, Snowflake, Sparkles, X } from "lucide-react";
 import type { SnowMode } from "./CrystalSnowfall";
 
 interface HeaderNavProps {
@@ -11,10 +12,34 @@ interface HeaderNavProps {
 }
 
 const NAV_ITEMS = [
-  { id: "invitation", href: "#invitation", label: "Invitation" },
-  { id: "programme", href: "#programme", label: "Order of Service" },
-  { id: "candlelight", href: "#candlelight", label: "Candlelight" },
-  { id: "countdown", href: "#countdown", label: "Gathering" },
+  {
+    id: "invitation",
+    href: "#invitation",
+    numeral: "I",
+    label: "Invitation",
+    sub: "Royal Christmas Proclamation",
+  },
+  {
+    id: "programme",
+    href: "#programme",
+    numeral: "II",
+    label: "Order of Service",
+    sub: "Sacred Readings & Carols",
+  },
+  {
+    id: "candlelight",
+    href: "#candlelight",
+    numeral: "III",
+    label: "Candlelight",
+    sub: "Sanctuary Vigil & Prayers",
+  },
+  {
+    id: "countdown",
+    href: "#countdown",
+    numeral: "IV",
+    label: "Gathering",
+    sub: "Mon 21 Dec · 6:00 PM",
+  },
 ] as const;
 
 export default function HeaderNav({
@@ -226,31 +251,133 @@ export default function HeaderNav({
         </div>
       </nav>
 
-      {/* Mobile Dropdown Navigation */}
-      {mobileOpen && (
-        <div className="border-t border-[#c6d7e6]/12 bg-[#040a17]/95 px-5 py-4 backdrop-blur-xl md:hidden">
-          <ul className="flex flex-col gap-1.5">
-            {NAV_ITEMS.map((item) => {
-              const isActive = activeId === item.id;
-              return (
-                <li key={item.href}>
-                  <a
-                    href={item.href}
-                    onClick={(e) => handleNavigate(e, item.id)}
-                    className={`block rounded-lg px-3.5 py-2.5 font-display text-xs uppercase tracking-[0.22em] transition ${
-                      isActive
-                        ? "bg-[#10264a]/65 text-[#fce7b2]"
-                        : "text-[#c6d7e6] hover:bg-[#0c1d3a]/55 hover:text-white"
-                    }`}
-                  >
-                    {item.label}
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      )}
+      {/* Bespoke Royal Frosted Glass Mobile Navigation Drawer */}
+      <AnimatePresence>
+        {mobileOpen && (
+          <>
+            {/* Tap-outside translucent midnight scrim */}
+            <motion.div
+              key="mobile-scrim"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              onClick={() => setMobileOpen(false)}
+              className="fixed inset-x-0 top-[65px] bottom-0 z-30 bg-[#020612]/65 backdrop-blur-sm md:hidden"
+            />
+
+            <motion.div
+              key="mobile-drawer"
+              initial={{ opacity: 0, y: -12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+              className="relative z-40 mx-3 mt-2 mb-3 overflow-hidden rounded-2xl border border-[#dceaf6]/22 bg-gradient-to-b from-[#0c1f3f]/96 via-[#07142b]/98 to-[#040b18]/98 p-4 shadow-[0_24px_64px_rgba(2,6,16,0.92),inset_0_1px_0_rgba(255,248,224,0.14)] backdrop-blur-2xl md:hidden"
+            >
+              {/* Subtle top champagne-gold celestial aura */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 top-0 h-20"
+                style={{
+                  background:
+                    "radial-gradient(ellipse 75% 90% at 50% 0%, rgba(252, 231, 178, 0.12) 0%, transparent 75%)",
+                }}
+              />
+
+              {/* Centered Editorial Drawer Eyebrow */}
+              <div className="relative mb-3 flex items-center justify-center gap-2.5">
+                <span className="h-px flex-1 bg-gradient-to-r from-transparent to-[#fce7b2]/35" />
+                <span className="inline-flex items-center gap-1.5 font-display text-[9px] uppercase tracking-[0.28em] text-[#fce7b2]/90">
+                  <Sparkles className="h-2.5 w-2.5" />
+                  Sanctuary Guide
+                </span>
+                <span className="h-px flex-1 bg-gradient-to-l from-transparent to-[#fce7b2]/35" />
+              </div>
+
+              <ul className="relative flex flex-col gap-2">
+                {NAV_ITEMS.map((item, idx) => {
+                  const isActive = activeId === item.id;
+                  return (
+                    <motion.li
+                      key={item.href}
+                      initial={{ opacity: 0, x: -8 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: idx * 0.045, duration: 0.24 }}
+                    >
+                      <a
+                        href={item.href}
+                        onClick={(e) => handleNavigate(e, item.id)}
+                        className={`group flex items-center justify-between rounded-xl border px-3.5 py-2.5 transition-all duration-200 ${
+                          isActive
+                            ? "border-[#fce7b2]/50 bg-gradient-to-r from-[#183868]/85 via-[#10284e]/85 to-[#0a1c3a]/75 shadow-[0_6px_20px_rgba(2,8,20,0.6),inset_0_1px_0_rgba(252,231,178,0.2)]"
+                            : "border-[#c6d7e6]/12 bg-[#081730]/55 hover:border-[#dceaf6]/35 hover:bg-[#0f264b]/70"
+                        }`}
+                      >
+                        <div className="flex items-center gap-3">
+                          <span
+                            className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border font-display text-[10px] tracking-[0.06em] transition ${
+                              isActive
+                                ? "border-[#fce7b2]/70 bg-[#fce7b2]/15 text-[#fce7b2]"
+                                : "border-[#c6d7e6]/25 bg-[#061226]/80 text-[#9eb5cc] group-hover:border-[#dceaf6]/50 group-hover:text-[#eef7fb]"
+                            }`}
+                          >
+                            {item.numeral}
+                          </span>
+                          <div className="text-left">
+                            <span
+                              className={`block font-display text-[11px] font-medium uppercase tracking-[0.2em] ${
+                                isActive
+                                  ? "text-[#fff8e3]"
+                                  : "text-[#dceaf6] group-hover:text-white"
+                              }`}
+                            >
+                              {item.label}
+                            </span>
+                            <span className="block font-body text-[11.5px] italic text-[#9eb5cc]/85">
+                              {item.sub}
+                            </span>
+                          </div>
+                        </div>
+
+                        <ChevronRight
+                          className={`h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 ${
+                            isActive
+                              ? "text-[#fce7b2]"
+                              : "text-[#8ea4b8]/70 group-hover:text-[#dceaf6]"
+                          }`}
+                        />
+                      </a>
+                    </motion.li>
+                  );
+                })}
+              </ul>
+
+              {/* Clean Utility Action Row Inside Mobile Menu */}
+              <div className="relative mt-3.5 grid grid-cols-2 gap-2 border-t border-[#c6d7e6]/14 pt-3">
+                <button
+                  type="button"
+                  onClick={onCycleSnow}
+                  className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#c6d7e6]/22 bg-[#07152c]/80 px-3 py-2 font-display text-[9.5px] uppercase tracking-[0.16em] text-[#dceaf6] transition hover:border-[#fce7b2]/55 hover:text-white"
+                >
+                  <Snowflake className="h-3.5 w-3.5 text-[#fce7b2]" />
+                  <span>Snow: {snowShortLabel}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileOpen(false);
+                    onReplaySleigh();
+                  }}
+                  className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#c6d7e6]/22 bg-[#07152c]/80 px-3 py-2 font-display text-[9.5px] uppercase tracking-[0.16em] text-[#dceaf6] transition hover:border-[#fce7b2]/55 hover:text-white"
+                >
+                  <RotateCcw className="h-3.5 w-3.5 text-[#fce7b2]" />
+                  <span>Replay Intro</span>
+                </button>
+              </div>
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

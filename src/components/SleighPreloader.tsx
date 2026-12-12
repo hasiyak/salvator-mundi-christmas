@@ -340,12 +340,16 @@ export default function SleighPreloader({
           transition={{ duration: 0.3 }}
           className="fixed inset-0 z-50 flex flex-col items-center justify-center overflow-hidden px-5 sm:px-6 select-none"
         >
-          {/* Royal Velvet Theatre Curtain Valance & Golden Rod Along Top Edge */}
+          {/* Royal Velvet Theatre Curtain Valance & Golden Rod Along Top Edge (Appears as Curtains Part) */}
           <motion.div
             aria-hidden="true"
-            initial={{ y: "0%", opacity: 1 }}
-            animate={isParting ? { y: "-120%", opacity: 0 } : { y: "0%", opacity: 1 }}
-            transition={{ duration: 0.9, delay: 0.35, ease: [0.65, 0, 0.22, 1] }}
+            initial={{ y: "-100%", opacity: 0 }}
+            animate={
+              isParting
+                ? { y: ["0%", "0%", "-120%"], opacity: [0, 1, 0] }
+                : { y: "-100%", opacity: 0 }
+            }
+            transition={{ duration: 1.15, times: [0, 0.25, 1], ease: [0.65, 0, 0.22, 1] }}
             className="pointer-events-none absolute inset-x-0 top-0 z-30 h-5 sm:h-7"
             style={{
               background:
@@ -354,100 +358,102 @@ export default function SleighPreloader({
             }}
           />
 
-          {/* Left Royal Pleated Midnight Velvet Theatre Curtain (Gathers & Sweeps Open Left) */}
+          {/* Left Midnight Jerusalem Sky Panel -> Sweeps Open Like Pleated Velvet Curtain at 100% */}
           <motion.div
             aria-hidden="true"
             initial={{ x: "0%", scaleX: 1, skewX: "0deg" }}
             animate={
               isParting
-                ? { x: "-102%", scaleX: 0.32, skewX: "-4deg" }
+                ? { x: "-102%", scaleX: 0.34, skewX: "-4deg" }
                 : { x: "0%", scaleX: 1, skewX: "0deg" }
             }
             transition={{ duration: 1.24, delay: 0.12, ease: [0.68, 0, 0.22, 1] }}
             style={{ transformOrigin: "0% 0%" }}
-            className="pointer-events-none absolute inset-y-0 left-0 w-[51%] overflow-hidden bg-[#040c1a] will-change-transform shadow-[14px_0_42px_rgba(0,0,0,0.92)]"
+            className="pointer-events-none absolute inset-y-0 left-0 w-[50.5%] overflow-hidden bg-[#040c1a] will-change-transform shadow-[14px_0_42px_rgba(0,0,0,0.9)]"
           >
-            {/* Subtle Midnight Jerusalem Backdrop Woven Behind Velvet */}
+            {/* Original Full-Clarity Jerusalem Night Sky Backdrop While Loading */}
             <div
-              className="absolute inset-y-0 left-0 w-[200%] bg-cover bg-center bg-no-repeat opacity-45 scale-105"
+              className="absolute inset-y-0 left-0 w-[200%] bg-cover bg-center bg-no-repeat scale-105"
               style={{
                 backgroundImage: 'url("/images/jerusalem-night-bg.jpg")',
               }}
             />
-            {/* Deep Pleated Royal Velvet Folds (Realistic Alternating Light/Shadow Drapes) */}
             <div
-              className="absolute inset-0"
+              className="absolute inset-y-0 left-0 w-[200%]"
               style={{
                 background:
-                  "repeating-linear-gradient(90deg, rgba(3, 9, 22, 0.94) 0px, rgba(14, 38, 76, 0.78) 28px, rgba(28, 64, 118, 0.68) 46px, rgba(8, 22, 48, 0.9) 72px, rgba(2, 7, 17, 0.97) 96px)",
+                  "radial-gradient(ellipse 75% 68% at 50% 48%, rgba(6, 18, 38, 0.44) 0%, rgba(4, 11, 24, 0.74) 65%, rgba(3, 8, 18, 0.9) 100%)",
               }}
             />
-            {/* Vertical Stage Spotlight Falloff + Soft Bottom Shadow Hem */}
+            {/* Pleated Velvet Curtain Fold Sheen (Fades In Smoothly Only as Curtain Sweeps Open!) */}
             <div
-              className="absolute inset-0"
+              className={`absolute inset-0 transition-opacity duration-300 ${
+                isParting ? "opacity-80" : "opacity-0"
+              }`}
               style={{
                 background:
-                  "radial-gradient(ellipse 90% 65% at 88% 42%, rgba(252, 231, 178, 0.08) 0%, transparent 65%), linear-gradient(180deg, rgba(2, 6, 14, 0.65) 0%, transparent 18%, transparent 82%, rgba(2, 6, 14, 0.85) 100%)",
+                  "repeating-linear-gradient(90deg, rgba(2, 7, 18, 0.88) 0px, rgba(16, 42, 84, 0.45) 30px, rgba(34, 72, 126, 0.32) 48px, rgba(6, 18, 40, 0.82) 76px, rgba(2, 6, 15, 0.92) 98px)",
               }}
             />
-            {/* Golden Braided Theatre Curtain Inner Trim & Shimmering Tassel Edge */}
+            {/* Golden Braided Theatre Curtain Inner Trim (Illuminates as Curtain Parts) */}
             <div
-              className="absolute inset-y-0 right-0 w-[5px] sm:w-[7px]"
+              className={`absolute inset-y-0 right-0 w-[4px] sm:w-[6px] transition-opacity duration-300 ${
+                isParting ? "opacity-100" : "opacity-0"
+              }`}
               style={{
                 background:
-                  "linear-gradient(90deg, rgba(168, 122, 48, 0.35) 0%, rgba(235, 194, 114, 0.88) 45%, rgba(255, 248, 224, 0.98) 68%, rgba(154, 108, 38, 0.85) 100%)",
-                boxShadow: isParting
-                  ? "-4px 0 24px rgba(252, 231, 178, 0.75)"
-                  : "-2px 0 10px rgba(252, 231, 178, 0.28)",
+                  "linear-gradient(90deg, rgba(168, 122, 48, 0.35) 0%, rgba(235, 194, 114, 0.9) 48%, rgba(255, 248, 224, 0.98) 70%, rgba(154, 108, 38, 0.85) 100%)",
+                boxShadow: "-4px 0 24px rgba(252, 231, 178, 0.8)",
               }}
             />
           </motion.div>
 
-          {/* Right Royal Pleated Midnight Velvet Theatre Curtain (Gathers & Sweeps Open Right) */}
+          {/* Right Midnight Jerusalem Sky Panel -> Sweeps Open Like Pleated Velvet Curtain at 100% */}
           <motion.div
             aria-hidden="true"
             initial={{ x: "0%", scaleX: 1, skewX: "0deg" }}
             animate={
               isParting
-                ? { x: "102%", scaleX: 0.32, skewX: "4deg" }
+                ? { x: "102%", scaleX: 0.34, skewX: "4deg" }
                 : { x: "0%", scaleX: 1, skewX: "0deg" }
             }
             transition={{ duration: 1.24, delay: 0.12, ease: [0.68, 0, 0.22, 1] }}
             style={{ transformOrigin: "100% 0%" }}
-            className="pointer-events-none absolute inset-y-0 right-0 w-[51%] overflow-hidden bg-[#040c1a] will-change-transform shadow-[-14px_0_42px_rgba(0,0,0,0.92)]"
+            className="pointer-events-none absolute inset-y-0 right-0 w-[50.5%] overflow-hidden bg-[#040c1a] will-change-transform shadow-[-14px_0_42px_rgba(0,0,0,0.9)]"
           >
-            {/* Subtle Midnight Jerusalem Backdrop Woven Behind Velvet */}
+            {/* Original Full-Clarity Jerusalem Night Sky Backdrop While Loading */}
             <div
-              className="absolute inset-y-0 right-0 w-[200%] bg-cover bg-center bg-no-repeat opacity-45 scale-105"
+              className="absolute inset-y-0 right-0 w-[200%] bg-cover bg-center bg-no-repeat scale-105"
               style={{
                 backgroundImage: 'url("/images/jerusalem-night-bg.jpg")',
               }}
             />
-            {/* Deep Pleated Royal Velvet Folds (Mirrored Vertical Drape Ridges) */}
             <div
-              className="absolute inset-0"
+              className="absolute inset-y-0 right-0 w-[200%]"
               style={{
                 background:
-                  "repeating-linear-gradient(270deg, rgba(3, 9, 22, 0.94) 0px, rgba(14, 38, 76, 0.78) 28px, rgba(28, 64, 118, 0.68) 46px, rgba(8, 22, 48, 0.9) 72px, rgba(2, 7, 17, 0.97) 96px)",
+                  "radial-gradient(ellipse 75% 68% at 50% 48%, rgba(6, 18, 38, 0.44) 0%, rgba(4, 11, 24, 0.74) 65%, rgba(3, 8, 18, 0.9) 100%)",
               }}
             />
-            {/* Vertical Stage Spotlight Falloff + Soft Bottom Shadow Hem */}
+            {/* Pleated Velvet Curtain Fold Sheen (Fades In Smoothly Only as Curtain Sweeps Open!) */}
             <div
-              className="absolute inset-0"
+              className={`absolute inset-0 transition-opacity duration-300 ${
+                isParting ? "opacity-80" : "opacity-0"
+              }`}
               style={{
                 background:
-                  "radial-gradient(ellipse 90% 65% at 12% 42%, rgba(252, 231, 178, 0.08) 0%, transparent 65%), linear-gradient(180deg, rgba(2, 6, 14, 0.65) 0%, transparent 18%, transparent 82%, rgba(2, 6, 14, 0.85) 100%)",
+                  "repeating-linear-gradient(270deg, rgba(2, 7, 18, 0.88) 0px, rgba(16, 42, 84, 0.45) 30px, rgba(34, 72, 126, 0.32) 48px, rgba(6, 18, 40, 0.82) 76px, rgba(2, 6, 15, 0.92) 98px)",
               }}
             />
-            {/* Golden Braided Theatre Curtain Inner Trim & Shimmering Tassel Edge */}
+            {/* Golden Braided Theatre Curtain Inner Trim (Illuminates as Curtain Parts) */}
             <div
-              className="absolute inset-y-0 left-0 w-[5px] sm:w-[7px]"
+              className={`absolute inset-y-0 left-0 w-[4px] sm:w-[6px] transition-opacity duration-300 ${
+                isParting ? "opacity-100" : "opacity-0"
+              }`}
               style={{
                 background:
-                  "linear-gradient(270deg, rgba(168, 122, 48, 0.35) 0%, rgba(235, 194, 114, 0.88) 45%, rgba(255, 248, 224, 0.98) 68%, rgba(154, 108, 38, 0.85) 100%)",
-                boxShadow: isParting
-                  ? "4px 0 24px rgba(252, 231, 178, 0.75)"
-                  : "2px 0 10px rgba(252, 231, 178, 0.28)",
+                  "linear-gradient(270deg, rgba(168, 122, 48, 0.35) 0%, rgba(235, 194, 114, 0.9) 48%, rgba(255, 248, 224, 0.98) 70%, rgba(154, 108, 38, 0.85) 100%)",
+                boxShadow: "4px 0 24px rgba(252, 231, 178, 0.8)",
               }}
             />
           </motion.div>
