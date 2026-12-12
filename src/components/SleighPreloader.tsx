@@ -369,9 +369,11 @@ export default function SleighPreloader({
             }
             transition={{ duration: 1.24, delay: 0.12, ease: [0.68, 0, 0.22, 1] }}
             style={{ transformOrigin: "0% 0%" }}
-            className="pointer-events-none absolute inset-y-0 left-0 w-[50.5%] overflow-hidden bg-[#040c1a] will-change-transform shadow-[14px_0_42px_rgba(0,0,0,0.9)]"
+            className={`pointer-events-none absolute inset-y-0 left-0 w-1/2 overflow-hidden bg-[#040c1a] will-change-transform ${
+              isParting ? "shadow-[14px_0_42px_rgba(0,0,0,0.9)]" : ""
+            }`}
           >
-            {/* Original Full-Clarity Jerusalem Night Sky Backdrop While Loading */}
+            {/* Seamless Single-Image Jerusalem Night Sky (Exact 200% of 50% = 100% — Zero Center Split!) */}
             <div
               className="absolute inset-y-0 left-0 w-[200%] bg-cover bg-center bg-no-repeat scale-105"
               style={{
@@ -419,9 +421,11 @@ export default function SleighPreloader({
             }
             transition={{ duration: 1.24, delay: 0.12, ease: [0.68, 0, 0.22, 1] }}
             style={{ transformOrigin: "100% 0%" }}
-            className="pointer-events-none absolute inset-y-0 right-0 w-[50.5%] overflow-hidden bg-[#040c1a] will-change-transform shadow-[-14px_0_42px_rgba(0,0,0,0.9)]"
+            className={`pointer-events-none absolute inset-y-0 right-0 w-1/2 overflow-hidden bg-[#040c1a] will-change-transform ${
+              isParting ? "shadow-[-14px_0_42px_rgba(0,0,0,0.9)]" : ""
+            }`}
           >
-            {/* Original Full-Clarity Jerusalem Night Sky Backdrop While Loading */}
+            {/* Seamless Single-Image Jerusalem Night Sky (Exact 200% of 50% = 100% — Zero Center Split!) */}
             <div
               className="absolute inset-y-0 right-0 w-[200%] bg-cover bg-center bg-no-repeat scale-105"
               style={{

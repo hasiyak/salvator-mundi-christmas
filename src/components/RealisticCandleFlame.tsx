@@ -352,30 +352,26 @@ export default function RealisticCandleFlame({
         ctx.save();
         ctx.globalCompositeOperation = "lighter";
 
-        // Layer A: Tight, clean photographic golden corona (zero muddy wide fog!)
+        // Layer A: Subtle optical warm light falloff (smooth fade to zero — no double ring!)
         const auraR = Math.max(
           4,
-          28 * flameScale * Math.min(1.08, easeInt) * lumFlicker
+          24 * flameScale * Math.min(1.06, easeInt) * lumFlicker
         );
         const aura = ctx.createRadialGradient(
           baseX + swayX * 0.2,
           centerY,
-          1,
+          0,
           baseX + swayX * 0.14,
           centerY,
           auraR
         );
         aura.addColorStop(
           0,
-          `rgba(255, 214, 128, ${(0.2 * st.intensity * lumFlicker).toFixed(3)})`
+          `rgba(255, 206, 118, ${(0.15 * st.intensity * lumFlicker).toFixed(3)})`
         );
         aura.addColorStop(
-          0.42,
-          `rgba(255, 152, 42, ${(0.075 * st.intensity * lumFlicker).toFixed(3)})`
-        );
-        aura.addColorStop(
-          0.78,
-          `rgba(224, 96, 18, ${(0.015 * st.intensity).toFixed(3)})`
+          0.45,
+          `rgba(255, 148, 38, ${(0.045 * st.intensity * lumFlicker).toFixed(3)})`
         );
         aura.addColorStop(1, "rgba(200, 70, 0, 0)");
         ctx.fillStyle = aura;
@@ -383,39 +379,7 @@ export default function RealisticCandleFlame({
         ctx.arc(baseX + swayX * 0.14, centerY, auraR, 0, Math.PI * 2);
         ctx.fill();
 
-        // Layer B: Tight inner luminance rim hugging the teardrop silhouette
-        const softHaloR = Math.max(3, flameH * 0.52);
-        const softHalo = ctx.createRadialGradient(
-          baseX + swayX * 0.22,
-          wickTipY - flameH * 0.44,
-          1,
-          baseX + swayX * 0.18,
-          wickTipY - flameH * 0.46,
-          softHaloR
-        );
-        softHalo.addColorStop(
-          0,
-          `rgba(255, 212, 108, ${(0.26 * st.intensity).toFixed(3)})`
-        );
-        softHalo.addColorStop(
-          0.55,
-          `rgba(255, 140, 28, ${(0.08 * st.intensity).toFixed(3)})`
-        );
-        softHalo.addColorStop(1, "rgba(255, 95, 12, 0)");
-        ctx.fillStyle = softHalo;
-        ctx.beginPath();
-        ctx.ellipse(
-          baseX + swayX * 0.2,
-          wickTipY - flameH * 0.45,
-          flameW * 0.96,
-          flameH * 0.56,
-          swayX * 0.016,
-          0,
-          Math.PI * 2
-        );
-        ctx.fill();
-
-        // Layer C: Crisp, sharp-edged golden-amber flame teardrop
+        // Layer B: Single crisp, sharp-edged golden-amber flame teardrop (zero ghost outer ellipse!)
         ctx.globalCompositeOperation = "source-over";
         traceFlamePath(
           ctx,
