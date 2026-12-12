@@ -419,22 +419,22 @@ export default function RealisticCandleFlame({
         ctx.fillStyle = outerGrad;
         ctx.fill();
 
-        // Layer D: Razor-bright incandescent white-hot inner flame core
+        // Layer C: Incandescent white-hot inner flame core (locked tightly to flame centerline!)
         ctx.globalCompositeOperation = "lighter";
         traceFlamePath(
           ctx,
-          baseX + swayX * 0.08,
-          wickTipY - flameH * 0.09,
-          flameW * 0.56,
-          flameH * 0.72,
-          swayX * 0.72,
-          bellyShiftX * 0.65
+          baseX + swayX * 0.04,
+          wickTipY - flameH * 0.08,
+          flameW * 0.52,
+          flameH * 0.7,
+          swayX * 0.88,
+          bellyShiftX * 0.85
         );
         const coreGrad = ctx.createLinearGradient(
           baseX,
           wickTipY - flameH * 0.06,
-          baseX + swayX * 0.72,
-          wickTipY - flameH * 0.82
+          baseX + swayX * 0.88,
+          wickTipY - flameH * 0.8
         );
         coreGrad.addColorStop(
           0,
@@ -455,34 +455,30 @@ export default function RealisticCandleFlame({
         ctx.fillStyle = coreGrad;
         ctx.fill();
 
-        // Layer E: Crisp delicate cobalt-blue combustion cup hugging the base
-        const blueH = Math.max(2, flameH * 0.21);
-        const blueW = Math.max(2, flameW * 0.66);
+        // Layer D: Subtle cobalt-blue combustion tint tucked strictly inside the base
+        const blueH = Math.max(2, flameH * 0.16);
+        const blueW = Math.max(2, flameW * 0.44);
         const blueGrad = ctx.createRadialGradient(
           baseX,
-          wickTipY + 1,
-          blueW * 0.14,
+          wickTipY + 0.5,
+          blueW * 0.12,
           baseX,
-          wickTipY - blueH * 0.18,
-          blueW * 0.88
+          wickTipY - blueH * 0.12,
+          blueW * 0.78
         );
         blueGrad.addColorStop(0, "rgba(30, 88, 220, 0)");
         blueGrad.addColorStop(
-          0.48,
-          `rgba(56, 138, 255, ${(0.44 * st.intensity).toFixed(3)})`
-        );
-        blueGrad.addColorStop(
-          0.8,
-          `rgba(104, 178, 255, ${(0.22 * st.intensity).toFixed(3)})`
+          0.52,
+          `rgba(56, 138, 255, ${(0.28 * st.intensity).toFixed(3)})`
         );
         blueGrad.addColorStop(1, "rgba(80, 160, 255, 0)");
         ctx.fillStyle = blueGrad;
         ctx.beginPath();
         ctx.ellipse(
-          baseX + swayX * 0.04,
-          wickTipY - blueH * 0.14,
-          blueW * 0.66,
-          blueH * 0.56,
+          baseX + swayX * 0.03,
+          wickTipY - blueH * 0.1,
+          blueW * 0.58,
+          blueH * 0.5,
           0,
           0,
           Math.PI * 2

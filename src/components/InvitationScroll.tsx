@@ -194,15 +194,15 @@ export default function InvitationScroll({
           <picture className="block h-full w-full">
             <source
               media="(min-width: 1024px)"
-              srcSet="/images/invitation-desktop-v2.jpg"
+              srcSet="/images/invitation-desktop-v2.jpg?v=clean2"
             />
             <source
               media="(min-width: 640px)"
-              srcSet="/images/invitation-tablet-v2.jpg"
+              srcSet="/images/invitation-tablet-v2.jpg?v=clean2"
             />
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/images/invitation-mobile-v2.jpg"
+              src="/images/invitation-mobile-v2.jpg?v=clean2"
               alt=""
               draggable={false}
               className={`h-full w-full object-fill transition-all duration-700 ${
