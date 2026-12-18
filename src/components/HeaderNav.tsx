@@ -1,10 +1,12 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ChevronRight,
   Menu,
+  Music,
   RotateCcw,
   Snowflake,
   Sparkles,
@@ -20,32 +22,32 @@ interface HeaderNavProps {
 
 const NAV_ITEMS = [
   {
+    id: "countdown",
+    href: "#countdown",
+    numeral: "I",
+    label: "Countdown",
+    sub: "Mon 21 Dec · 6:30 PM",
+  },
+  {
     id: "invitation",
     href: "#invitation",
-    numeral: "I",
+    numeral: "II",
     label: "Invitation",
-    sub: "Royal Christmas Proclamation",
+    sub: "Dharmaloka Hall · UOK",
   },
   {
     id: "programme",
     href: "#programme",
-    numeral: "II",
+    numeral: "III",
     label: "Order of Service",
     sub: "Sacred Readings & Carols",
   },
   {
     id: "candlelight",
     href: "#candlelight",
-    numeral: "III",
+    numeral: "IV",
     label: "Candlelight",
     sub: "Sanctuary Vigil & Prayers",
-  },
-  {
-    id: "countdown",
-    href: "#countdown",
-    numeral: "IV",
-    label: "Gathering",
-    sub: "Mon 21 Dec · 6:00 PM",
   },
 ] as const;
 
@@ -206,7 +208,7 @@ export default function HeaderNav({
           </a>
 
           {/* Clean Centered Desktop Section Links */}
-          <ul className="hidden items-center gap-8 lg:gap-11 md:flex">
+          <ul className="hidden items-center gap-6 lg:gap-9 md:flex">
             {NAV_ITEMS.map((item) => {
               const isActive = activeId === item.id;
               return (
@@ -215,7 +217,7 @@ export default function HeaderNav({
                     href={item.href}
                     onClick={(e) => handleNavigate(e, item.id)}
                     aria-current={isActive ? "location" : undefined}
-                    className={`relative inline-block py-1.5 font-display text-[11px] sm:text-[11.5px] font-medium uppercase tracking-[0.22em] transition-colors duration-200 ${
+                    className={`relative inline-block py-1.5 font-display text-[11px] sm:text-[11.5px] font-medium uppercase tracking-[0.2em] transition-colors duration-200 ${
                       isActive
                         ? "text-[#fff8e3] drop-shadow-[0_0_12px_rgba(252,231,178,0.45)]"
                         : "text-[#c6d7e6]/80 hover:text-[#eef7fb]"
@@ -232,6 +234,15 @@ export default function HeaderNav({
                 </li>
               );
             })}
+            <li>
+              <Link
+                href="/orchestra"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#fce7b2]/35 bg-[#0c2142]/65 px-3.5 py-1.5 font-display text-[10.5px] font-medium uppercase tracking-[0.2em] text-[#fce7b2] transition hover:border-[#fce7b2]/80 hover:bg-[#14305e] hover:text-[#fff8e3]"
+              >
+                <Music className="h-3 w-3" />
+                <span>Orchestra</span>
+              </Link>
+            </li>
           </ul>
 
           {/* Clean Minimal Ghost Controls */}
@@ -389,6 +400,33 @@ export default function HeaderNav({
                     </motion.li>
                   );
                 })}
+                {/* Dedicated Orchestra Page Link Inside Mobile Drawer */}
+                <motion.li
+                  initial={{ opacity: 0, x: -6 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: NAV_ITEMS.length * 0.04, duration: 0.22 }}
+                >
+                  <Link
+                    href="/orchestra"
+                    onClick={() => setMobileOpen(false)}
+                    className="group flex items-center justify-between rounded-xl border border-[#fce7b2]/35 bg-gradient-to-r from-[#16315c]/80 via-[#0d2244]/85 to-[#081730]/80 px-3.5 py-2.5 transition-all duration-200 active:scale-[0.99] hover:border-[#fce7b2]/70"
+                  >
+                    <div className="flex items-center gap-3">
+                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#fce7b2]/65 bg-[#fce7b2]/15 text-[#fce7b2]">
+                        <Music className="h-3.5 w-3.5" />
+                      </span>
+                      <div className="text-left">
+                        <span className="block font-display text-[11px] font-medium uppercase tracking-[0.2em] text-[#fff8e3]">
+                          Orchestra &amp; Choir
+                        </span>
+                        <span className="block font-body text-[11.5px] italic text-[#fce7b2]/80">
+                          Ensemble Divisions &amp; Repertoire
+                        </span>
+                      </div>
+                    </div>
+                    <ChevronRight className="h-4 w-4 shrink-0 text-[#fce7b2] transition-transform duration-200 group-hover:translate-x-0.5" />
+                  </Link>
+                </motion.li>
               </ul>
 
               {/* Clean Utility Action Row Inside Mobile Menu */}

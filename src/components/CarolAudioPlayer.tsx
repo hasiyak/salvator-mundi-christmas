@@ -31,7 +31,7 @@ export default function CarolAudioPlayer({
     <div
       role="region"
       aria-label="Christmas Carol Audio Player"
-      className="fixed right-3 bottom-3 z-40 max-w-[calc(100vw-1.5rem)] sm:right-6 sm:bottom-5"
+      className="fixed right-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-40 max-w-[calc(100vw-1.5rem)] sm:right-6 sm:bottom-5"
     >
       <div className="flex items-center gap-2.5 sm:gap-3 rounded-md border border-[#c6d7e6]/28 bg-[#050d1d]/88 px-2.5 py-2 sm:px-3 shadow-[0_14px_38px_rgba(2,6,16,0.88)] backdrop-blur-xl transition-colors hover:border-[#dceaf6]/50">
         {/* Crisp Minimal Play / Pause Toggle */}
@@ -53,7 +53,7 @@ export default function CarolAudioPlayer({
         </button>
 
         {/* Track Title & Subtle Hairline Level Bars */}
-        <div className="min-w-[132px] max-w-[178px]">
+        <div className="min-w-[104px] sm:min-w-[132px] max-w-[165px] sm:max-w-[178px]">
           <div className="flex items-center justify-between gap-2">
             <span className="font-display text-[9px] uppercase tracking-[0.2em] text-[#8ea4b8]">
               {isPlaying

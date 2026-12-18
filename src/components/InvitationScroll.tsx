@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { CalendarPlus, Share2, Ticket } from "lucide-react";
-import { EVENT_INFO } from "@/data/eventData";
+import { CHIEF_GUEST, EVENT_INFO, INVITATION_CONTACTS } from "@/data/eventData";
 
 interface InvitationScrollProps {
   onOpenRsvp: () => void;
@@ -14,24 +14,19 @@ function buildGoogleCalendarUrl() {
   const params = new URLSearchParams({
     action: "TEMPLATE",
     text: `${EVENT_INFO.title} — ${EVENT_INFO.subtitle}`,
-    dates: "20261221T180000/20261221T203000",
-    location: "Grand Sanctuary Hall (Doors Open 5:30 PM)",
+    dates: "20261221T183000/20261221T210000",
+    location: "Dharmaloka Hall, University of Kelaniya",
     details: [
       "You are cordially invited to Salvator Mundi — Annual Christmas Carol Service.",
       "",
       `"${EVENT_INFO.verse}" — ${EVENT_INFO.verseCite}`,
       "",
       "Date: Monday, 21 December 2026",
-      "Hour of Gathering: 6:00 PM — Candlelight Procession (Doors Open 5:30 PM)",
-      "Sanctuary: Grand Sanctuary Hall",
-      "Attire: Royal Midnight Blue & Silver Formal",
+      "Time: 6:30 PM",
+      "Venue: Dharmaloka Hall, University of Kelaniya",
+      `Chief Guest: ${CHIEF_GUEST.name} (${CHIEF_GUEST.rank}, ${CHIEF_GUEST.role}, ${CHIEF_GUEST.faculty})`,
       "",
-      "Order of Service:",
-      "I. Processional & Lighting of the Jerusalem Lanterns",
-      "II. Prophecies of the Ancient City",
-      "III. Anthems of the Choir & Midnight Star",
-      "IV. Salvator Mundi — Candlelight Reflection",
-      "V. Royal Benediction & Winter Fellowship",
+      "Organizing Committee: President — Sasindu | Secretary — Liyathma",
     ].join("\n"),
   });
   return `https://calendar.google.com/calendar/render?${params.toString()}`;
@@ -196,15 +191,15 @@ export default function InvitationScroll({
             />
 
             {/* Desktop & Tablet 5-Column Editorial Row */}
-            <div className="hidden sm:grid sm:grid-cols-[1.18fr_1px_0.58fr_1px_0.74fr_1px_0.66fr_1px_1.18fr] items-center py-4 lg:py-4 text-[#eef7fb] drop-shadow-[0_2px_8px_rgba(2,8,20,0.95)]">
+            <div className="hidden sm:grid sm:grid-cols-[1.18fr_1px_0.56fr_1px_0.72fr_1px_0.64fr_1px_1.24fr] items-center py-4 lg:py-4 text-[#eef7fb] drop-shadow-[0_2px_8px_rgba(2,8,20,0.95)]">
               {/* Col 1: Evening Hour */}
               <div className="px-2 text-center">
                 <p className="font-display text-[10px] lg:text-[10.5px] uppercase leading-[1.5] tracking-[0.14em] text-[#e6f1fa]">
-                  Six O&apos;Clock in the
+                  Six Thirty in the
                   <span className="block">Evening</span>
                 </p>
-                <p className="mt-0.5 font-body text-[11px] italic text-[#c6d7e6]/80">
-                  Doors Open 5:30 PM
+                <p className="mt-0.5 font-body text-[11px] italic text-[#c6d7e6]/85">
+                  6:30 PM Onwards
                 </p>
               </div>
 
@@ -236,14 +231,13 @@ export default function InvitationScroll({
 
               <span aria-hidden="true" className="h-11 w-px bg-[#dceaf6]/50" />
 
-              {/* Col 5: Sanctuary Venue */}
+              {/* Col 5: Venue */}
               <div className="px-2 text-center">
-                <p className="font-display text-[10px] lg:text-[10.5px] uppercase leading-[1.5] tracking-[0.14em] text-[#e6f1fa]">
-                  Grand Sanctuary
-                  <span className="block">Hall</span>
+                <p className="font-display text-[10px] lg:text-[10.5px] uppercase leading-[1.5] tracking-[0.13em] text-[#e6f1fa]">
+                  Dharmaloka Hall
                 </p>
-                <p className="mt-0.5 font-body text-[11px] italic text-[#c6d7e6]/80">
-                  Royal Midnight Vigil
+                <p className="mt-0.5 font-body text-[11px] italic text-[#c6d7e6]/90">
+                  University of Kelaniya
                 </p>
               </div>
             </div>
@@ -271,18 +265,18 @@ export default function InvitationScroll({
 
               <div className="h-px w-32 bg-[#dceaf6]/30" />
 
-              <div className="grid w-full grid-cols-[1fr_1px_1fr] items-center gap-x-2.5">
+              <div className="grid w-full grid-cols-[1fr_1px_1.15fr] items-center gap-x-2">
                 <p className="font-display text-[8.5px] min-[400px]:text-[9px] uppercase leading-[1.5] tracking-[0.12em] text-[#e6f1fa]">
-                  6:00 PM Evening
-                  <span className="block font-body text-[10.5px] normal-case italic tracking-normal text-[#c6d7e6]/85">
-                    Doors Open 5:30 PM
+                  6:30 PM Evening
+                  <span className="block font-body text-[10px] normal-case italic tracking-normal text-[#c6d7e6]/85">
+                    Monday Evening
                   </span>
                 </p>
                 <span aria-hidden="true" className="h-7 w-px bg-[#dceaf6]/40" />
-                <p className="font-display text-[8.5px] min-[400px]:text-[9px] uppercase leading-[1.5] tracking-[0.12em] text-[#e6f1fa]">
-                  Grand Sanctuary Hall
-                  <span className="block font-body text-[10.5px] normal-case italic tracking-normal text-[#c6d7e6]/85">
-                    Royal Midnight Vigil
+                <p className="font-display text-[8.5px] min-[400px]:text-[9px] uppercase leading-[1.5] tracking-[0.1em] text-[#e6f1fa]">
+                  Dharmaloka Hall
+                  <span className="block font-body text-[10px] normal-case italic tracking-normal text-[#c6d7e6]/85">
+                    University of Kelaniya
                   </span>
                 </p>
               </div>
@@ -295,23 +289,19 @@ export default function InvitationScroll({
             />
           </div>
 
-          {/* Lower Closing Message + Graceful Script Line + Clean Non-Overlapping Buttons */}
+          {/* Lower Closing Message + Graceful Script Line + Action Buttons + Organizing Contacts */}
           <footer className="flex w-full max-w-[260px] min-[400px]:max-w-[285px] sm:max-w-[540px] lg:max-w-[600px] flex-col items-center">
             <p className="max-w-[240px] sm:max-w-[460px] font-display text-[8px] min-[400px]:text-[9px] sm:text-[10.5px] uppercase leading-relaxed tracking-[0.16em] sm:tracking-[0.24em] text-[#e6f1fa]/92 drop-shadow-[0_2px_8px_rgba(2,8,20,0.95)]">
               We Look Forward to Celebrating This Holy Evening With You!
             </p>
 
             {/* Graceful Script Line Matching "Reception to follow" */}
-            <p className="mt-1.5 sm:mt-2.5 whitespace-nowrap font-script text-[1.08rem] min-[400px]:text-[1.22rem] sm:text-[1.68rem] tracking-[0.015em] text-[#dceaf6] drop-shadow-[0_2px_10px_rgba(2,8,20,0.95)]">
+            <p className="mt-1.5 sm:mt-2 whitespace-nowrap font-script text-[1.08rem] min-[400px]:text-[1.22rem] sm:text-[1.68rem] tracking-[0.015em] text-[#dceaf6] drop-shadow-[0_2px_10px_rgba(2,8,20,0.95)]">
               Sacred Carols &middot; Candlelight &middot; Fellowship
             </p>
 
-            <p className="mt-1 font-body text-[10.5px] sm:text-[12.5px] italic tracking-[0.04em] text-[#c6d7e6]/80">
-              Attire: Royal Midnight Blue &amp; Silver Formal
-            </p>
-
             {/* Action Buttons: Clean Vertical Stack on Mobile (<640px), ONE Single Horizontal Line on PC (lg:)! */}
-            <div className="mt-3.5 sm:mt-5 flex w-full max-w-[215px] sm:max-w-none flex-col items-center justify-center gap-2 sm:flex-row sm:flex-wrap lg:flex-nowrap sm:gap-2.5">
+            <div className="mt-3 sm:mt-4 flex w-full max-w-[215px] sm:max-w-none flex-col items-center justify-center gap-2 sm:flex-row sm:flex-wrap lg:flex-nowrap sm:gap-2.5">
               <button
                 type="button"
                 onClick={onOpenRsvp}
@@ -352,11 +342,32 @@ export default function InvitationScroll({
               <p
                 role="status"
                 aria-live="polite"
-                className="mt-2 font-body text-xs sm:text-sm italic text-[#fce7b2]"
+                className="mt-1.5 font-body text-xs sm:text-sm italic text-[#fce7b2]"
               >
                 {statusMessage}
               </p>
             )}
+
+            {/* Organizing Contact Details at the Bottom of the Invitation */}
+            <div className="mt-3 sm:mt-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 border-t border-[#c6d7e6]/20 pt-2.5 text-center">
+              <span className="font-display text-[7.5px] sm:text-[9px] uppercase tracking-[0.22em] text-[#fce7b2]/90">
+                Contact
+              </span>
+              {INVITATION_CONTACTS.map((person, idx) => (
+                <span
+                  key={person.role}
+                  className="inline-flex items-center gap-1 font-body text-[11px] sm:text-[13px] text-[#e6f1fa] drop-shadow-[0_2px_8px_rgba(2,8,20,0.95)]"
+                >
+                  {idx > 0 && (
+                    <span aria-hidden="true" className="mr-1.5 text-[#c6d7e6]/55">
+                      &middot;
+                    </span>
+                  )}
+                  <span className="italic text-[#b9cde0]">{person.role}:</span>{" "}
+                  <span className="font-medium text-white">{person.name}</span>
+                </span>
+              ))}
+            </div>
           </footer>
         </div>
       </motion.article>

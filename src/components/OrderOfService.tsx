@@ -266,7 +266,7 @@ export default function OrderOfService() {
         {/* Spine Track Container (fixed top/bottom anchors so GPU scaleY glides smoothly) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-6 bottom-6 left-5 md:left-1/2 w-[2px] -translate-x-1/2"
+          className="pointer-events-none absolute top-6 bottom-6 left-4 min-[400px]:left-5 md:left-1/2 w-[2px] -translate-x-1/2"
         >
           {/* Base Dim Vertical Spine */}
           <div className="absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-[#c6d7e6]/22" />
@@ -319,7 +319,7 @@ export default function OrderOfService() {
                   type="button"
                   onClick={() => handleManualSelect(idx)}
                   aria-label={`Movement ${item.numeral}: ${item.title}`}
-                  className={`absolute top-6 left-5 md:left-1/2 z-10 flex h-9 w-9 -translate-x-1/2 cursor-pointer items-center justify-center rounded-full border transition-all duration-400 ${
+                  className={`absolute top-6 left-4 min-[400px]:left-5 md:left-1/2 z-10 flex h-8 w-8 min-[400px]:h-9 min-[400px]:w-9 -translate-x-1/2 cursor-pointer items-center justify-center rounded-full border transition-all duration-400 ${
                     isOpen
                       ? "border-[#fce7b2] bg-[#16325c] text-[#fce7b2] shadow-[0_0_24px_rgba(252,231,178,0.65)] scale-115"
                       : isPassed
@@ -334,7 +334,7 @@ export default function OrderOfService() {
 
                 {/* Alternating Low-Opacity Frosted-Glass Liturgical Plaque */}
                 <div
-                  className={`pl-14 md:pl-0 ${
+                  className={`pl-11 min-[400px]:pl-13 md:pl-0 ${
                     isLeft
                       ? "md:col-start-1 md:pr-11"
                       : "md:col-start-2 md:pl-11"

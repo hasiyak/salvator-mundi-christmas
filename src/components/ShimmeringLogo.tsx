@@ -15,7 +15,7 @@ export default function ShimmeringLogo({
       key={revealKey}
       className="relative mx-auto my-1.5 sm:my-2 flex flex-col items-center select-none"
     >
-      <div className="relative w-[min(86vw,470px)] lg:w-[min(82vw,520px)] aspect-[864/560]">
+      <div className="relative w-[min(72vw,290px)] sm:w-[min(68vw,420px)] lg:w-[min(78vw,470px)] aspect-[864/560]">
         {/* Brushed Metallic Silver Lettering */}
         <div className="animate-logo-reveal relative h-full w-full">
           {/* eslint-disable-next-line @next/next/no-img-element */}

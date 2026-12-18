@@ -94,7 +94,7 @@ export default function RsvpModal({
       guests: count,
       note: note.trim(),
       passCode: code,
-      event: "Salvator Mundi — Monday, 21 December 2026 · 6:00 PM",
+      event: "Salvator Mundi — Monday, 21 December 2026 · 6:30 PM · Dharmaloka Hall, University of Kelaniya",
       submittedAt: now.toISOString(),
       submittedAtLocal: now.toLocaleString("en-GB", {
         dateStyle: "medium",
@@ -218,11 +218,11 @@ export default function RsvpModal({
 
     ctx.fillStyle = "#eef7fb";
     ctx.font = "500 22px Georgia, serif";
-    ctx.fillText("MONDAY, 21 DECEMBER 2026  •  6:00 PM", 450, 398);
+    ctx.fillText("MONDAY, 21 DECEMBER 2026  •  6:30 PM", 450, 398);
 
     ctx.fillStyle = "#a8bacd";
     ctx.font = "italic 20px Georgia, serif";
-    ctx.fillText("Grand Sanctuary Hall  •  Doors Open 5:30 PM", 450, 438);
+    ctx.fillText("Dharmaloka Hall  •  University of Kelaniya", 450, 438);
 
     if (savedRecord.note) {
       ctx.fillStyle = "rgba(252, 231, 178, 0.9)";
@@ -239,7 +239,7 @@ export default function RsvpModal({
   const whatsappUrl =
     savedRecord && ORGANIZER_WHATSAPP
       ? `https://wa.me/${ORGANIZER_WHATSAPP}?text=${encodeURIComponent(
-          `Salvator Mundi Carol Service RSVP\nName: ${savedRecord.name}\nGuests: ${savedRecord.count}\nPass Code: ${savedRecord.passCode}\nDate: Monday, 21 December 2026 · 6:00 PM${savedRecord.note ? `\nNote: ${savedRecord.note}` : ""}`
+          `Salvator Mundi Carol Service RSVP\nName: ${savedRecord.name}\nGuests: ${savedRecord.count}\nPass Code: ${savedRecord.passCode}\nDate: Monday, 21 December 2026 · 6:30 PM\nVenue: Dharmaloka Hall, University of Kelaniya${savedRecord.note ? `\nNote: ${savedRecord.note}` : ""}`
         )}`
       : "";
 
@@ -478,7 +478,7 @@ export default function RsvpModal({
                             Time
                           </p>
                           <p className="mt-0.5 font-display text-[11px] sm:text-xs tracking-[0.06em] text-[#eef7fb]">
-                            6:00 PM
+                            6:30 PM
                           </p>
                         </div>
 
@@ -487,14 +487,14 @@ export default function RsvpModal({
                           <p className="font-display text-[9px] uppercase tracking-[0.16em] text-[#9eb5cc]">
                             Venue
                           </p>
-                          <p className="mt-0.5 font-display text-[11px] sm:text-xs tracking-[0.04em] text-[#eef7fb]">
-                            Sanctuary Hall
+                          <p className="mt-0.5 font-display text-[10.5px] sm:text-xs tracking-[0.03em] text-[#eef7fb]">
+                            Dharmaloka Hall
                           </p>
                         </div>
                       </div>
 
                       <p className="mt-3 text-center font-body text-xs italic text-[#a8bacd]">
-                        Doors Open 5:30 PM &middot; Royal Midnight Blue &amp; Silver Formal
+                        University of Kelaniya &middot; Annual Christmas Carol Service
                       </p>
 
                       {savedRecord.note && (

@@ -13,24 +13,47 @@ export interface EventDetail {
   icon: "calendar" | "clock" | "landmark" | "sparkles";
 }
 
+export interface ContactPerson {
+  role: string;
+  name: string;
+}
+
 export const EVENT_INFO = {
   title: "Salvator Mundi",
   subtitle: "Annual Christmas Carol Service",
   kicker: "A Royal Christmas Carol Proclamation",
   heroHeading: "You Are Cordially Invited",
   heroSubtitle:
-    "Gather beneath the midnight star of Bethlehem for an evening of sacred carols, ancient scripture, and silver candlelight in the spirit of Old Jerusalem.",
+    "Gather beneath the midnight star of Bethlehem at Dharmaloka Hall, University of Kelaniya for an evening of sacred carols, ancient scripture, and silver candlelight.",
   sacredEyebrow: "The Sacred Invitation",
   sacredHeading: "Salvator Mundi — Saviour of the World",
   verse:
     "For unto you is born this day in the city of David a Saviour, which is Christ the Lord.",
   verseCite: "Luke 2:11",
-  isoDateTime: "2026-12-21T18:00:00",
-  venueShort: "Grand Sanctuary Hall • Doors Open 5:30 PM",
-  footerBrand: "Salvator Mundi • Annual Christmas Carol Service",
+  isoDateTime: "2026-12-21T18:30:00+05:30",
+  dateDisplay: "Monday, 21 December 2026",
+  timeDisplay: "6:30 PM",
+  venueName: "Dharmaloka Hall",
+  venueOrg: "University of Kelaniya",
+  venueFull: "Dharmaloka Hall, University of Kelaniya",
+  venueShort: "Dharmaloka Hall, University of Kelaniya · 6:30 PM",
+  footerBrand: "Salvator Mundi • University of Kelaniya",
   footerNote:
     "May peace, light, and royal grace rest upon your household this Christmas.",
 };
+
+export const CHIEF_GUEST = {
+  eyebrow: "Chief Guest of Honour",
+  name: "Rev. Dr. W. P. Roshan Fernando",
+  rank: "Senior Lecturer (Grade I)",
+  role: "Head of the Department of Western Classical Culture and Christian Culture",
+  faculty: "Faculty of Humanities, University of Kelaniya",
+};
+
+export const INVITATION_CONTACTS: ContactPerson[] = [
+  { role: "President", name: "Sasindu" },
+  { role: "Secretary", name: "Liyathma" },
+];
 
 export const EVENT_DETAILS: EventDetail[] = [
   {
@@ -40,21 +63,21 @@ export const EVENT_DETAILS: EventDetail[] = [
     icon: "calendar",
   },
   {
-    label: "Hour of Gathering",
-    value: "6:00 PM",
-    sublabel: "Candlelight Procession",
+    label: "Time",
+    value: "6:30 PM",
+    sublabel: "Evening Carol Service",
     icon: "clock",
   },
   {
-    label: "Sanctuary",
-    value: "Grand Sanctuary Hall",
-    sublabel: "Doors Open at 5:30 PM",
+    label: "Venue",
+    value: "Dharmaloka Hall",
+    sublabel: "University of Kelaniya",
     icon: "landmark",
   },
   {
-    label: "Attire",
-    value: "Royal Midnight Blue & Silver",
-    sublabel: "Formal Evening Wear",
+    label: "Chief Guest",
+    value: "Rev. Dr. W. P. Roshan Fernando",
+    sublabel: "Faculty of Humanities, University of Kelaniya",
     icon: "sparkles",
   },
 ];

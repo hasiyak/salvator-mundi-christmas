@@ -1,6 +1,6 @@
 "use client";
 
-import { EVENT_INFO } from "@/data/eventData";
+import { EVENT_INFO, INVITATION_CONTACTS } from "@/data/eventData";
 import SilverDivider from "./SilverDivider";
 
 /**
@@ -41,10 +41,22 @@ export default function FooterSnowSilhouette() {
       {/* Crisp High-Contrast Footer Text Resting Above the Old Jerusalem Snowline */}
       <div className="relative z-10 mx-auto max-w-4xl px-4 pt-10 pb-24 sm:px-6 sm:pt-12 sm:pb-28">
         <SilverDivider className="my-3" />
-        <p className="font-display text-xs sm:text-sm font-semibold uppercase tracking-[0.24em] text-white drop-shadow-[0_2px_12px_rgba(2,6,16,1)]">
+        <p className="font-display text-xs sm:text-sm font-semibold uppercase tracking-[0.22em] text-white drop-shadow-[0_2px_12px_rgba(2,6,16,1)]">
           {EVENT_INFO.footerBrand}
         </p>
-        <p className="mt-1.5 font-body text-base sm:text-lg italic text-[#eef7fb] drop-shadow-[0_2px_12px_rgba(2,6,16,1)]">
+        <p className="mt-1 font-display text-[10px] sm:text-xs uppercase tracking-[0.18em] text-[#fce7b2]/90 drop-shadow-[0_2px_10px_rgba(2,6,16,1)]">
+          Dharmaloka Hall &middot; University of Kelaniya &middot; 21 December 2026 &middot; 6:30 PM
+        </p>
+        <p className="mt-2 font-body text-sm sm:text-base text-[#dceaf6] drop-shadow-[0_2px_10px_rgba(2,6,16,1)]">
+          {INVITATION_CONTACTS.map((c, idx) => (
+            <span key={c.role}>
+              {idx > 0 && " · "}
+              <span className="italic text-[#b9cde0]">{c.role}:</span>{" "}
+              <span className="font-medium text-white">{c.name}</span>
+            </span>
+          ))}
+        </p>
+        <p className="mt-2 font-body text-base sm:text-lg italic text-[#eef7fb] drop-shadow-[0_2px_12px_rgba(2,6,16,1)]">
           {EVENT_INFO.footerNote}
         </p>
       </div>

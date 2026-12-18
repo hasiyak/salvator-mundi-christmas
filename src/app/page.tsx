@@ -1,8 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import Link from "next/link";
 import { motion } from "framer-motion";
-import { ChevronDown, Sparkles, Ticket } from "lucide-react";
+import { ChevronDown, Music, Sparkles, Ticket } from "lucide-react";
 import { EVENT_INFO } from "@/data/eventData";
 import { useCarolAudio } from "@/hooks/useCarolAudio";
 import SleighPreloader from "@/components/SleighPreloader";
@@ -12,10 +13,11 @@ import HeaderNav from "@/components/HeaderNav";
 import ShimmeringLogo from "@/components/ShimmeringLogo";
 import ChristmasDecorations from "@/components/ChristmasDecorations";
 import CarolAudioPlayer from "@/components/CarolAudioPlayer";
+import CountdownSection from "@/components/CountdownSection";
 import InvitationScroll from "@/components/InvitationScroll";
+import ChiefGuestSection from "@/components/ChiefGuestSection";
 import OrderOfService from "@/components/OrderOfService";
 import CandlelightSanctuary from "@/components/CandlelightSanctuary";
-import CountdownSection from "@/components/CountdownSection";
 import FooterSnowSilhouette from "@/components/FooterSnowSilhouette";
 import RsvpModal, { type RsvpRecord } from "@/components/RsvpModal";
 import ChristmasCursor from "@/components/ChristmasCursor";
@@ -105,12 +107,12 @@ export default function HomePage() {
 
       {/* 5. Main Sanctuary Content */}
       <main className="relative z-20">
-        {/* HERO SANCTUARY — COMPACT SINGLE-SCREEN COMPOSITION */}
-        <section className="relative flex min-h-[calc(100dvh-74px)] flex-col items-center justify-center px-4 pt-8 pb-5 text-center sm:px-6 sm:pt-12 sm:pb-6">
+        {/* HERO SANCTUARY + IMMEDIATE TOP COUNTDOWN RIGHT WHERE THE SITE LOADS */}
+        <section className="relative flex flex-col items-center justify-center px-4 pt-6 pb-2 text-center sm:px-6 sm:pt-10 sm:pb-4">
           <ChristmasDecorations />
 
           <div className="relative z-10 mx-auto flex w-full max-w-4xl flex-col items-center">
-            {/* Royal Proclamation Kicker — crisp dark frosted backing below the Bethlehem Star for 100% legibility */}
+            {/* Royal Proclamation Kicker */}
             <motion.p
               initial={{ opacity: 0, y: -8 }}
               animate={
@@ -119,17 +121,17 @@ export default function HomePage() {
                   : { opacity: 0, y: -8 }
               }
               transition={{ duration: 0.9, delay: 0.12 }}
-              className="mt-2 inline-flex flex-wrap items-center justify-center gap-3 rounded-full border border-[#c6d7e6]/18 bg-[#040b1a]/58 px-4 py-1 font-display text-[9px] sm:text-[10px] font-medium uppercase tracking-[0.28em] text-[#eef7fb] backdrop-blur-sm shadow-[0_4px_18px_rgba(2,6,16,0.7)]"
+              className="mt-1 inline-flex flex-wrap items-center justify-center gap-2 sm:gap-3 rounded-full border border-[#c6d7e6]/18 bg-[#040b1a]/58 px-3.5 py-1 sm:px-4 font-display text-[8.5px] sm:text-[10px] font-medium uppercase tracking-[0.22em] sm:tracking-[0.28em] text-[#eef7fb] backdrop-blur-sm shadow-[0_4px_18px_rgba(2,6,16,0.7)]"
             >
-              <span className="h-px w-6 sm:w-9 bg-gradient-to-r from-transparent to-[#c6d7e6]/75" />
+              <span className="h-px w-4 sm:w-9 bg-gradient-to-r from-transparent to-[#c6d7e6]/75" />
               <span>{EVENT_INFO.kicker}</span>
-              <span className="h-px w-6 sm:w-9 bg-gradient-to-l from-transparent to-[#c6d7e6]/75" />
+              <span className="h-px w-4 sm:w-9 bg-gradient-to-l from-transparent to-[#c6d7e6]/75" />
             </motion.p>
 
             {/* Majestic Shimmering "Salvator Mundi" Logo with Vivid Letter-by-Letter Glint */}
             <ShimmeringLogo revealKey={logoRevealKey} />
 
-            {/* Compact, Balanced Invitation Heading & Subtitle Fitting Cleanly on Screen 1 */}
+            {/* Compact, Balanced Invitation Heading & Subtitle */}
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={
@@ -140,20 +142,20 @@ export default function HomePage() {
               transition={{ duration: 0.9, delay: 0.45 }}
               className="mt-0.5 flex flex-col items-center"
             >
-              <h1 className="font-display text-sm sm:text-base md:text-lg font-medium uppercase tracking-[0.24em] text-[#eef7fb] drop-shadow-[0_3px_14px_rgba(3,8,18,0.95)]">
+              <h1 className="font-display text-xs sm:text-base md:text-lg font-medium uppercase tracking-[0.2em] sm:tracking-[0.24em] text-[#eef7fb] drop-shadow-[0_3px_14px_rgba(3,8,18,0.95)]">
                 {EVENT_INFO.heroHeading}
               </h1>
 
-              <p className="mt-2 max-w-lg font-body text-sm sm:text-base italic leading-relaxed text-[#dceaf6]/92 drop-shadow-[0_2px_10px_rgba(3,8,18,0.95)]">
+              <p className="mt-2 max-w-xl px-1 font-body text-sm sm:text-base italic leading-relaxed text-[#dceaf6]/92 drop-shadow-[0_2px_10px_rgba(3,8,18,0.95)]">
                 {EVENT_INFO.heroSubtitle}
               </p>
 
-              {/* Refined Compact Hero CTAs */}
-              <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+              {/* Responsive Hero CTAs */}
+              <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
                 <button
                   type="button"
                   onClick={() => setRsvpOpen(true)}
-                  className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#eef7fb]/75 bg-gradient-to-b from-[#2a5282] via-[#173966] to-[#0c2142] px-5 py-2.5 sm:px-6 font-display text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.18em] text-[#eef7fb] shadow-[0_10px_26px_rgba(3,8,18,0.85),inset_0_1px_0_rgba(255,255,255,0.35)] transition hover:-translate-y-0.5 hover:border-white"
+                  className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#eef7fb]/75 bg-gradient-to-b from-[#2a5282] via-[#173966] to-[#0c2142] px-4 py-2 sm:px-6 sm:py-2.5 font-display text-[9.5px] sm:text-[11px] font-medium uppercase tracking-[0.16em] sm:tracking-[0.18em] text-[#eef7fb] shadow-[0_10px_26px_rgba(3,8,18,0.85),inset_0_1px_0_rgba(255,255,255,0.35)] transition hover:-translate-y-0.5 hover:border-white"
                 >
                   <Ticket className="h-3.5 w-3.5 text-[#fce7b2]" />
                   <span>
@@ -166,41 +168,54 @@ export default function HomePage() {
                 <a
                   href="#invitation"
                   onClick={handleScrollToInvitation}
-                  className="inline-flex items-center gap-2 rounded-full border border-[#c6d7e6]/50 bg-[#07152e]/75 px-5 py-2.5 font-display text-[10px] sm:text-[11px] uppercase tracking-[0.16em] text-[#eef7fb] backdrop-blur-md transition hover:border-[#eef7fb] hover:bg-[#163661]/85"
+                  className="inline-flex items-center gap-2 rounded-full border border-[#c6d7e6]/50 bg-[#07152e]/75 px-4 py-2 sm:px-5 sm:py-2.5 font-display text-[9.5px] sm:text-[11px] uppercase tracking-[0.15em] sm:tracking-[0.16em] text-[#eef7fb] backdrop-blur-md transition hover:border-[#eef7fb] hover:bg-[#163661]/85"
                 >
                   <Sparkles className="h-3.5 w-3.5 text-[#c6d7e6]" />
-                  <span>Read the Invitation</span>
+                  <span>Read Invitation</span>
                 </a>
+
+                <Link
+                  href="/orchestra"
+                  className="inline-flex items-center gap-2 rounded-full border border-[#fce7b2]/45 bg-[#0a1d3d]/75 px-4 py-2 sm:px-5 sm:py-2.5 font-display text-[9.5px] sm:text-[11px] uppercase tracking-[0.15em] sm:tracking-[0.16em] text-[#fce7b2] backdrop-blur-md transition hover:border-[#fce7b2] hover:bg-[#14315e]"
+                >
+                  <Music className="h-3.5 w-3.5 text-[#fce7b2]" />
+                  <span>Orchestra</span>
+                </Link>
               </div>
             </motion.div>
           </div>
+        </section>
 
-          {/* Compact Scroll Cue Visible on First Screen */}
+        {/* GATHERING COUNTDOWN RIGHT BENEATH THE HERO ON LOAD (Single-Line on Mobile + Completion Animation!) */}
+        <CountdownSection />
+
+        {/* Compact Scroll Cue Leading to the Formal Invitation */}
+        <div className="flex justify-center pb-4">
           <a
             href="#invitation"
             onClick={handleScrollToInvitation}
             aria-label="Scroll down to invitation details"
-            className="mt-5 inline-flex flex-col items-center gap-0.5 font-display text-[9px] uppercase tracking-[0.26em] text-[#c6d7e6]/80 transition hover:text-[#eef7fb]"
+            className="inline-flex flex-col items-center gap-0.5 font-display text-[9px] uppercase tracking-[0.26em] text-[#c6d7e6]/80 transition hover:text-[#eef7fb]"
           >
-            <span>Open Scroll</span>
+            <span>Open Invitation</span>
             <ChevronDown className="h-3.5 w-3.5 animate-bounce text-[#dceaf6]" />
           </a>
-        </section>
+        </div>
 
-        {/* LUXURY THEME-MATCHED INVITATION CARD (Image 5 inspired) */}
+        {/* LUXURY PER-DEVICE FORMAL INVITATION CARD */}
         <InvitationScroll
           onOpenRsvp={() => setRsvpOpen(true)}
           rsvpGuestName={savedRsvp?.name}
         />
+
+        {/* CHIEF GUEST OF HONOUR — REV. DR. W. P. ROSHAN FERNANDO */}
+        <ChiefGuestSection />
 
         {/* ORDER OF SERVICE LITURGY */}
         <OrderOfService />
 
         {/* INTERACTIVE CANDLELIGHT SANCTUARY */}
         <CandlelightSanctuary />
-
-        {/* GATHERING COUNTDOWN */}
-        <CountdownSection />
 
         {/* UNIFIED SEAMLESS OLD JERUSALEM WINTER MIDNIGHT FOOTER */}
         <FooterSnowSilhouette />

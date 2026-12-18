@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Salvator Mundi — Annual Christmas Carol Service",
     description:
-      "You are cordially invited to an evening of sacred carols, candlelight, and royal Jerusalem stillness. Monday, 21 December 2026 · 6:00 PM.",
+      "You are cordially invited to an evening of sacred carols and candlelight at Dharmaloka Hall, University of Kelaniya. Monday, 21 December 2026 · 6:30 PM.",
     type: "website",
     images: [
       {

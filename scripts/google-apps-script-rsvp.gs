@@ -52,7 +52,7 @@ function doPost(e) {
       data.email || "",
       data.guests || "1",
       data.note || "",
-      data.event || "Salvator Mundi — Monday, 21 December 2026 · 6:00 PM",
+      data.event || "Salvator Mundi — Monday, 21 December 2026 · 6:30 PM · Dharmaloka Hall, University of Kelaniya",
     ]);
 
     // 1. Send formatted HTML notification email to organizer
@@ -71,7 +71,7 @@ function doPost(e) {
         '<tr><td style="padding:8px 0;color:#a8bacd;">Submitted</td><td style="padding:8px 0;color:#a8bacd;">' + escapeHtml_(timestamp) + '</td></tr>' +
         '</table>' +
         '<hr style="border:none;border-top:1px solid #233c63;margin:20px 0;" />' +
-        '<p style="font-size:12px;color:#a8bacd;margin:0;">Event: Monday, 21 December 2026 · 6:00 PM · Grand Sanctuary Hall (Doors Open 5:30 PM)</p>' +
+        '<p style="font-size:12px;color:#a8bacd;margin:0;">Event: Monday, 21 December 2026 · 6:30 PM · Dharmaloka Hall, University of Kelaniya</p>' +
         '</div>';
 
       MailApp.sendEmail({
@@ -90,8 +90,8 @@ function doPost(e) {
         '<p style="color:#fce7b2;font-size:14px;letter-spacing:2px;margin:12px 0;">ADMIT ' + escapeHtml_(data.guests || "1") + ' · ' + escapeHtml_(data.passCode) + '</p>' +
         '<p style="font-size:22px;color:#ffffff;margin:8px 0;">' + escapeHtml_(data.name) + '</p>' +
         '<hr style="border:none;border-top:1px solid #2b456d;margin:18px auto;width:70%;" />' +
-        '<p style="font-size:14px;color:#eef7fb;margin:4px 0;">Monday, 21 December 2026 · 6:00 PM</p>' +
-        '<p style="font-size:13px;color:#a8bacd;font-style:italic;margin:4px 0;">Grand Sanctuary Hall · Doors Open 5:30 PM</p>' +
+        '<p style="font-size:14px;color:#eef7fb;margin:4px 0;">Monday, 21 December 2026 · 6:30 PM</p>' +
+        '<p style="font-size:13px;color:#a8bacd;font-style:italic;margin:4px 0;">Dharmaloka Hall · University of Kelaniya</p>' +
         '<p style="font-size:12px;color:#a8bacd;margin-top:18px;">We look forward to celebrating this holy evening with you!</p>' +
         '</div>';
 
