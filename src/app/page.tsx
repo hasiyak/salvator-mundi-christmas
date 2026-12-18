@@ -107,7 +107,7 @@ export default function HomePage() {
       {/* 5. Main Sanctuary Content */}
       <main className="relative z-20">
         {/* HERO SANCTUARY — TITLE + COMPACT 1-LINE COUNTDOWN RIGHT BELOW TITLE ON SCREEN 1 */}
-        <section className="relative flex min-h-[calc(100dvh-74px)] flex-col items-center justify-center px-4 pt-5 pb-6 text-center sm:px-6 sm:pt-7 sm:pb-8">
+        <section className="relative flex min-h-[calc(100dvh-60px)] sm:min-h-[calc(100dvh-68px)] flex-col items-center justify-center px-4 pt-5 pb-16 text-center sm:px-6 sm:pt-7 sm:pb-8">
           <ChristmasDecorations />
 
           <div className="relative z-10 mx-auto flex w-full max-w-4xl flex-col items-center">
@@ -232,12 +232,8 @@ export default function HomePage() {
       {/* 6. Single Bottom Floating Carol On/Off Player */}
       <CarolAudioPlayer
         isPlaying={carol.isPlaying}
-        currentTrack={carol.currentTrack}
-        trackIndex={carol.trackIndex}
-        totalTracks={carol.totalTracks}
         volume={carol.volume}
         onToggle={carol.toggle}
-        onNextTrack={carol.nextTrack}
         onVolumeChange={carol.setVolume}
       />
 

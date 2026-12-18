@@ -116,9 +116,9 @@ export default function SleighPreloader({
     }
 
     const sparkles: SparkleDot[] = [];
-    const duration = 3200;
-    const holdAtFullMs = 460;
-    const partingDurationMs = 1320;
+    const duration = 2300;
+    const holdAtFullMs = 280;
+    const partingDurationMs = 1150;
     const startTime = performance.now();
     let prevNow = startTime;
     let lastPct = -1;

@@ -67,6 +67,18 @@ export default function RootLayout({
             __html: `(function(){try{var attrs=['bis_skin_checked','bis_register'];var clean=function(el){if(!el||el.nodeType!==1)return;for(var i=0;i<attrs.length;i++){if(el.hasAttribute(attrs[i]))el.removeAttribute(attrs[i]);}};var mo=new MutationObserver(function(muts){for(var i=0;i<muts.length;i++){clean(muts[i].target);}});mo.observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:attrs});document.addEventListener('DOMContentLoaded',function(){var nodes=document.querySelectorAll('[bis_skin_checked],[bis_register]');for(var i=0;i<nodes.length;i++)clean(nodes[i]);});window.addEventListener('load',function(){setTimeout(function(){mo.disconnect();},4000);});}catch(e){}})();`,
           }}
         />
+        <link
+          rel="preload"
+          as="image"
+          href="/images/jerusalem-night-bg.jpg"
+          fetchPriority="high"
+        />
+        <link
+          rel="preload"
+          as="image"
+          href="/images/salvator-mundi-hero.png"
+          fetchPriority="high"
+        />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
           rel="preconnect"

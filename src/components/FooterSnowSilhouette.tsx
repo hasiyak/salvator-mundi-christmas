@@ -26,6 +26,8 @@ export default function FooterSnowSilhouette() {
         <img
           src="/images/jerusalem-footer-skyline.jpg"
           alt="Snow-dusted Old Jerusalem winter midnight skyline"
+          loading="lazy"
+          decoding="async"
           className="absolute inset-x-0 bottom-0 h-full w-full object-cover object-bottom brightness-90 saturate-90"
         />
         {/* Clean dark midnight-sky cushion over upper text area so footer text is 100% legible */}

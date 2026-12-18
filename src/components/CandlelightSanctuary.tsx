@@ -222,6 +222,8 @@ export default function CandlelightSanctuary() {
                   <img
                     src="/images/candle-wax-only.png"
                     alt=""
+                    loading="lazy"
+                    decoding="async"
                     draggable={false}
                     className={`relative z-10 block h-full w-full object-contain transition-all duration-700 ${
                       isLit
@@ -268,6 +270,8 @@ export default function CandlelightSanctuary() {
             <img
               src="/images/jerusalem-brick-ledge.png"
               alt="Snow-covered ancient Old Jerusalem limestone brick ledge with icicles"
+              loading="lazy"
+              decoding="async"
               className="block w-full h-auto drop-shadow-[0_14px_26px_rgba(2,6,16,0.88)]"
               style={{
                 // Softly feather the left and right outer brick ends so it integrates organically into the archway space

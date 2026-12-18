@@ -1,15 +1,18 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowLeft,
   ChevronDown,
+  ChevronRight,
+  Menu,
   Mic2,
   Music,
   Snowflake,
   Sparkles,
+  X,
 } from "lucide-react";
 import {
   CHOIR_DIVISIONS,
@@ -26,6 +29,7 @@ import FooterSnowSilhouette from "@/components/FooterSnowSilhouette";
 export default function OrchestraPage() {
   const [snowMode, setSnowMode] = useState<SnowMode>("gentle");
   const [selectedVoice, setSelectedVoice] = useState<string>("all");
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   const handleCycleSnow = () => {
     setSnowMode((prev) =>
@@ -40,6 +44,23 @@ export default function OrchestraPage() {
         ? "Storm"
         : "Off";
 
+  // Close mobile menu cleanly on Escape or desktop resize
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileOpen(false);
+    };
+    const onResize = () => {
+      if (window.innerWidth >= 768) setMobileOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    window.addEventListener("resize", onResize);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("resize", onResize);
+    };
+  }, [mobileOpen]);
+
   const visibleDivisions =
     selectedVoice === "all"
       ? CHOIR_DIVISIONS
@@ -50,12 +71,25 @@ export default function OrchestraPage() {
     0
   );
 
-  const handleScrollToChoir = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    e.preventDefault();
-    const el = document.getElementById("choir");
+  const scrollToSection = useCallback((sectionId: string) => {
+    const el = document.getElementById(sectionId);
     if (!el) return;
     const top = Math.max(0, el.getBoundingClientRect().top + window.scrollY - 72);
     window.scrollTo({ top, behavior: "smooth" });
+  }, []);
+
+  const handleScrollToChoir = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    scrollToSection("choir");
+  };
+
+  const handleDrawerJump = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    sectionId: string
+  ) => {
+    e.preventDefault();
+    setMobileOpen(false);
+    requestAnimationFrame(() => scrollToSection(sectionId));
   };
 
   return (
@@ -64,78 +98,254 @@ export default function OrchestraPage() {
       <JerusalemBackdrop />
       <CrystalSnowfall mode={snowMode} />
 
-      {/* Sticky Compact Frosted Header Bar for Choir & Orchestra Page */}
+      {/* Sticky Compact Frosted Header Bar (Matching Main Site Mobile Menu + Clean "Back" Button on Desktop) */}
       <header className="sticky top-0 z-50 border-b border-[#c6d7e6]/12 bg-[#040a17]/84 shadow-[0_8px_32px_rgba(2,6,16,0.45)] backdrop-blur-xl">
         <nav
           aria-label="Choir and Orchestra Page Navigation"
-          className="mx-auto flex min-h-[60px] sm:min-h-[68px] max-w-6xl items-center justify-between gap-3 px-4 py-2.5 sm:px-8"
+          className="mx-auto flex min-h-[60px] sm:min-h-[68px] max-w-6xl items-center justify-between gap-2 sm:gap-3 px-4 py-2.5 sm:px-6 lg:px-8"
         >
+          {/* Mobile Brand Left (Matching Main HeaderNav) */}
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[#c6d7e6]/25 bg-[#08152b]/65 px-3 py-1.5 font-display text-[9px] sm:text-[10px] uppercase tracking-[0.16em] text-[#eef7fb] backdrop-blur-md transition hover:border-[#fce7b2]/65 hover:bg-[#11284e] hover:text-white"
-          >
-            <ArrowLeft className="h-3 w-3 text-[#fce7b2]" />
-            <span>Back to Invitation</span>
-          </Link>
-
-          <Link
-            href="/"
-            className="hidden sm:inline-block shrink-0 whitespace-nowrap font-morris-roman-alt nav-brand-silver text-[1.45rem] md:text-[1.8rem] leading-none tracking-[0.04em]"
+            className="font-morris-roman-alt nav-brand-silver shrink-0 whitespace-nowrap text-[1.45rem] min-[400px]:text-[1.65rem] leading-none font-normal tracking-[0.04em] drop-shadow-[0_2px_12px_rgba(3,8,18,0.85)] md:hidden"
           >
             Salvator Mundi
           </Link>
 
-          <button
-            type="button"
-            onClick={handleCycleSnow}
-            className="inline-flex h-7 sm:h-7.5 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full border border-[#c6d7e6]/22 bg-[#08152b]/55 px-2.5 sm:px-3 font-display text-[8.5px] sm:text-[9.5px] uppercase tracking-[0.14em] text-[#dceaf6]/90 backdrop-blur-md transition hover:border-[#fce7b2]/55 hover:text-white"
+          {/* Desktop Left Compact "Back" Pill */}
+          <Link
+            href="/"
+            className="hidden md:inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[#c6d7e6]/25 bg-[#08152b]/65 px-3.5 py-1.5 font-display text-[10px] uppercase tracking-[0.18em] text-[#eef7fb] backdrop-blur-md transition hover:border-[#fce7b2]/65 hover:bg-[#11284e] hover:text-white"
           >
-            <Snowflake
-              className={`h-3 w-3 shrink-0 text-[#dceaf6] ${
-                snowMode !== "off" ? "animate-spin" : "opacity-40"
+            <ArrowLeft className="h-3 w-3 text-[#fce7b2]" />
+            <span>Back</span>
+          </Link>
+
+          {/* Desktop Centered Brand Title */}
+          <Link
+            href="/"
+            className="hidden md:inline-block shrink-0 whitespace-nowrap font-morris-roman-alt nav-brand-silver text-[1.8rem] lg:text-[2rem] leading-none tracking-[0.04em]"
+          >
+            Salvator Mundi
+          </Link>
+
+          {/* Right Utility Controls: Snow Pill + Mobile Menu Drawer Button */}
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+            <button
+              type="button"
+              onClick={handleCycleSnow}
+              className="inline-flex h-7 sm:h-7.5 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full border border-[#c6d7e6]/22 bg-[#08152b]/50 px-2.5 sm:px-3 font-display text-[8.5px] sm:text-[9.5px] uppercase tracking-[0.12em] sm:tracking-[0.14em] text-[#dceaf6]/90 backdrop-blur-md transition-all duration-200 hover:border-[#fce7b2]/55 hover:bg-[#0e2244]/65 hover:text-white"
+            >
+              <Snowflake
+                className={`h-3 w-3 shrink-0 text-[#dceaf6] ${
+                  snowMode !== "off" ? "animate-spin" : "opacity-40"
+                }`}
+                style={{
+                  animationDuration: snowMode === "blizzard" ? "2.4s" : "10s",
+                }}
+              />
+              <span>
+                <span className="hidden lg:inline">Snow: </span>
+                {snowShortLabel}
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setMobileOpen((v) => !v)}
+              aria-expanded={mobileOpen}
+              aria-controls="orchestra-mobile-nav-drawer"
+              aria-label={
+                mobileOpen ? "Close navigation menu" : "Open navigation menu"
+              }
+              className={`inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border backdrop-blur-md transition-all duration-200 md:hidden ${
+                mobileOpen
+                  ? "border-[#fce7b2]/70 bg-[#142c54]/90 text-[#fff8e3]"
+                  : "border-[#c6d7e6]/28 bg-[#08152b]/65 text-[#dceaf6] hover:border-[#fce7b2]/55 hover:text-white"
               }`}
-              style={{
-                animationDuration: snowMode === "blizzard" ? "2.4s" : "10s",
-              }}
-            />
-            <span>
-              <span className="hidden sm:inline">Snow: </span>
-              {snowShortLabel}
-            </span>
-          </button>
+            >
+              {mobileOpen ? (
+                <X className="h-3.5 w-3.5" />
+              ) : (
+                <Menu className="h-3.5 w-3.5" />
+              )}
+            </button>
+          </div>
         </nav>
       </header>
 
+      {/* Mobile Navigation Backdrop & Floating Royal Drawer (Exact Same Luxury Style as Main Page) */}
+      <AnimatePresence>
+        {mobileOpen && (
+          <>
+            <motion.div
+              key="orchestra-mobile-scrim"
+              aria-hidden="true"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              onClick={() => setMobileOpen(false)}
+              className="fixed inset-0 z-40 bg-[#020612]/70 backdrop-blur-sm md:hidden"
+            />
+
+            <motion.div
+              id="orchestra-mobile-nav-drawer"
+              key="orchestra-mobile-drawer"
+              role="dialog"
+              aria-label="Orchestra Mobile Navigation"
+              initial={{ opacity: 0, y: -12, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -10, scale: 0.98 }}
+              transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
+              className="fixed inset-x-3 top-[74px] sm:top-[84px] z-50 max-h-[calc(100dvh-96px)] overflow-y-auto rounded-2xl border border-[#dceaf6]/24 bg-gradient-to-b from-[#0c1f3f]/98 via-[#07142b]/98 to-[#040b18]/99 p-4 shadow-[0_24px_64px_rgba(2,6,16,0.95),inset_0_1px_0_rgba(255,248,224,0.14)] backdrop-blur-2xl md:hidden"
+            >
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 top-0 h-20 rounded-t-2xl"
+                style={{
+                  background:
+                    "radial-gradient(ellipse 75% 90% at 50% 0%, rgba(252, 231, 178, 0.12) 0%, transparent 75%)",
+                }}
+              />
+
+              <div className="relative mb-3 flex items-center justify-center gap-2.5">
+                <span className="h-px flex-1 bg-gradient-to-r from-transparent to-[#fce7b2]/35" />
+                <span className="inline-flex items-center gap-1.5 font-display text-[9px] uppercase tracking-[0.28em] text-[#fce7b2]/90">
+                  <Sparkles className="h-2.5 w-2.5" />
+                  Ensemble Guide
+                </span>
+                <span className="h-px flex-1 bg-gradient-to-l from-transparent to-[#fce7b2]/35" />
+              </div>
+
+              <ul className="relative flex flex-col gap-2">
+                <motion.li
+                  initial={{ opacity: 0, x: -6 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0, duration: 0.22 }}
+                >
+                  <Link
+                    href="/"
+                    onClick={() => setMobileOpen(false)}
+                    className="group flex items-center justify-between rounded-xl border border-[#fce7b2]/38 bg-gradient-to-r from-[#16315c]/85 via-[#0d2244]/85 to-[#081730]/80 px-3.5 py-2.5 transition-all duration-200 active:scale-[0.99] hover:border-[#fce7b2]/75"
+                  >
+                    <div className="flex items-center gap-3">
+                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#fce7b2]/65 bg-[#fce7b2]/15 text-[#fce7b2]">
+                        <ArrowLeft className="h-3.5 w-3.5" />
+                      </span>
+                      <div className="text-left">
+                        <span className="block font-display text-[11px] font-medium uppercase tracking-[0.2em] text-[#fff8e3]">
+                          Back
+                        </span>
+                        <span className="block font-body text-[11.5px] italic text-[#fce7b2]/80">
+                          Salvator Mundi Invitation &amp; RSVP
+                        </span>
+                      </div>
+                    </div>
+                    <ChevronRight className="h-4 w-4 shrink-0 text-[#fce7b2] transition-transform duration-200 group-hover:translate-x-0.5" />
+                  </Link>
+                </motion.li>
+
+                <motion.li
+                  initial={{ opacity: 0, x: -6 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.04, duration: 0.22 }}
+                >
+                  <a
+                    href="#choir"
+                    onClick={(e) => handleDrawerJump(e, "choir")}
+                    className="group flex items-center justify-between rounded-xl border border-[#c6d7e6]/14 bg-[#081730]/65 px-3.5 py-2.5 transition-all duration-200 active:scale-[0.99] hover:border-[#dceaf6]/35 hover:bg-[#0f264b]/75"
+                  >
+                    <div className="flex items-center gap-3">
+                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#c6d7e6]/25 bg-[#061226]/80 font-display text-[10px] text-[#9eb5cc] group-hover:border-[#dceaf6]/50 group-hover:text-[#eef7fb]">
+                        I
+                      </span>
+                      <div className="text-left">
+                        <span className="block font-display text-[11px] font-medium uppercase tracking-[0.2em] text-[#dceaf6] group-hover:text-white">
+                          The Choir
+                        </span>
+                        <span className="block font-body text-[11.5px] italic text-[#9eb5cc]/85">
+                          Soprano, Alto, Tenor &amp; Bass
+                        </span>
+                      </div>
+                    </div>
+                    <ChevronRight className="h-4 w-4 shrink-0 text-[#8ea4b8]/70 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-[#dceaf6]" />
+                  </a>
+                </motion.li>
+
+                <motion.li
+                  initial={{ opacity: 0, x: -6 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.08, duration: 0.22 }}
+                >
+                  <a
+                    href="#orchestra"
+                    onClick={(e) => handleDrawerJump(e, "orchestra")}
+                    className="group flex items-center justify-between rounded-xl border border-[#c6d7e6]/14 bg-[#081730]/65 px-3.5 py-2.5 transition-all duration-200 active:scale-[0.99] hover:border-[#dceaf6]/35 hover:bg-[#0f264b]/75"
+                  >
+                    <div className="flex items-center gap-3">
+                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#c6d7e6]/25 bg-[#061226]/80 font-display text-[10px] text-[#9eb5cc] group-hover:border-[#dceaf6]/50 group-hover:text-[#eef7fb]">
+                        II
+                      </span>
+                      <div className="text-left">
+                        <span className="block font-display text-[11px] font-medium uppercase tracking-[0.2em] text-[#dceaf6] group-hover:text-white">
+                          The Orchestra
+                        </span>
+                        <span className="block font-body text-[11.5px] italic text-[#9eb5cc]/85">
+                          Live Instrumentalists
+                        </span>
+                      </div>
+                    </div>
+                    <ChevronRight className="h-4 w-4 shrink-0 text-[#8ea4b8]/70 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-[#dceaf6]" />
+                  </a>
+                </motion.li>
+              </ul>
+
+              <div className="relative mt-3.5 border-t border-[#c6d7e6]/14 pt-3">
+                <button
+                  type="button"
+                  onClick={handleCycleSnow}
+                  className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#c6d7e6]/22 bg-[#07152c]/85 px-3 py-2.5 font-display text-[9.5px] uppercase tracking-[0.16em] text-[#dceaf6] transition active:scale-[0.98] hover:border-[#fce7b2]/55 hover:text-white"
+                >
+                  <Snowflake className="h-3.5 w-3.5 text-[#fce7b2]" />
+                  <span>Snow: {snowShortLabel}</span>
+                </button>
+              </div>
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
+
       <main className="relative z-20">
         {/* Full-Screen First-View Hero (Cleanly Frames Only the Title — Zero Peeking Choir Heading!) */}
-        <section className="mx-auto flex min-h-[calc(100dvh-68px)] max-w-5xl flex-col items-center justify-center px-4 py-12 sm:px-6 text-center">
+        <section className="mx-auto flex min-h-[calc(100dvh-60px)] sm:min-h-[calc(100dvh-68px)] max-w-5xl flex-col items-center justify-center px-4 py-10 sm:px-6 sm:py-12 text-center">
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
             className="flex flex-col items-center"
           >
-            <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full border border-[#fce7b2]/55 bg-[#10274d]/80 text-[#fce7b2] shadow-[0_0_28px_rgba(252,231,178,0.28)]">
+            <div className="mb-4 flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-full border border-[#fce7b2]/55 bg-[#10274d]/80 text-[#fce7b2] shadow-[0_0_28px_rgba(252,231,178,0.28)]">
               <Music className="h-5 w-5" />
             </div>
 
-            <p className="inline-flex items-center gap-2 font-display text-[10px] sm:text-[11px] uppercase tracking-[0.3em] text-[#fce7b2]">
-              <Sparkles className="h-3 w-3" />
+            <p className="inline-flex items-center gap-2 font-display text-[9.5px] sm:text-[11px] uppercase tracking-[0.24em] sm:tracking-[0.3em] text-[#fce7b2]">
+              <Sparkles className="h-3 w-3 shrink-0" />
               <span>{ORCHESTRA_INFO.eyebrow}</span>
-              <Sparkles className="h-3 w-3" />
+              <Sparkles className="h-3 w-3 shrink-0" />
             </p>
 
-            <h1 className="mt-3 font-display text-2xl sm:text-4xl md:text-5xl font-medium uppercase tracking-[0.1em] text-silver-gradient drop-shadow-[0_4px_20px_rgba(2,8,20,0.95)]">
+            <h1 className="mt-3 font-display text-[1.45rem] min-[400px]:text-2xl sm:text-4xl md:text-5xl font-medium uppercase leading-tight tracking-[0.08em] sm:tracking-[0.1em] text-silver-gradient drop-shadow-[0_4px_20px_rgba(2,8,20,0.95)]">
               {ORCHESTRA_INFO.title}
             </h1>
 
-            <SilverDivider className="my-5" />
+            <SilverDivider className="my-4 sm:my-5" />
 
-            <p className="max-w-2xl font-body text-base sm:text-xl italic leading-relaxed text-[#e6f1fa]/92">
+            <p className="max-w-2xl font-body text-[15px] sm:text-xl italic leading-relaxed text-[#e6f1fa]/92">
               {ORCHESTRA_INFO.subtitle}
             </p>
 
-            <p className="mt-5 rounded-full border border-[#fce7b2]/30 bg-[#07152c]/70 px-4 py-1.5 font-display text-[9px] sm:text-[10px] uppercase tracking-[0.18em] text-[#fce7b2]/95 backdrop-blur-md">
+            <p className="mt-5 max-w-full rounded-2xl sm:rounded-full border border-[#fce7b2]/30 bg-[#07152c]/70 px-4 py-1.5 font-display text-[8.5px] sm:text-[10px] uppercase leading-relaxed tracking-[0.14em] sm:tracking-[0.18em] text-[#fce7b2]/95 backdrop-blur-md">
               {ORCHESTRA_INFO.venueLine}
             </p>
           </motion.div>
@@ -145,7 +355,7 @@ export default function OrchestraPage() {
             href="#choir"
             onClick={handleScrollToChoir}
             aria-label="Scroll down to Choir and Orchestra"
-            className="mt-14 inline-flex flex-col items-center gap-1 font-display text-[9px] uppercase tracking-[0.26em] text-[#c6d7e6]/80 transition hover:text-[#eef7fb]"
+            className="mt-10 sm:mt-14 inline-flex flex-col items-center gap-1 font-display text-[9px] uppercase tracking-[0.26em] text-[#c6d7e6]/80 transition hover:text-[#eef7fb]"
           >
             <span>Explore Choir &amp; Orchestra</span>
             <ChevronDown className="h-4 w-4 animate-bounce text-[#dceaf6]" />
@@ -165,11 +375,11 @@ export default function OrchestraPage() {
             <SilverDivider className="my-4" />
 
             {/* Interactive Voice-Part Filter Strip */}
-            <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
               <button
                 type="button"
                 onClick={() => setSelectedVoice("all")}
-                className={`cursor-pointer rounded-full border px-3.5 py-1.5 font-display text-[9.5px] sm:text-[10px] uppercase tracking-[0.18em] transition ${
+                className={`cursor-pointer rounded-full border px-3 py-1.5 sm:px-3.5 font-display text-[9px] sm:text-[10px] uppercase tracking-[0.15em] sm:tracking-[0.18em] transition ${
                   selectedVoice === "all"
                     ? "border-[#fce7b2]/75 bg-gradient-to-b from-[#1d3e72] to-[#0d2244] text-[#fff8e3] shadow-[0_6px_18px_rgba(252,231,178,0.18)]"
                     : "border-[#c6d7e6]/22 bg-[#07152c]/65 text-[#c6d7e6] hover:border-[#dceaf6]/50 hover:text-white"
@@ -182,7 +392,7 @@ export default function OrchestraPage() {
                   key={div.id}
                   type="button"
                   onClick={() => setSelectedVoice(div.id)}
-                  className={`cursor-pointer rounded-full border px-3.5 py-1.5 font-display text-[9.5px] sm:text-[10px] uppercase tracking-[0.18em] transition ${
+                  className={`cursor-pointer rounded-full border px-3 py-1.5 sm:px-3.5 font-display text-[9px] sm:text-[10px] uppercase tracking-[0.15em] sm:tracking-[0.18em] transition ${
                     selectedVoice === div.id
                       ? "border-[#fce7b2]/75 bg-gradient-to-b from-[#1d3e72] to-[#0d2244] text-[#fff8e3] shadow-[0_6px_18px_rgba(252,231,178,0.18)]"
                       : "border-[#c6d7e6]/22 bg-[#07152c]/65 text-[#c6d7e6] hover:border-[#dceaf6]/50 hover:text-white"
@@ -197,7 +407,7 @@ export default function OrchestraPage() {
           {/* Balanced 2-Column Concert-Programme Voice Plaques */}
           <motion.div
             layout
-            className={`grid grid-cols-1 gap-5 sm:gap-6 ${
+            className={`grid grid-cols-1 gap-4 sm:gap-6 ${
               selectedVoice === "all"
                 ? "md:grid-cols-2"
                 : "mx-auto max-w-2xl"
@@ -214,7 +424,7 @@ export default function OrchestraPage() {
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, scale: 0.96 }}
                     transition={{ delay: idx * 0.05, duration: 0.45 }}
-                    className="group relative overflow-hidden rounded-3xl border border-[#fce7b2]/30 bg-gradient-to-br from-[#102850]/88 via-[#081733]/92 to-[#040c1d]/96 p-6 sm:p-7 shadow-[0_22px_54px_rgba(2,6,16,0.85),inset_0_1px_0_rgba(255,248,224,0.14)] backdrop-blur-xl transition-colors duration-300 hover:border-[#fce7b2]/55"
+                    className="group relative overflow-hidden rounded-3xl border border-[#fce7b2]/30 bg-gradient-to-br from-[#102850]/88 via-[#081733]/92 to-[#040c1d]/96 p-5 sm:p-7 shadow-[0_22px_54px_rgba(2,6,16,0.85),inset_0_1px_0_rgba(255,248,224,0.14)] backdrop-blur-xl transition-colors duration-300 hover:border-[#fce7b2]/55"
                   >
                     <span aria-hidden="true" className="pointer-events-none absolute top-3 left-3 h-3.5 w-3.5 rounded-tl-[3px] border-t border-l border-[#fce7b2]/50" />
                     <span aria-hidden="true" className="pointer-events-none absolute top-3 right-3 h-3.5 w-3.5 rounded-tr-[3px] border-t border-r border-[#fce7b2]/50" />
@@ -238,26 +448,26 @@ export default function OrchestraPage() {
                           </span>
                           <span className="h-px w-6 bg-[#fce7b2]/45" />
                         </div>
-                        <h3 className="mt-1 font-display text-2xl sm:text-[1.7rem] font-medium uppercase tracking-[0.14em] text-silver-gradient">
+                        <h3 className="mt-1 font-display text-xl sm:text-[1.7rem] font-medium uppercase tracking-[0.14em] text-silver-gradient">
                           {div.voicePart}
                         </h3>
-                        <p className="font-body text-sm italic text-[#b9cde0]">
+                        <p className="font-body text-xs sm:text-sm italic text-[#b9cde0]">
                           {div.subtitle}
                         </p>
                       </div>
 
-                      <span className="shrink-0 rounded-full border border-[#fce7b2]/35 bg-[#061328]/80 px-3 py-1 font-display text-[9px] uppercase tracking-[0.18em] text-[#fce7b2]">
+                      <span className="shrink-0 rounded-full border border-[#fce7b2]/35 bg-[#061328]/80 px-2.5 py-1 sm:px-3 font-display text-[8.5px] sm:text-[9px] uppercase tracking-[0.16em] sm:tracking-[0.18em] text-[#fce7b2]">
                         {div.members.length} Singers
                       </span>
                     </div>
 
                     <div
                       aria-hidden="true"
-                      className="my-4 h-px bg-gradient-to-r from-[#fce7b2]/45 via-[#dceaf6]/35 to-transparent"
+                      className="my-3.5 sm:my-4 h-px bg-gradient-to-r from-[#fce7b2]/45 via-[#dceaf6]/35 to-transparent"
                     />
 
                     <ul
-                      className={`relative grid gap-x-4 gap-y-2.5 ${
+                      className={`relative grid gap-x-3 sm:gap-x-4 gap-y-2 sm:gap-y-2.5 ${
                         isWideRoster
                           ? "grid-cols-2 sm:grid-cols-3"
                           : "grid-cols-2"
@@ -266,7 +476,7 @@ export default function OrchestraPage() {
                       {div.members.map((member, mIdx) => (
                         <li
                           key={`${div.id}-${mIdx}-${member}`}
-                          className="flex items-center gap-2 py-0.5 transition-transform duration-200 hover:translate-x-0.5"
+                          className="flex items-center gap-1.5 sm:gap-2 py-0.5 transition-transform duration-200 hover:translate-x-0.5"
                         >
                           <svg
                             viewBox="0 0 12 12"
@@ -276,7 +486,7 @@ export default function OrchestraPage() {
                           >
                             <path d="M6 0.5 L7.2 4.8 L11.5 6 L7.2 7.2 L6 11.5 L4.8 7.2 L0.5 6 L4.8 4.8 Z" />
                           </svg>
-                          <span className="font-body text-[16px] sm:text-[17px] font-medium tracking-[0.02em] text-[#eef7fb] transition-colors hover:text-[#fff8e3]">
+                          <span className="truncate font-body text-[15px] sm:text-[17px] font-medium tracking-[0.02em] text-[#eef7fb] transition-colors hover:text-[#fff8e3]">
                             {member}
                           </span>
                         </li>
@@ -307,7 +517,7 @@ export default function OrchestraPage() {
 
           {ORCHESTRA_MUSICIANS.length > 0 ? (
             /* Balanced Centered Concert-Programme Musician Cards: Person Name + Instrument */
-            <div className="flex flex-wrap items-stretch justify-center gap-3.5 sm:gap-4">
+            <div className="flex flex-wrap items-stretch justify-center gap-3 sm:gap-4">
               {ORCHESTRA_MUSICIANS.map((musician, idx) => (
                 <motion.article
                   key={`${musician.name}-${musician.instrument}-${idx}`}
@@ -315,7 +525,7 @@ export default function OrchestraPage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.15 }}
                   transition={{ delay: idx * 0.04, duration: 0.45 }}
-                  className="relative flex w-full sm:w-[calc(50%-0.5rem)] lg:w-[calc(33.333%-0.7rem)] items-center justify-between gap-3 overflow-hidden rounded-2xl border border-[#fce7b2]/28 bg-gradient-to-r from-[#0e2449]/88 via-[#081733]/92 to-[#040c1d]/95 px-5 py-4 shadow-[0_14px_34px_rgba(2,6,16,0.82)] backdrop-blur-xl transition hover:border-[#fce7b2]/60"
+                  className="relative flex w-full sm:w-[calc(50%-0.5rem)] lg:w-[calc(33.333%-0.7rem)] items-center justify-between gap-3 overflow-hidden rounded-2xl border border-[#fce7b2]/28 bg-gradient-to-r from-[#0e2449]/88 via-[#081733]/92 to-[#040c1d]/95 px-4 py-3.5 sm:px-5 sm:py-4 shadow-[0_14px_34px_rgba(2,6,16,0.82)] backdrop-blur-xl transition hover:border-[#fce7b2]/60"
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#fce7b2]/55 bg-[#122a52]/85 font-display text-[10px] tabular-nums text-[#fce7b2]">
@@ -370,14 +580,14 @@ export default function OrchestraPage() {
           )}
         </section>
 
-        {/* Compact Return to Invitation Action */}
+        {/* Compact Back Action */}
         <div className="mx-auto max-w-4xl px-4 pt-2 pb-12 text-center">
           <Link
             href="/#invitation"
             className="inline-flex items-center gap-2 rounded-full border border-[#dceaf6]/65 bg-gradient-to-b from-[#1a3c6b]/90 to-[#0b1f3f]/95 px-6 py-2.5 font-display text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.2em] text-[#eef7fb] shadow-[0_10px_24px_rgba(2,8,20,0.75)] transition hover:-translate-y-0.5 hover:border-[#fce7b2] hover:text-white"
           >
             <ArrowLeft className="h-3.5 w-3.5 text-[#fce7b2]" />
-            <span>Return to Invitation &amp; RSVP</span>
+            <span>Back</span>
           </Link>
         </div>
 

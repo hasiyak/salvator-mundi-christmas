@@ -1,30 +1,22 @@
 "use client";
 
-import { Pause, Play, SkipForward, Volume2, VolumeX } from "lucide-react";
-import type { CarolTrack } from "@/data/eventData";
+import { Pause, Play, Volume2, VolumeX } from "lucide-react";
 
 interface CarolAudioPlayerProps {
   isPlaying: boolean;
-  currentTrack: CarolTrack;
-  trackIndex?: number;
-  totalTracks?: number;
   volume: number;
   onToggle: () => void;
-  onNextTrack: () => void;
   onVolumeChange: (val: number) => void;
 }
 
 /**
- * Ultra-minimal luxury glass audio dock — zero cartoon buttons, zero chunky native sliders.
+ * Compact luxury glass carol audio dock playing the official Salvator Mundi track
+ * with instant Play/Pause and desktop hairline volume control.
  */
 export default function CarolAudioPlayer({
   isPlaying,
-  currentTrack,
-  trackIndex = 0,
-  totalTracks = 5,
   volume,
   onToggle,
-  onNextTrack,
   onVolumeChange,
 }: CarolAudioPlayerProps) {
   return (
@@ -33,32 +25,30 @@ export default function CarolAudioPlayer({
       aria-label="Christmas Carol Audio Player"
       className="fixed right-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-40 max-w-[calc(100vw-1.5rem)] sm:right-6 sm:bottom-5"
     >
-      <div className="flex items-center gap-2.5 sm:gap-3 rounded-md border border-[#c6d7e6]/28 bg-[#050d1d]/88 px-2.5 py-2 sm:px-3 shadow-[0_14px_38px_rgba(2,6,16,0.88)] backdrop-blur-xl transition-colors hover:border-[#dceaf6]/50">
-        {/* Crisp Minimal Play / Pause Toggle */}
+      <div className="flex items-center gap-2.5 sm:gap-3 rounded-full border border-[#c6d7e6]/28 bg-[#050d1d]/88 px-2.5 py-1.5 sm:px-3.5 sm:py-2 shadow-[0_14px_38px_rgba(2,6,16,0.88)] backdrop-blur-xl transition-colors hover:border-[#dceaf6]/50">
+        {/* Crisp Play / Pause Toggle */}
         <button
           type="button"
           onClick={onToggle}
           aria-label={isPlaying ? "Pause Christmas Carol" : "Play Christmas Carol"}
-          className={`flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-sm border transition ${
+          className={`flex h-7 w-7 sm:h-8 sm:w-8 shrink-0 cursor-pointer items-center justify-center rounded-full border transition ${
             isPlaying
-              ? "border-[#fce7b2]/65 bg-[#122a4d]/80 text-[#fce7b2]"
-              : "border-[#c6d7e6]/35 bg-[#091832]/80 text-[#eef7fb] hover:border-[#eef7fb]"
+              ? "border-[#fce7b2]/70 bg-[#122a4d]/85 text-[#fce7b2]"
+              : "border-[#c6d7e6]/35 bg-[#091832]/85 text-[#eef7fb] hover:border-[#eef7fb]"
           }`}
         >
           {isPlaying ? (
-            <Pause className="h-3.5 w-3.5 stroke-[1.75]" />
+            <Pause className="h-3 w-3 sm:h-3.5 sm:w-3.5 stroke-[1.8]" />
           ) : (
-            <Play className="ml-0.5 h-3.5 w-3.5 stroke-[1.75]" />
+            <Play className="ml-0.5 h-3 w-3 sm:h-3.5 sm:w-3.5 stroke-[1.8]" />
           )}
         </button>
 
-        {/* Track Title & Subtle Hairline Level Bars */}
-        <div className="min-w-[104px] sm:min-w-[132px] max-w-[165px] sm:max-w-[178px]">
+        {/* Carol Label & Subtle Hairline Level Bars */}
+        <div className="min-w-[96px] sm:min-w-[116px] pr-1">
           <div className="flex items-center justify-between gap-2">
-            <span className="font-display text-[9px] uppercase tracking-[0.2em] text-[#8ea4b8]">
-              {isPlaying
-                ? `Carol ${trackIndex + 1}/${totalTracks}`
-                : "Sanctuary Carol"}
+            <span className="font-display text-[8px] sm:text-[8.5px] uppercase tracking-[0.2em] text-[#8ea4b8]">
+              {isPlaying ? "Now Playing" : "Carol Music"}
             </span>
             {isPlaying && (
               <span
@@ -71,29 +61,13 @@ export default function CarolAudioPlayer({
               </span>
             )}
           </div>
-          <p
-            key={currentTrack.id}
-            className="truncate font-body text-sm font-medium leading-tight text-[#eef7fb]"
-          >
-            {currentTrack.title}
+          <p className="truncate font-body text-xs sm:text-sm font-medium leading-tight text-[#eef7fb]">
+            Salvator Mundi
           </p>
         </div>
 
-        <span aria-hidden="true" className="h-5 w-px bg-[#c6d7e6]/20" />
-
-        {/* Minimal Skip Track */}
-        <button
-          type="button"
-          onClick={onNextTrack}
-          title="Next Christmas Carol"
-          aria-label="Next Christmas Carol"
-          className="flex h-7 w-7 cursor-pointer items-center justify-center text-[#a8bacd] transition hover:text-[#eef7fb]"
-        >
-          <SkipForward className="h-3.5 w-3.5 stroke-[1.6]" />
-        </button>
-
-        {/* Custom Hairline Volume Bar (Desktop — replaces chunky native slider) */}
-        <div className="hidden items-center gap-2 md:flex">
+        {/* Custom Hairline Volume Bar (Desktop) */}
+        <div className="hidden items-center gap-2 border-l border-[#c6d7e6]/20 pl-3 md:flex">
           <button
             type="button"
             onClick={() => onVolumeChange(volume > 0 ? 0 : 0.85)}
@@ -108,19 +82,16 @@ export default function CarolAudioPlayer({
           </button>
 
           <div className="relative flex h-5 w-16 items-center">
-            {/* Hairline Track */}
             <div className="h-[2px] w-full rounded-full bg-[#8ea4b8]/30">
               <div
                 className="h-full rounded-full bg-[#dceaf6]"
                 style={{ width: `${Math.round(volume * 100)}%` }}
               />
             </div>
-            {/* Fine Silver Indicator Dot */}
             <div
               className="pointer-events-none absolute top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#eef7fb] shadow-[0_0_6px_rgba(238,247,251,0.85)]"
               style={{ left: `${Math.round(volume * 100)}%` }}
             />
-            {/* Invisible Accessible Range Input */}
             <input
               type="range"
               min={0}

@@ -89,7 +89,7 @@ export default function InvitationScroll({
         onMouseEnter={() => setIsCardHovered(true)}
         onMouseLeave={() => setIsCardHovered(false)}
         onTouchStart={() => setIsCardHovered((v) => !v)}
-        className={`relative mx-auto w-full max-w-[440px] aspect-[818/1360] sm:max-w-[740px] sm:aspect-[1024/1180] lg:max-w-[960px] lg:aspect-[1024/860] overflow-hidden rounded-2xl border bg-[#0e192a] transition-all duration-700 ${
+        className={`relative mx-auto w-full max-w-[440px] min-h-[590px] min-[400px]:min-h-[630px] aspect-[818/1360] sm:min-h-0 sm:max-w-[740px] sm:aspect-[1024/1180] lg:max-w-[960px] lg:aspect-[1024/860] overflow-hidden rounded-2xl border bg-[#0e192a] transition-all duration-700 ${
           isCardHovered
             ? "border-[#dceaf6]/50 shadow-[0_34px_95px_rgba(2,6,16,0.96),0_0_38px_rgba(252,214,132,0.12)]"
             : "border-[#c6d7e6]/25 shadow-[0_30px_86px_rgba(2,6,16,0.92)]"
@@ -114,6 +114,8 @@ export default function InvitationScroll({
             <img
               src="/images/invitation-mobile-unlit-v3.jpg"
               alt=""
+              loading="lazy"
+              decoding="async"
               draggable={false}
               className="h-full w-full object-fill brightness-[0.76] saturate-[0.74] contrast-[1.02]"
             />
@@ -137,6 +139,8 @@ export default function InvitationScroll({
             <img
               src="/images/invitation-mobile-lit-v3.jpg"
               alt=""
+              loading="lazy"
+              decoding="async"
               draggable={false}
               className={`h-full w-full object-fill brightness-[1.06] saturate-[1.22] contrast-[1.04] ${
                 isCardHovered ? "animate-candle-breathe" : ""
@@ -155,7 +159,7 @@ export default function InvitationScroll({
         </div>
 
         {/* Airy Editorial Invitation Composition Safely Framed Away From Ribbons & Candles */}
-        <div className="relative z-10 flex h-full flex-col items-center justify-between px-7 pt-[13.5%] pb-[6.5%] text-center sm:px-16 sm:pt-[14%] sm:pb-[6.5%] lg:px-24 lg:pt-[13.5%] lg:pb-[6%]">
+        <div className="relative z-10 flex h-full flex-col items-center justify-between px-6 pt-[13%] pb-[6%] text-center sm:px-16 sm:pt-[14%] sm:pb-[6.5%] lg:px-24 lg:pt-[13.5%] lg:pb-[6%]">
           {/* Upper Header: Two-line Eyebrow + Hero-Style Metallic "Salvator Mundi" Logo + Invitation Line */}
           <header className="flex w-full max-w-[600px] flex-col items-center">
             <p className="font-display text-[8px] min-[400px]:text-[9px] sm:text-[10px] font-medium uppercase leading-[1.55] tracking-[0.22em] sm:tracking-[0.32em] text-[#dceaf6]/90 drop-shadow-[0_2px_8px_rgba(2,8,20,0.95)]">
@@ -164,7 +168,7 @@ export default function InvitationScroll({
             </p>
 
             {/* Hero-Style Brushed Silver Calligraphic "Salvator Mundi" Logo */}
-            <h2 className="mt-1 sm:mt-1.5 w-[136px] min-[400px]:w-[156px] sm:w-[205px] lg:w-[210px]">
+            <h2 className="mt-1 sm:mt-1.5 w-[124px] min-[400px]:w-[146px] sm:w-[205px] lg:w-[210px]">
               <span className="sr-only">Salvator Mundi</span>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -312,12 +316,12 @@ export default function InvitationScroll({
               Sacred Carols &middot; Candlelight &middot; Fellowship
             </p>
 
-            {/* Action Buttons: Clean Vertical Stack on Mobile (<640px), ONE Single Horizontal Line on PC (lg:)! */}
-            <div className="mt-2 sm:mt-3 flex w-full max-w-[205px] sm:max-w-none flex-col items-center justify-center gap-1.5 sm:flex-row sm:flex-wrap lg:flex-nowrap sm:gap-2.5">
+            {/* Action Buttons: Sleek Primary + 2-Col Secondary on Mobile (<640px), ONE Single Horizontal Line on PC (lg:)! */}
+            <div className="mt-2 sm:mt-3 grid w-full max-w-[235px] grid-cols-2 gap-1.5 sm:flex sm:max-w-none sm:flex-row sm:flex-wrap lg:flex-nowrap sm:items-center sm:justify-center sm:gap-2.5">
               <button
                 type="button"
                 onClick={onOpenRsvp}
-                className="inline-flex w-full sm:w-auto cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-[#dceaf6]/70 bg-gradient-to-b from-[#1a3c6b]/85 to-[#0b1f3f]/90 px-3.5 py-1.5 sm:px-4 sm:py-2 lg:px-4.5 font-display text-[8.5px] sm:text-[9.5px] lg:text-[10px] font-medium uppercase tracking-[0.14em] lg:tracking-[0.16em] text-[#eef7fb] shadow-[0_8px_22px_rgba(2,8,20,0.75)] backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-[#fce7b2] hover:text-white"
+                className="col-span-2 inline-flex w-full sm:w-auto cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-[#dceaf6]/70 bg-gradient-to-b from-[#1a3c6b]/85 to-[#0b1f3f]/90 px-3.5 py-1.5 sm:px-4 sm:py-2 lg:px-4.5 font-display text-[8.5px] sm:text-[9.5px] lg:text-[10px] font-medium uppercase tracking-[0.14em] lg:tracking-[0.16em] text-[#eef7fb] shadow-[0_8px_22px_rgba(2,8,20,0.75)] backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-[#fce7b2] hover:text-white"
               >
                 <Ticket className="h-3 w-3 sm:h-3.5 sm:w-3.5 shrink-0 text-[#fce7b2]" />
                 <span>
@@ -334,19 +338,21 @@ export default function InvitationScroll({
                     "Opening Google Calendar with Salvator Mundi event details..."
                   )
                 }
-                className="inline-flex w-full sm:w-auto cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-[#c6d7e6]/45 bg-[#081934]/78 px-3.5 py-1.5 sm:px-4 sm:py-2 lg:px-4.5 font-display text-[8.5px] sm:text-[9.5px] lg:text-[10px] uppercase tracking-[0.14em] lg:tracking-[0.16em] text-[#eef7fb] shadow-[0_6px_18px_rgba(2,8,20,0.65)] backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-[#fce7b2]/75 hover:bg-[#122e59]/85"
+                className="inline-flex w-full sm:w-auto cursor-pointer items-center justify-center gap-1 sm:gap-1.5 whitespace-nowrap rounded-full border border-[#c6d7e6]/45 bg-[#081934]/78 px-2.5 py-1.5 sm:px-4 sm:py-2 lg:px-4.5 font-display text-[8px] sm:text-[9.5px] lg:text-[10px] uppercase tracking-[0.1em] sm:tracking-[0.14em] lg:tracking-[0.16em] text-[#eef7fb] shadow-[0_6px_18px_rgba(2,8,20,0.65)] backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-[#fce7b2]/75 hover:bg-[#122e59]/85"
               >
                 <CalendarPlus className="h-3 w-3 sm:h-3.5 sm:w-3.5 shrink-0 text-[#fce7b2]" />
-                <span>Add to Calendar</span>
+                <span className="sm:hidden">Calendar</span>
+                <span className="hidden sm:inline">Add to Calendar</span>
               </a>
 
               <button
                 type="button"
                 onClick={handleShare}
-                className="inline-flex w-full sm:w-auto cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-[#c6d7e6]/38 bg-[#07152c]/72 px-3.5 py-1.5 sm:px-4 sm:py-2 lg:px-4.5 font-display text-[8.5px] sm:text-[9.5px] lg:text-[10px] uppercase tracking-[0.14em] lg:tracking-[0.16em] text-[#dceaf6] backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-[#dceaf6]/75 hover:bg-[#112a52]/80 hover:text-white"
+                className="inline-flex w-full sm:w-auto cursor-pointer items-center justify-center gap-1 sm:gap-1.5 whitespace-nowrap rounded-full border border-[#c6d7e6]/38 bg-[#07152c]/72 px-2.5 py-1.5 sm:px-4 sm:py-2 lg:px-4.5 font-display text-[8px] sm:text-[9.5px] lg:text-[10px] uppercase tracking-[0.1em] sm:tracking-[0.14em] lg:tracking-[0.16em] text-[#dceaf6] backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-[#dceaf6]/75 hover:bg-[#112a52]/80 hover:text-white"
               >
                 <Share2 className="h-3 w-3 sm:h-3.5 sm:w-3.5 shrink-0 text-[#dceaf6]" />
-                <span>Share Invitation</span>
+                <span className="sm:hidden">Share</span>
+                <span className="hidden sm:inline">Share Invitation</span>
               </button>
             </div>
 
@@ -366,7 +372,7 @@ export default function InvitationScroll({
                 <a
                   key={person.role}
                   href={`tel:${person.tel}`}
-                  className="inline-flex items-center gap-1 font-body text-[9.5px] min-[400px]:text-[10.5px] sm:text-[12px] text-[#e6f1fa] drop-shadow-[0_2px_8px_rgba(2,8,20,0.95)] transition hover:text-[#fce7b2]"
+                  className="inline-flex items-center gap-1 whitespace-nowrap font-body text-[9.5px] min-[400px]:text-[10.5px] sm:text-[12px] text-[#e6f1fa] drop-shadow-[0_2px_8px_rgba(2,8,20,0.95)] transition hover:text-[#fce7b2]"
                 >
                   {idx > 0 && (
                     <span aria-hidden="true" className="mr-1 hidden sm:inline text-[#c6d7e6]/50">
