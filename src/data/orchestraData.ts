@@ -6,14 +6,9 @@ export interface ChoirDivision {
   members: string[];
 }
 
-export interface OrchestraSection {
-  id: string;
-  numeral: string;
-  title: string;
-  subtitle: string;
-  instruments: string[];
-  members: string[];
-  description: string;
+export interface OrchestraMusician {
+  name: string;
+  instrument: string;
 }
 
 export const ORCHESTRA_INFO = {
@@ -80,48 +75,20 @@ export const CHOIR_DIVISIONS: ChoirDivision[] = [
 ];
 
 /**
- * Separate Orchestra Ensemble Section (Displayed Below the Choir)
- * Add individual orchestra player names to each section's `members` array anytime.
+ * Orchestra Musicians — Person Name + Instrument
+ * Add real musician entries here, e.g.:
+ *   { name: "Kasun Perera", instrument: "Violin" }
  */
-export const ORCHESTRA_SECTIONS: OrchestraSection[] = [
-  {
-    id: "strings",
-    numeral: "I",
-    title: "Strings Ensemble",
-    subtitle: "Warm Nocturne Harmonies",
-    instruments: ["First Violins", "Second Violins", "Violas", "Cellos", "Double Bass"],
-    members: [],
-    description:
-      "Carrying the lyrical heart of the carol service with legato phrasing, soaring descants, and tender candlelight interludes.",
-  },
-  {
-    id: "woodwinds",
-    numeral: "II",
-    title: "Woodwinds & Brass",
-    subtitle: "Royal Fanfare & Pastoral Melodies",
-    instruments: ["Concert Flutes", "Oboe & Clarinet", "French Horns", "Trumpets"],
-    members: [],
-    description:
-      "From gentle pastoral flute solos to majestic brass fanfares heralding the birth of Christ across Dharmaloka Hall.",
-  },
-  {
-    id: "keys",
-    numeral: "III",
-    title: "Grand Piano & Sanctuary Keys",
-    subtitle: "Harmonic Foundation",
-    instruments: ["Concert Grand Piano", "Pipe Organ Voices", "Celesta & Chimes"],
-    members: [],
-    description:
-      "Anchoring every congregational hymn and choral anthem with resonant cathedral chords and shimmering celesta accents.",
-  },
-  {
-    id: "percussion",
-    numeral: "IV",
-    title: "Percussion & Bells",
-    subtitle: "Festive Radiance",
-    instruments: ["Timpani", "Tubular Bells", "Sleigh Bells", "Suspended Cymbals"],
-    members: [],
-    description:
-      "Adding ceremonial depth and celebratory sparkle to the grand processional and jubilant finale carols.",
-  },
+export const ORCHESTRA_MUSICIANS: OrchestraMusician[] = [];
+
+/**
+ * Featured instruments displayed cleanly until individual player names are provided.
+ */
+export const ORCHESTRA_INSTRUMENTS: string[] = [
+  "Violins",
+  "Cello",
+  "Concert Flute",
+  "Grand Piano & Keys",
+  "Acoustic & Bass Guitar",
+  "Percussion & Chimes",
 ];

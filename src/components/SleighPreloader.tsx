@@ -20,12 +20,11 @@ interface SparkleDot {
 }
 
 /**
- * Compact, Silky 60/120fps Christmas Preloader:
- * - A little walking Santa Claus ("podi naththal siya") & the loading bar share
- *   the exact same luminous Bethlehem champagne-gold color (#fce7b2 -> #e6b450)
- * - The Christmas tree starts faint & muted in a cool dim midnight tone
- * - As loading reaches 100% and Little Santa arrives in front of the tree,
- *   the exact loading gold color flows upward into the tree and lights up its star!
+ * Compact, Silky 60/120fps Christmas Preloader — Radiant Metallic Silver Edition:
+ * - Walking Father Christmas, loading progress bar & stardust trail share the exact
+ *   same brushed metallic silver-pearl palette (#ffffff -> #dceaf6 -> #a6c4de)
+ * - The Christmas tree starts faint & dim, then lights up upward in matching silver
+ *   at 68% -> 100%, followed by parting midnight velvet curtains!
  */
 export default function SleighPreloader({
   visible,
@@ -293,14 +292,14 @@ export default function SleighPreloader({
           const tw = 0.5 + 0.5 * Math.sin(now * 0.015 + sp.twinkle);
           const a = ratio * tw * 0.92;
 
-          // Warm Bethlehem champagne-gold sparkle matching Santa, bar & tree
-          ctx.fillStyle = `rgba(252, 231, 178, ${a})`;
+          // Luminous metallic silver-pearl sparkle matching Santa, bar & tree
+          ctx.fillStyle = `rgba(224, 240, 255, ${a})`;
           ctx.beginPath();
           ctx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
           ctx.fill();
 
           if (sp.r > 1.7) {
-            ctx.strokeStyle = `rgba(255, 248, 224, ${a * 0.88})`;
+            ctx.strokeStyle = `rgba(255, 255, 255, ${a * 0.9})`;
             ctx.lineWidth = 0.85;
             ctx.beginPath();
             ctx.moveTo(sp.x - sp.r * 2.1, sp.y);
@@ -340,7 +339,7 @@ export default function SleighPreloader({
           transition={{ duration: 0.3 }}
           className="fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden px-5 sm:px-6 select-none"
         >
-          {/* Royal Velvet Theatre Curtain Valance & Golden Rod Along Top Edge (Appears as Curtains Part) */}
+          {/* Royal Velvet Theatre Curtain Valance & Silver Rod Along Top Edge (Appears as Curtains Part) */}
           <motion.div
             aria-hidden="true"
             initial={{ y: "-100%", opacity: 0 }}
@@ -353,7 +352,7 @@ export default function SleighPreloader({
             className="pointer-events-none absolute inset-x-0 top-0 z-30 h-5 sm:h-7"
             style={{
               background:
-                "linear-gradient(180deg, #030712 0%, #0b1c3a 62%, #183666 86%, #d9b066 93%, #fff4cf 97%, #9c7432 100%)",
+                "linear-gradient(180deg, #030712 0%, #0b1c3a 62%, #183666 86%, #b9d3e8 93%, #ffffff 97%, #7b9bb8 100%)",
               boxShadow: "0 8px 26px rgba(2, 6, 16, 0.85)",
             }}
           />
@@ -397,15 +396,15 @@ export default function SleighPreloader({
                   "repeating-linear-gradient(90deg, rgba(2, 7, 18, 0.88) 0px, rgba(16, 42, 84, 0.45) 30px, rgba(34, 72, 126, 0.32) 48px, rgba(6, 18, 40, 0.82) 76px, rgba(2, 6, 15, 0.92) 98px)",
               }}
             />
-            {/* Golden Braided Theatre Curtain Inner Trim (Illuminates as Curtain Parts) */}
+            {/* Silver Braided Theatre Curtain Inner Trim (Illuminates as Curtain Parts) */}
             <div
               className={`absolute inset-y-0 right-0 w-[4px] sm:w-[6px] transition-opacity duration-300 ${
                 isParting ? "opacity-100" : "opacity-0"
               }`}
               style={{
                 background:
-                  "linear-gradient(90deg, rgba(168, 122, 48, 0.35) 0%, rgba(235, 194, 114, 0.9) 48%, rgba(255, 248, 224, 0.98) 70%, rgba(154, 108, 38, 0.85) 100%)",
-                boxShadow: "-4px 0 24px rgba(252, 231, 178, 0.8)",
+                  "linear-gradient(90deg, rgba(140, 174, 206, 0.35) 0%, rgba(212, 232, 248, 0.92) 48%, rgba(255, 255, 255, 1) 70%, rgba(132, 164, 196, 0.85) 100%)",
+                boxShadow: "-4px 0 24px rgba(220, 238, 255, 0.85)",
               }}
             />
           </motion.div>
@@ -449,20 +448,20 @@ export default function SleighPreloader({
                   "repeating-linear-gradient(270deg, rgba(2, 7, 18, 0.88) 0px, rgba(16, 42, 84, 0.45) 30px, rgba(34, 72, 126, 0.32) 48px, rgba(6, 18, 40, 0.82) 76px, rgba(2, 6, 15, 0.92) 98px)",
               }}
             />
-            {/* Golden Braided Theatre Curtain Inner Trim (Illuminates as Curtain Parts) */}
+            {/* Silver Braided Theatre Curtain Inner Trim (Illuminates as Curtain Parts) */}
             <div
               className={`absolute inset-y-0 left-0 w-[4px] sm:w-[6px] transition-opacity duration-300 ${
                 isParting ? "opacity-100" : "opacity-0"
               }`}
               style={{
                 background:
-                  "linear-gradient(270deg, rgba(168, 122, 48, 0.35) 0%, rgba(235, 194, 114, 0.9) 48%, rgba(255, 248, 224, 0.98) 70%, rgba(154, 108, 38, 0.85) 100%)",
-                boxShadow: "4px 0 24px rgba(252, 231, 178, 0.8)",
+                  "linear-gradient(270deg, rgba(140, 174, 206, 0.35) 0%, rgba(212, 232, 248, 0.92) 48%, rgba(255, 255, 255, 1) 70%, rgba(132, 164, 196, 0.85) 100%)",
+                boxShadow: "4px 0 24px rgba(220, 238, 255, 0.85)",
               }}
             />
           </motion.div>
 
-          {/* Warm Vertical Stage Light Seam Blooming as the Velvet Curtains Part */}
+          {/* Radiant Silver Starlight Seam Blooming as the Velvet Curtains Part */}
           <motion.div
             aria-hidden="true"
             initial={{ opacity: 0, scaleX: 0.2 }}
@@ -475,7 +474,7 @@ export default function SleighPreloader({
             className="pointer-events-none absolute inset-y-0 left-1/2 z-30 w-24 -translate-x-1/2"
             style={{
               background:
-                "linear-gradient(90deg, transparent 0%, rgba(252, 231, 178, 0.35) 35%, rgba(255, 252, 238, 0.85) 50%, rgba(252, 231, 178, 0.35) 65%, transparent 100%)",
+                "linear-gradient(90deg, transparent 0%, rgba(206, 230, 252, 0.38) 35%, rgba(255, 255, 255, 0.9) 50%, rgba(206, 230, 252, 0.38) 65%, transparent 100%)",
               filter: "blur(12px)",
             }}
           />
@@ -499,17 +498,29 @@ export default function SleighPreloader({
             transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
             className="relative z-20 flex w-full max-w-2xl flex-col items-center text-center"
           >
-            {/* COMPACT LOADING STAGE: Little Santa + Matching Golden Bar + Color-Receiving Tree */}
-            <div className="mt-8 w-full max-w-[330px] sm:max-w-[460px]">
+            {/* Centered Metallic Silver "Salvator Mundi" Loading Title */}
+            <div className="w-[min(74vw,330px)] sm:w-[min(46vw,380px)] aspect-[864/560]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/salvator-mundi-hero.png"
+                alt="Salvator Mundi"
+                width={864}
+                height={560}
+                className="block h-full w-full object-contain brightness-[0.96] contrast-[1.08] drop-shadow-[0_8px_26px_rgba(2,6,16,0.92)]"
+              />
+            </div>
+
+            {/* COMPACT LOADING STAGE: Silver Father Christmas + Silver Loading Bar + Silver Tree */}
+            <div className="mt-12 sm:mt-16 w-full max-w-[330px] sm:max-w-[460px]">
               <div ref={trackRef} className="relative w-full">
-                {/* Vintage Victorian Father Christmas Color-Matched to Exact Loading Bethlehem Gold */}
+                {/* Vintage Victorian Father Christmas Color-Matched to Exact Metallic Silver */}
                 <div
                   ref={santaRef}
                   aria-hidden="true"
-                  className="pointer-events-none absolute bottom-full left-0 z-20 -mb-[4px] sm:-mb-[6px] w-14 sm:w-[76px] aspect-[345/342] origin-bottom will-change-transform drop-shadow-[0_0_10px_rgba(252,231,178,0.72)]"
+                  className="pointer-events-none absolute bottom-full left-0 z-20 -mb-[4px] sm:-mb-[6px] w-14 sm:w-[76px] aspect-[345/342] origin-bottom will-change-transform drop-shadow-[0_0_12px_rgba(220,238,255,0.75)]"
                   style={{ transform: "translate3d(10px, 0, 0)" }}
                 >
-                  {/* Back Articulated Boot (color-matched to exact loading gold) */}
+                  {/* Back Articulated Boot (cool metallic silver) */}
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     ref={leftLegRef}
@@ -520,11 +531,11 @@ export default function SleighPreloader({
                     style={{
                       transformOrigin: "47% 79%",
                       filter:
-                        "grayscale(1) brightness(1.42) contrast(1.06) sepia(1) saturate(1.9) hue-rotate(-6deg)",
+                        "grayscale(1) brightness(1.48) contrast(1.12) saturate(0.25)",
                     }}
                   />
 
-                  {/* Front Articulated Boot (color-matched to exact loading gold) */}
+                  {/* Front Articulated Boot (cool metallic silver) */}
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     ref={rightLegRef}
@@ -535,11 +546,11 @@ export default function SleighPreloader({
                     style={{
                       transformOrigin: "63% 77%",
                       filter:
-                        "grayscale(1) brightness(1.42) contrast(1.06) sepia(1) saturate(1.9) hue-rotate(-6deg)",
+                        "grayscale(1) brightness(1.48) contrast(1.12) saturate(0.25)",
                     }}
                   />
 
-                  {/* Father Christmas Body, Fur Coat, Burlap Sack & Pine Branch (exact loading gold hue) */}
+                  {/* Father Christmas Body, Fur Coat, Burlap Sack & Pine Branch (metallic silver) */}
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src="/images/santa-body.png"
@@ -548,65 +559,64 @@ export default function SleighPreloader({
                     className="relative z-20 block h-full w-full object-contain"
                     style={{
                       filter:
-                        "grayscale(1) brightness(1.36) contrast(1.06) sepia(1) saturate(1.85) hue-rotate(-6deg)",
+                        "grayscale(1) brightness(1.42) contrast(1.1) saturate(0.25)",
                     }}
                   />
                 </div>
 
-                {/* Christmas Tree: Starts Dim/Muted Cool Blue -> Receives Exact Loading Gold at 100%! */}
+                {/* Christmas Tree: Starts Dim Cool Blue -> Receives Exact Metallic Silver at 100%! */}
                 <div
                   ref={treeRef}
                   aria-hidden="true"
                   className="pointer-events-none absolute right-3 sm:right-4 bottom-full z-20 -mb-[1px] w-9 sm:w-11"
                 >
-                  {/* Warm Golden Illumination Bloom Behind Tree (0% -> blooms at 100%) */}
+                  {/* Luminous Silver Illumination Bloom Behind Tree (0% -> blooms at 100%) */}
                   <div
                     ref={treeGlowRef}
                     aria-hidden="true"
                     className="pointer-events-none absolute -inset-3 rounded-full opacity-0 will-change-transform"
                     style={{
                       background:
-                        "radial-gradient(circle, rgba(255, 236, 178, 0.78) 0%, rgba(242, 188, 86, 0.32) 48%, transparent 76%)",
+                        "radial-gradient(circle, rgba(235, 246, 255, 0.85) 0%, rgba(168, 206, 240, 0.36) 48%, transparent 76%)",
                       filter: "blur(7px)",
                     }}
                   />
 
-                  {/* Layer 1: Faint, Dim Muted Unlit Tree ("wensa lawata") */}
+                  {/* Layer 1: Faint, Dim Muted Unlit Tree */}
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src="/images/christmas-tree-white.png"
                     alt="Christmas tree"
-                    className="relative z-10 block w-full h-auto opacity-[0.36]"
+                    className="relative z-10 block w-full h-auto opacity-[0.34]"
                     style={{
                       filter:
-                        "brightness(0.54) contrast(1.06) sepia(0.28) hue-rotate(182deg) saturate(1.35)",
+                        "brightness(0.52) contrast(1.06) sepia(0.22) hue-rotate(185deg) saturate(1.25)",
                     }}
                   />
 
-                  {/* Layer 2: Luminous Matching Gold Tree Sweeping Upward from Bottom to Star at 68% -> 100% */}
+                  {/* Layer 2: Luminous Matching Silver Tree Sweeping Upward from Bottom to Star at 68% -> 100% */}
                   <div
                     ref={treeLitClipRef}
                     className="pointer-events-none absolute inset-0 z-20 opacity-0"
                     style={{ clipPath: "inset(100% 0 0 0)" }}
                   >
-                    {/* Detailed photographic tree tinted to exact Bethlehem gold */}
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src="/images/christmas-tree-white.png"
                       alt=""
-                      className="block w-full h-auto drop-shadow-[0_0_10px_rgba(252,231,178,0.85)]"
+                      className="block w-full h-auto drop-shadow-[0_0_12px_rgba(220,238,255,0.9)]"
                       style={{
                         filter:
-                          "sepia(1) saturate(1.9) hue-rotate(-5deg) brightness(1.08) contrast(1.04)",
+                          "grayscale(1) brightness(1.18) contrast(1.08)",
                       }}
                     />
-                    {/* Exact loading-bar gold gradient masked cleanly to the tree silhouette for 100% hue lock */}
+                    {/* Exact loading-bar silver gradient masked cleanly to the tree silhouette */}
                     <div
                       aria-hidden="true"
-                      className="absolute inset-0 mix-blend-color opacity-80"
+                      className="absolute inset-0 mix-blend-color opacity-75"
                       style={{
                         background:
-                          "linear-gradient(180deg, #fff8e3 0%, #fce7b2 50%, #e4b14d 100%)",
+                          "linear-gradient(180deg, #ffffff 0%, #dceaf6 52%, #a2c2de 100%)",
                         WebkitMaskImage: 'url("/images/christmas-tree-white.png")',
                         maskImage: 'url("/images/christmas-tree-white.png")',
                         WebkitMaskSize: "100% 100%",
@@ -617,7 +627,7 @@ export default function SleighPreloader({
                     />
                   </div>
 
-                  {/* Twinkling Golden Star Topper Flare Lighting Up Right at 100% */}
+                  {/* Twinkling Silver Star Topper Flare Lighting Up Right at 100% */}
                   <div
                     ref={treeStarFlareRef}
                     aria-hidden="true"
@@ -628,45 +638,45 @@ export default function SleighPreloader({
                       className="absolute inset-0 rounded-full"
                       style={{
                         background:
-                          "radial-gradient(circle, rgba(255,252,235,1) 0%, rgba(252,231,178,0.65) 45%, transparent 78%)",
+                          "radial-gradient(circle, rgba(255,255,255,1) 0%, rgba(214,234,252,0.72) 45%, transparent 78%)",
                       }}
                     />
                     <svg
                       viewBox="0 0 32 32"
                       className="relative h-full w-full"
-                      fill="#fff8e3"
+                      fill="#ffffff"
                     >
                       <path d="M16 1 L17.8 14.2 L31 16 L17.8 17.8 L16 31 L14.2 17.8 L1 16 L14.2 14.2 Z" />
                     </svg>
                   </div>
                 </div>
 
-                {/* Compact Outer Translucent Frosted-Gold Glass Capsule Track */}
-                <div className="relative h-6 sm:h-7 w-full rounded-full border border-[#fce7b2]/55 bg-[#081934]/55 p-1 shadow-[0_0_22px_rgba(252,231,178,0.22),inset_0_1px_6px_rgba(255,246,220,0.18),inset_0_-2px_8px_rgba(2,8,20,0.85)] backdrop-blur-md">
+                {/* Compact Outer Translucent Frosted-Silver Glass Capsule Track */}
+                <div className="relative h-6 sm:h-7 w-full rounded-full border border-[#dceaf6]/55 bg-[#081934]/55 p-1 shadow-[0_0_22px_rgba(210,232,252,0.25),inset_0_1px_6px_rgba(240,248,255,0.2),inset_0_-2px_8px_rgba(2,8,20,0.85)] backdrop-blur-md">
                   {/* Inner Recessed Glass Tube */}
                   <div
                     ref={innerTubeRef}
-                    className="relative h-full w-full overflow-hidden rounded-full border border-[#fce7b2]/25 bg-[#040d1e]/70 shadow-[inset_0_2px_6px_rgba(0,0,0,0.7)]"
+                    className="relative h-full w-full overflow-hidden rounded-full border border-[#dceaf6]/25 bg-[#040d1e]/70 shadow-[inset_0_2px_6px_rgba(0,0,0,0.7)]"
                   >
-                    {/* Luminous Bethlehem Gold Progress Fill (Exact Same Color as Little Santa & Lit Tree) */}
+                    {/* Luminous Brushed Metallic Silver Progress Fill (Exact Same Color as Santa & Lit Tree) */}
                     <div
                       ref={fillWrapRef}
                       className="relative h-full w-full origin-left rounded-full will-change-transform"
                       style={{
                         transform: "scaleX(0.04)",
                         background:
-                          "linear-gradient(180deg, #fff8e3 0%, #fce7b2 48%, #e2ae4c 100%)",
+                          "linear-gradient(180deg, #ffffff 0%, #e0effb 48%, #a0c0dc 100%)",
                         boxShadow:
-                          "0 0 18px rgba(252, 231, 178, 0.9), inset 0 1px 1px rgba(255, 255, 255, 0.95)",
+                          "0 0 18px rgba(220, 238, 255, 0.92), inset 0 1px 1px rgba(255, 255, 255, 0.98)",
                       }}
                     >
                       <div
                         aria-hidden="true"
-                        className="absolute inset-x-2 top-0.5 h-1 rounded-full bg-white/65 blur-[0.5px]"
+                        className="absolute inset-x-2 top-0.5 h-1 rounded-full bg-white/75 blur-[0.5px]"
                       />
                     </div>
 
-                    {/* Crisp Unstretched 4-Point Leading Golden Star Flare */}
+                    {/* Crisp Unstretched 4-Point Leading Silver Star Flare */}
                     <div
                       ref={starFlareRef}
                       aria-hidden="true"
@@ -677,13 +687,13 @@ export default function SleighPreloader({
                         className="absolute inset-0 rounded-full"
                         style={{
                           background:
-                            "radial-gradient(circle, rgba(255,252,238,1) 0%, rgba(252,231,178,0.65) 42%, transparent 74%)",
+                            "radial-gradient(circle, rgba(255,255,255,1) 0%, rgba(214,234,252,0.7) 42%, transparent 74%)",
                         }}
                       />
                       <svg
                         viewBox="0 0 32 32"
                         className="relative h-full w-full"
-                        fill="#fff8e3"
+                        fill="#ffffff"
                       >
                         <path d="M16 2 L17.6 14.4 L30 16 L17.6 17.6 L16 30 L14.4 17.6 L2 16 L14.4 14.4 Z" />
                       </svg>
@@ -692,10 +702,10 @@ export default function SleighPreloader({
                 </div>
               </div>
 
-              {/* Clean Centered LOADING... Caption Below the Capsule */}
-              <p className="mt-4 font-display text-xs sm:text-sm font-medium uppercase tracking-[0.26em] text-[#fce7b2] drop-shadow-[0_2px_12px_rgba(2,6,16,0.95)]">
+              {/* Clean Centered Silver LOADING... Caption Below the Capsule */}
+              <p className="mt-4 font-display text-xs sm:text-sm font-medium uppercase tracking-[0.26em] text-[#dceaf6] drop-shadow-[0_2px_12px_rgba(2,6,16,0.95)]">
                 LOADING...{" "}
-                <span ref={pctTextRef} className="ml-1.5 tabular-nums text-[#fff8e3]">
+                <span ref={pctTextRef} className="ml-1.5 tabular-nums text-white">
                   0%
                 </span>
               </p>
