@@ -98,36 +98,67 @@ export default function OrchestraPage() {
       <JerusalemBackdrop />
       <CrystalSnowfall mode={snowMode} />
 
-      {/* Sticky Compact Frosted Header Bar (Matching Main Site Mobile Menu + Clean "Back" Button on Desktop) */}
-      <header className="sticky top-0 z-50 border-b border-[#c6d7e6]/12 bg-[#040a17]/84 shadow-[0_8px_32px_rgba(2,6,16,0.45)] backdrop-blur-xl">
+      {/* Sticky Compact Frosted Header Bar — Exact Same Structure & Menu as Home Page */}
+      <header className="sticky top-0 z-50 border-b border-[#c6d7e6]/12 bg-[#040a17]/82 shadow-[0_8px_32px_rgba(2,6,16,0.45)] backdrop-blur-xl">
         <nav
           aria-label="Choir and Orchestra Page Navigation"
           className="mx-auto flex min-h-[60px] sm:min-h-[68px] max-w-6xl items-center justify-between gap-2 sm:gap-3 px-4 py-2.5 sm:px-6 lg:px-8"
         >
-          {/* Mobile Brand Left (Matching Main HeaderNav) */}
+          {/* Single Brand Crest on Left (Identical to Home HeaderNav) */}
           <Link
             href="/"
-            className="font-morris-roman-alt nav-brand-silver shrink-0 whitespace-nowrap text-[1.45rem] min-[400px]:text-[1.65rem] leading-none font-normal tracking-[0.04em] drop-shadow-[0_2px_12px_rgba(3,8,18,0.85)] md:hidden"
+            className="font-morris-roman-alt nav-brand-silver shrink-0 whitespace-nowrap text-[1.45rem] min-[400px]:text-[1.65rem] sm:text-[1.85rem] lg:text-[2rem] leading-none font-normal tracking-[0.04em] drop-shadow-[0_2px_12px_rgba(3,8,18,0.85)]"
           >
             Salvator Mundi
           </Link>
 
-          {/* Desktop Left Compact "Back" Pill */}
-          <Link
-            href="/"
-            className="hidden md:inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[#c6d7e6]/25 bg-[#08152b]/65 px-3.5 py-1.5 font-display text-[10px] uppercase tracking-[0.18em] text-[#eef7fb] backdrop-blur-md transition hover:border-[#fce7b2]/65 hover:bg-[#11284e] hover:text-white"
-          >
-            <ArrowLeft className="h-3 w-3 text-[#fce7b2]" />
-            <span>Back</span>
-          </Link>
-
-          {/* Desktop Centered Brand Title */}
-          <Link
-            href="/"
-            className="hidden md:inline-block shrink-0 whitespace-nowrap font-morris-roman-alt nav-brand-silver text-[1.8rem] lg:text-[2rem] leading-none tracking-[0.04em]"
-          >
-            Salvator Mundi
-          </Link>
+          {/* Clean Single-Line Centered Desktop Navigation Matching Home Page */}
+          <ul className="hidden items-center gap-3.5 lg:gap-6 md:flex">
+            <li className="shrink-0">
+              <Link
+                href="/"
+                className="inline-flex items-center gap-1 whitespace-nowrap py-1 font-display text-[10px] lg:text-[11px] font-medium uppercase tracking-[0.14em] lg:tracking-[0.18em] text-[#c6d7e6]/85 transition-colors duration-200 hover:text-[#eef7fb]"
+              >
+                <ArrowLeft className="h-3 w-3 text-[#fce7b2]" />
+                <span>Back</span>
+              </Link>
+            </li>
+            <li className="shrink-0">
+              <Link
+                href="/#invitation"
+                className="relative inline-block whitespace-nowrap py-1 font-display text-[10px] lg:text-[11px] font-medium uppercase tracking-[0.14em] lg:tracking-[0.18em] text-[#c6d7e6]/80 transition-colors duration-200 hover:text-[#eef7fb]"
+              >
+                Invitation
+              </Link>
+            </li>
+            <li className="shrink-0">
+              <Link
+                href="/#programme"
+                className="relative inline-block whitespace-nowrap py-1 font-display text-[10px] lg:text-[11px] font-medium uppercase tracking-[0.14em] lg:tracking-[0.18em] text-[#c6d7e6]/80 transition-colors duration-200 hover:text-[#eef7fb]"
+              >
+                Order of Service
+              </Link>
+            </li>
+            <li className="shrink-0">
+              <Link
+                href="/#candlelight"
+                className="relative inline-block whitespace-nowrap py-1 font-display text-[10px] lg:text-[11px] font-medium uppercase tracking-[0.14em] lg:tracking-[0.18em] text-[#c6d7e6]/80 transition-colors duration-200 hover:text-[#eef7fb]"
+              >
+                Candlelight
+              </Link>
+            </li>
+            <li className="shrink-0">
+              <a
+                href="#choir"
+                onClick={handleScrollToChoir}
+                aria-current="page"
+                className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[#fce7b2]/75 bg-[#14305e]/85 px-2.5 py-1 lg:px-3 font-display text-[9.5px] lg:text-[10px] font-medium uppercase tracking-[0.15em] lg:tracking-[0.18em] text-[#fff8e3] shadow-[0_0_16px_rgba(252,231,178,0.22)] transition hover:border-[#fce7b2]"
+              >
+                <Music className="h-3 w-3 shrink-0 text-[#fce7b2]" />
+                <span>Orchestra</span>
+              </a>
+            </li>
+          </ul>
 
           {/* Right Utility Controls: Snow Pill + Mobile Menu Drawer Button */}
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
@@ -174,7 +205,7 @@ export default function OrchestraPage() {
         </nav>
       </header>
 
-      {/* Mobile Navigation Backdrop & Floating Royal Drawer (Exact Same Luxury Style as Main Page) */}
+      {/* Mobile Navigation Backdrop & Floating Royal Drawer (Identical Menu to Home Page) */}
       <AnimatePresence>
         {mobileOpen && (
           <>
@@ -213,7 +244,7 @@ export default function OrchestraPage() {
                 <span className="h-px flex-1 bg-gradient-to-r from-transparent to-[#fce7b2]/35" />
                 <span className="inline-flex items-center gap-1.5 font-display text-[9px] uppercase tracking-[0.28em] text-[#fce7b2]/90">
                   <Sparkles className="h-2.5 w-2.5" />
-                  Ensemble Guide
+                  Sanctuary Guide
                 </span>
                 <span className="h-px flex-1 bg-gradient-to-l from-transparent to-[#fce7b2]/35" />
               </div>
@@ -227,22 +258,22 @@ export default function OrchestraPage() {
                   <Link
                     href="/"
                     onClick={() => setMobileOpen(false)}
-                    className="group flex items-center justify-between rounded-xl border border-[#fce7b2]/38 bg-gradient-to-r from-[#16315c]/85 via-[#0d2244]/85 to-[#081730]/80 px-3.5 py-2.5 transition-all duration-200 active:scale-[0.99] hover:border-[#fce7b2]/75"
+                    className="group flex items-center justify-between rounded-xl border border-[#c6d7e6]/14 bg-[#081730]/65 px-3.5 py-2.5 transition-all duration-200 active:scale-[0.99] hover:border-[#dceaf6]/35 hover:bg-[#0f264b]/75"
                   >
                     <div className="flex items-center gap-3">
-                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#fce7b2]/65 bg-[#fce7b2]/15 text-[#fce7b2]">
+                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#c6d7e6]/25 bg-[#061226]/80 text-[#fce7b2] group-hover:border-[#fce7b2]/60">
                         <ArrowLeft className="h-3.5 w-3.5" />
                       </span>
                       <div className="text-left">
-                        <span className="block font-display text-[11px] font-medium uppercase tracking-[0.2em] text-[#fff8e3]">
+                        <span className="block font-display text-[11px] font-medium uppercase tracking-[0.2em] text-[#dceaf6] group-hover:text-white">
                           Back
                         </span>
-                        <span className="block font-body text-[11.5px] italic text-[#fce7b2]/80">
-                          Salvator Mundi Invitation &amp; RSVP
+                        <span className="block font-body text-[11.5px] italic text-[#9eb5cc]/85">
+                          Salvator Mundi Home
                         </span>
                       </div>
                     </div>
-                    <ChevronRight className="h-4 w-4 shrink-0 text-[#fce7b2] transition-transform duration-200 group-hover:translate-x-0.5" />
+                    <ChevronRight className="h-4 w-4 shrink-0 text-[#8ea4b8]/70 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-[#dceaf6]" />
                   </Link>
                 </motion.li>
 
@@ -251,9 +282,9 @@ export default function OrchestraPage() {
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.04, duration: 0.22 }}
                 >
-                  <a
-                    href="#choir"
-                    onClick={(e) => handleDrawerJump(e, "choir")}
+                  <Link
+                    href="/#invitation"
+                    onClick={() => setMobileOpen(false)}
                     className="group flex items-center justify-between rounded-xl border border-[#c6d7e6]/14 bg-[#081730]/65 px-3.5 py-2.5 transition-all duration-200 active:scale-[0.99] hover:border-[#dceaf6]/35 hover:bg-[#0f264b]/75"
                   >
                     <div className="flex items-center gap-3">
@@ -262,15 +293,15 @@ export default function OrchestraPage() {
                       </span>
                       <div className="text-left">
                         <span className="block font-display text-[11px] font-medium uppercase tracking-[0.2em] text-[#dceaf6] group-hover:text-white">
-                          The Choir
+                          Invitation
                         </span>
                         <span className="block font-body text-[11.5px] italic text-[#9eb5cc]/85">
-                          Soprano, Alto, Tenor &amp; Bass
+                          Dharmaloka Hall · UOK
                         </span>
                       </div>
                     </div>
                     <ChevronRight className="h-4 w-4 shrink-0 text-[#8ea4b8]/70 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-[#dceaf6]" />
-                  </a>
+                  </Link>
                 </motion.li>
 
                 <motion.li
@@ -278,9 +309,9 @@ export default function OrchestraPage() {
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.08, duration: 0.22 }}
                 >
-                  <a
-                    href="#orchestra"
-                    onClick={(e) => handleDrawerJump(e, "orchestra")}
+                  <Link
+                    href="/#programme"
+                    onClick={() => setMobileOpen(false)}
                     className="group flex items-center justify-between rounded-xl border border-[#c6d7e6]/14 bg-[#081730]/65 px-3.5 py-2.5 transition-all duration-200 active:scale-[0.99] hover:border-[#dceaf6]/35 hover:bg-[#0f264b]/75"
                   >
                     <div className="flex items-center gap-3">
@@ -289,23 +320,85 @@ export default function OrchestraPage() {
                       </span>
                       <div className="text-left">
                         <span className="block font-display text-[11px] font-medium uppercase tracking-[0.2em] text-[#dceaf6] group-hover:text-white">
-                          The Orchestra
+                          Order of Service
                         </span>
                         <span className="block font-body text-[11.5px] italic text-[#9eb5cc]/85">
-                          Live Instrumentalists
+                          Sacred Readings &amp; Carols
                         </span>
                       </div>
                     </div>
                     <ChevronRight className="h-4 w-4 shrink-0 text-[#8ea4b8]/70 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-[#dceaf6]" />
+                  </Link>
+                </motion.li>
+
+                <motion.li
+                  initial={{ opacity: 0, x: -6 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.12, duration: 0.22 }}
+                >
+                  <Link
+                    href="/#candlelight"
+                    onClick={() => setMobileOpen(false)}
+                    className="group flex items-center justify-between rounded-xl border border-[#c6d7e6]/14 bg-[#081730]/65 px-3.5 py-2.5 transition-all duration-200 active:scale-[0.99] hover:border-[#dceaf6]/35 hover:bg-[#0f264b]/75"
+                  >
+                    <div className="flex items-center gap-3">
+                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#c6d7e6]/25 bg-[#061226]/80 font-display text-[10px] text-[#9eb5cc] group-hover:border-[#dceaf6]/50 group-hover:text-[#eef7fb]">
+                        III
+                      </span>
+                      <div className="text-left">
+                        <span className="block font-display text-[11px] font-medium uppercase tracking-[0.2em] text-[#dceaf6] group-hover:text-white">
+                          Candlelight
+                        </span>
+                        <span className="block font-body text-[11.5px] italic text-[#9eb5cc]/85">
+                          Sanctuary Vigil &amp; Prayers
+                        </span>
+                      </div>
+                    </div>
+                    <ChevronRight className="h-4 w-4 shrink-0 text-[#8ea4b8]/70 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-[#dceaf6]" />
+                  </Link>
+                </motion.li>
+
+                <motion.li
+                  initial={{ opacity: 0, x: -6 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.16, duration: 0.22 }}
+                >
+                  <a
+                    href="#choir"
+                    onClick={(e) => handleDrawerJump(e, "choir")}
+                    className="group flex items-center justify-between rounded-xl border border-[#fce7b2]/55 bg-gradient-to-r from-[#183868]/90 via-[#10284e]/90 to-[#0a1c3a]/80 px-3.5 py-2.5 shadow-[0_6px_20px_rgba(2,8,20,0.6),inset_0_1px_0_rgba(252,231,178,0.2)] transition-all duration-200 active:scale-[0.99]"
+                  >
+                    <div className="flex items-center gap-3">
+                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#fce7b2]/75 bg-[#fce7b2]/15 text-[#fce7b2]">
+                        <Music className="h-3.5 w-3.5" />
+                      </span>
+                      <div className="text-left">
+                        <span className="block font-display text-[11px] font-medium uppercase tracking-[0.2em] text-[#fff8e3]">
+                          Orchestra &amp; Choir
+                        </span>
+                        <span className="block font-body text-[11.5px] italic text-[#fce7b2]/85">
+                          Soprano, Alto, Tenor, Bass &amp; Band
+                        </span>
+                      </div>
+                    </div>
+                    <ChevronRight className="h-4 w-4 shrink-0 text-[#fce7b2] transition-transform duration-200 group-hover:translate-x-0.5" />
                   </a>
                 </motion.li>
               </ul>
 
-              <div className="relative mt-3.5 border-t border-[#c6d7e6]/14 pt-3">
+              <div className="relative mt-3.5 grid grid-cols-2 gap-2 border-t border-[#c6d7e6]/14 pt-3">
+                <a
+                  href="#orchestra"
+                  onClick={(e) => handleDrawerJump(e, "orchestra")}
+                  className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#c6d7e6]/22 bg-[#07152c]/85 px-3 py-2.5 font-display text-[9.5px] uppercase tracking-[0.16em] text-[#dceaf6] transition active:scale-[0.98] hover:border-[#fce7b2]/55 hover:text-white"
+                >
+                  <Music className="h-3.5 w-3.5 text-[#fce7b2]" />
+                  <span>The Orchestra</span>
+                </a>
                 <button
                   type="button"
                   onClick={handleCycleSnow}
-                  className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#c6d7e6]/22 bg-[#07152c]/85 px-3 py-2.5 font-display text-[9.5px] uppercase tracking-[0.16em] text-[#dceaf6] transition active:scale-[0.98] hover:border-[#fce7b2]/55 hover:text-white"
+                  className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#c6d7e6]/22 bg-[#07152c]/85 px-3 py-2.5 font-display text-[9.5px] uppercase tracking-[0.16em] text-[#dceaf6] transition active:scale-[0.98] hover:border-[#fce7b2]/55 hover:text-white"
                 >
                   <Snowflake className="h-3.5 w-3.5 text-[#fce7b2]" />
                   <span>Snow: {snowShortLabel}</span>
