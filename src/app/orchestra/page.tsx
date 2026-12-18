@@ -5,19 +5,14 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowLeft,
-  Award,
   Mic2,
   Music,
-  Phone,
   Snowflake,
   Sparkles,
-  Users,
 } from "lucide-react";
-import { CHIEF_GUEST, INVITATION_CONTACTS } from "@/data/eventData";
 import {
   CHOIR_DIVISIONS,
   ORCHESTRA_INFO,
-  ORCHESTRA_REPERTOIRE,
   ORCHESTRA_SECTIONS,
 } from "@/data/orchestraData";
 import JerusalemBackdrop from "@/components/JerusalemBackdrop";
@@ -353,108 +348,16 @@ export default function OrchestraPage() {
           </div>
         </section>
 
-        {/* SECTION 3: FEATURED MUSICAL REPERTOIRE */}
-        <section className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
-          <div className="mb-8 text-center">
-            <p className="font-display text-[10px] sm:text-[11px] uppercase tracking-[0.3em] text-[#fce7b2]/85">
-              Musical Programme
-            </p>
-            <h2 className="mt-1.5 font-display text-xl sm:text-3xl font-medium uppercase tracking-[0.12em] text-white">
-              Sacred Orchestral Repertoire
-            </h2>
-            <SilverDivider className="my-4" />
-          </div>
-
-          <div className="space-y-3 sm:space-y-4">
-            {ORCHESTRA_REPERTOIRE.map((piece, idx) => (
-              <motion.div
-                key={piece.order}
-                initial={{ opacity: 0, y: 14 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{ delay: idx * 0.05, duration: 0.55 }}
-                className="flex flex-col gap-3 rounded-2xl border border-[#c6d7e6]/20 bg-[#07152d]/82 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 sm:py-5 shadow-[0_14px_34px_rgba(2,6,16,0.75)] backdrop-blur-md transition hover:border-[#fce7b2]/45"
-              >
-                <div className="flex items-start gap-3.5 sm:items-center sm:gap-4">
-                  <span className="mt-0.5 sm:mt-0 font-display text-lg sm:text-xl font-medium tracking-[0.08em] text-[#fce7b2]/90">
-                    {piece.order}
-                  </span>
-                  <div>
-                    <h3 className="font-display text-base sm:text-lg font-medium tracking-[0.06em] text-[#eef7fb]">
-                      {piece.title}
-                    </h3>
-                    <p className="font-body text-xs sm:text-sm italic text-[#a8bacd]">
-                      {piece.composer}
-                    </p>
-                    <p className="mt-1 font-body text-xs sm:text-sm text-[#dceaf6]/90">
-                      {piece.arrangement}
-                    </p>
-                  </div>
-                </div>
-
-                <span className="self-start sm:self-center shrink-0 rounded-full border border-[#fce7b2]/35 bg-[#0e2447]/80 px-3 py-1 font-display text-[9px] uppercase tracking-[0.16em] text-[#fce7b2]">
-                  {piece.highlight}
-                </span>
-              </motion.div>
-            ))}
-          </div>
-        </section>
-
-        {/* Chief Guest & Organizing Committee Card */}
-        <section className="mx-auto max-w-4xl px-4 pt-4 pb-12 sm:px-6 sm:pb-16 text-center">
-          <div className="rounded-3xl border border-[#fce7b2]/30 bg-gradient-to-b from-[#0d2246]/88 to-[#050e20]/94 p-6 sm:p-9 shadow-[0_22px_58px_rgba(2,6,16,0.85)] backdrop-blur-xl">
-            <div className="flex flex-col items-center">
-              <Award className="h-5 w-5 text-[#fce7b2]" />
-              <p className="mt-2 font-display text-[9.5px] uppercase tracking-[0.28em] text-[#fce7b2]">
-                {CHIEF_GUEST.eyebrow}
-              </p>
-              <p className="mt-1.5 font-display text-xl sm:text-2xl text-silver-gradient">
-                {CHIEF_GUEST.name}
-              </p>
-              <p className="mt-1 font-body text-sm sm:text-base italic text-[#dceaf6]/90">
-                {CHIEF_GUEST.rank} &middot; {CHIEF_GUEST.role}
-              </p>
-              <p className="font-body text-xs sm:text-sm text-[#a8bacd]">
-                {CHIEF_GUEST.faculty}
-              </p>
-            </div>
-
-            <div className="my-6 h-px bg-gradient-to-r from-transparent via-[#c6d7e6]/25 to-transparent" />
-
-            <div className="flex flex-col items-center">
-              <div className="inline-flex items-center gap-1.5 font-display text-[9.5px] uppercase tracking-[0.26em] text-[#fce7b2]/90">
-                <Users className="h-3.5 w-3.5" />
-                <span>Organizing Committee</span>
-              </div>
-              <div className="mt-3 flex flex-wrap items-center justify-center gap-3 sm:gap-5">
-                {INVITATION_CONTACTS.map((person) => (
-                  <a
-                    key={person.role}
-                    href={`tel:${person.tel}`}
-                    className="inline-flex items-center gap-2 rounded-full border border-[#c6d7e6]/24 bg-[#07152c]/75 px-4 py-1.5 font-body text-sm sm:text-base text-[#eef7fb] transition hover:border-[#fce7b2]/65 hover:text-[#fff8e3]"
-                  >
-                    <Phone className="h-3.5 w-3.5 text-[#fce7b2]" />
-                    <span className="italic text-[#a8bacd]">{person.role}:</span>
-                    <span className="font-medium text-white">{person.name}</span>
-                    <span className="text-xs sm:text-sm tabular-nums text-[#dceaf6]">
-                      {person.phone}
-                    </span>
-                  </a>
-                ))}
-              </div>
-            </div>
-
-            <div className="mt-7">
-              <Link
-                href="/#invitation"
-                className="inline-flex items-center gap-2 rounded-full border border-[#dceaf6]/65 bg-gradient-to-b from-[#1a3c6b]/90 to-[#0b1f3f]/95 px-6 py-2.5 font-display text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.2em] text-[#eef7fb] shadow-[0_10px_24px_rgba(2,8,20,0.75)] transition hover:-translate-y-0.5 hover:border-[#fce7b2] hover:text-white"
-              >
-                <ArrowLeft className="h-3.5 w-3.5 text-[#fce7b2]" />
-                <span>Return to Invitation &amp; RSVP</span>
-              </Link>
-            </div>
-          </div>
-        </section>
+        {/* Compact Return to Invitation Action */}
+        <div className="mx-auto max-w-4xl px-4 pt-2 pb-12 text-center">
+          <Link
+            href="/#invitation"
+            className="inline-flex items-center gap-2 rounded-full border border-[#dceaf6]/65 bg-gradient-to-b from-[#1a3c6b]/90 to-[#0b1f3f]/95 px-6 py-2.5 font-display text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.2em] text-[#eef7fb] shadow-[0_10px_24px_rgba(2,8,20,0.75)] transition hover:-translate-y-0.5 hover:border-[#fce7b2] hover:text-white"
+          >
+            <ArrowLeft className="h-3.5 w-3.5 text-[#fce7b2]" />
+            <span>Return to Invitation &amp; RSVP</span>
+          </Link>
+        </div>
 
         <FooterSnowSilhouette />
       </main>

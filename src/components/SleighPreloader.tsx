@@ -499,20 +499,8 @@ export default function SleighPreloader({
             transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
             className="relative z-20 flex w-full max-w-2xl flex-col items-center text-center"
           >
-            {/* Centered Hero "Salvator Mundi" Logo Artwork */}
-            <div className="w-[min(78vw,360px)] sm:w-[min(52vw,400px)] aspect-[864/560]">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/images/salvator-mundi-hero.png"
-                alt="Salvator Mundi"
-                width={864}
-                height={560}
-                className="block h-full w-full object-contain drop-shadow-[0_8px_24px_rgba(2,6,16,0.9)]"
-              />
-            </div>
-
             {/* COMPACT LOADING STAGE: Little Santa + Matching Golden Bar + Color-Receiving Tree */}
-            <div className="mt-16 sm:mt-20 w-full max-w-[330px] sm:max-w-[460px]">
+            <div className="mt-8 w-full max-w-[330px] sm:max-w-[460px]">
               <div ref={trackRef} className="relative w-full">
                 {/* Vintage Victorian Father Christmas Color-Matched to Exact Loading Bethlehem Gold */}
                 <div

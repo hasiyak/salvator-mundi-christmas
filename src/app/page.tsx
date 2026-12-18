@@ -127,8 +127,22 @@ export default function HomePage() {
               <span className="h-px w-4 sm:w-9 bg-gradient-to-l from-transparent to-[#c6d7e6]/75" />
             </motion.p>
 
-            {/* Majestic Shimmering "Salvator Mundi" Logo with Vivid Letter-by-Letter Glint */}
-            <ShimmeringLogo revealKey={logoRevealKey} />
+            {/* Majestic Shimmering "Salvator Mundi" Logo — Revealed Smoothly Only After Loading Finishes */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96 }}
+              animate={
+                !showPreloader
+                  ? { opacity: 1, scale: 1 }
+                  : { opacity: 0, scale: 0.96 }
+              }
+              transition={{ duration: 0.9, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
+              className="w-full"
+            >
+              <ShimmeringLogo
+                revealKey={logoRevealKey}
+                paused={showPreloader}
+              />
+            </motion.div>
 
             {/* Hero Title + Immediate Single-Line Countdown Directly Below Title + CTAs */}
             <motion.div
