@@ -113,20 +113,11 @@ export default function OrchestraPage() {
           </Link>
 
           {/* Clean Single-Line Centered Desktop Navigation Matching Home Page */}
-          <ul className="hidden items-center gap-3.5 lg:gap-6 md:flex">
-            <li className="shrink-0">
-              <Link
-                href="/"
-                className="inline-flex items-center gap-1 whitespace-nowrap py-1 font-display text-[10px] lg:text-[11px] font-medium uppercase tracking-[0.14em] lg:tracking-[0.18em] text-[#c6d7e6]/85 transition-colors duration-200 hover:text-[#eef7fb]"
-              >
-                <ArrowLeft className="h-3 w-3 text-[#fce7b2]" />
-                <span>Back</span>
-              </Link>
-            </li>
+          <ul className="hidden items-center gap-4 lg:gap-7 md:flex">
             <li className="shrink-0">
               <Link
                 href="/#invitation"
-                className="relative inline-block whitespace-nowrap py-1 font-display text-[10px] lg:text-[11px] font-medium uppercase tracking-[0.14em] lg:tracking-[0.18em] text-[#c6d7e6]/80 transition-colors duration-200 hover:text-[#eef7fb]"
+                className="relative inline-block whitespace-nowrap py-1 font-display text-[10px] lg:text-[11px] font-medium uppercase tracking-[0.15em] lg:tracking-[0.2em] text-[#c6d7e6]/80 transition-colors duration-200 hover:text-[#eef7fb]"
               >
                 Invitation
               </Link>
@@ -134,7 +125,7 @@ export default function OrchestraPage() {
             <li className="shrink-0">
               <Link
                 href="/#programme"
-                className="relative inline-block whitespace-nowrap py-1 font-display text-[10px] lg:text-[11px] font-medium uppercase tracking-[0.14em] lg:tracking-[0.18em] text-[#c6d7e6]/80 transition-colors duration-200 hover:text-[#eef7fb]"
+                className="relative inline-block whitespace-nowrap py-1 font-display text-[10px] lg:text-[11px] font-medium uppercase tracking-[0.15em] lg:tracking-[0.2em] text-[#c6d7e6]/80 transition-colors duration-200 hover:text-[#eef7fb]"
               >
                 Order of Service
               </Link>
@@ -142,7 +133,7 @@ export default function OrchestraPage() {
             <li className="shrink-0">
               <Link
                 href="/#candlelight"
-                className="relative inline-block whitespace-nowrap py-1 font-display text-[10px] lg:text-[11px] font-medium uppercase tracking-[0.14em] lg:tracking-[0.18em] text-[#c6d7e6]/80 transition-colors duration-200 hover:text-[#eef7fb]"
+                className="relative inline-block whitespace-nowrap py-1 font-display text-[10px] lg:text-[11px] font-medium uppercase tracking-[0.15em] lg:tracking-[0.2em] text-[#c6d7e6]/80 transition-colors duration-200 hover:text-[#eef7fb]"
               >
                 Candlelight
               </Link>
@@ -254,33 +245,6 @@ export default function OrchestraPage() {
                   initial={{ opacity: 0, x: -6 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0, duration: 0.22 }}
-                >
-                  <Link
-                    href="/"
-                    onClick={() => setMobileOpen(false)}
-                    className="group flex items-center justify-between rounded-xl border border-[#c6d7e6]/14 bg-[#081730]/65 px-3.5 py-2.5 transition-all duration-200 active:scale-[0.99] hover:border-[#dceaf6]/35 hover:bg-[#0f264b]/75"
-                  >
-                    <div className="flex items-center gap-3">
-                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#c6d7e6]/25 bg-[#061226]/80 text-[#fce7b2] group-hover:border-[#fce7b2]/60">
-                        <ArrowLeft className="h-3.5 w-3.5" />
-                      </span>
-                      <div className="text-left">
-                        <span className="block font-display text-[11px] font-medium uppercase tracking-[0.2em] text-[#dceaf6] group-hover:text-white">
-                          Back
-                        </span>
-                        <span className="block font-body text-[11.5px] italic text-[#9eb5cc]/85">
-                          Salvator Mundi Home
-                        </span>
-                      </div>
-                    </div>
-                    <ChevronRight className="h-4 w-4 shrink-0 text-[#8ea4b8]/70 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-[#dceaf6]" />
-                  </Link>
-                </motion.li>
-
-                <motion.li
-                  initial={{ opacity: 0, x: -6 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.04, duration: 0.22 }}
                 >
                   <Link
                     href="/#invitation"
