@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import GlobalCarolPlayer from "@/components/GlobalCarolPlayer";
 import "./globals.css";
 
 const siteUrl =
@@ -79,6 +80,11 @@ export default function RootLayout({
           href="/images/salvator-mundi-hero.png"
           fetchPriority="high"
         />
+        <link
+          rel="preload"
+          as="audio"
+          href="/audio/salvator-mundi-carol.mp3"
+        />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
           rel="preconnect"
@@ -95,6 +101,7 @@ export default function RootLayout({
         className="min-h-dvh bg-[#050c1a] text-[#dceaf6] antialiased selection:bg-[#264974] selection:text-[#eef7fb] overflow-x-clip"
       >
         {children}
+        <GlobalCarolPlayer />
       </body>
     </html>
   );

@@ -5,14 +5,12 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ChevronDown, Music, Sparkles, Ticket } from "lucide-react";
 import { EVENT_INFO } from "@/data/eventData";
-import { useCarolAudio } from "@/hooks/useCarolAudio";
 import SleighPreloader from "@/components/SleighPreloader";
 import CrystalSnowfall, { type SnowMode } from "@/components/CrystalSnowfall";
 import JerusalemBackdrop from "@/components/JerusalemBackdrop";
 import HeaderNav from "@/components/HeaderNav";
 import ShimmeringLogo from "@/components/ShimmeringLogo";
 import ChristmasDecorations from "@/components/ChristmasDecorations";
-import CarolAudioPlayer from "@/components/CarolAudioPlayer";
 import CountdownSection from "@/components/CountdownSection";
 import InvitationScroll from "@/components/InvitationScroll";
 import OrderOfService from "@/components/OrderOfService";
@@ -29,8 +27,6 @@ export default function HomePage() {
   const [snowMode, setSnowMode] = useState<SnowMode>("gentle");
   const [rsvpOpen, setRsvpOpen] = useState(false);
   const [savedRsvp, setSavedRsvp] = useState<RsvpRecord | null>(null);
-
-  const carol = useCarolAudio();
 
   useEffect(() => {
     try {
@@ -229,15 +225,7 @@ export default function HomePage() {
         <FooterSnowSilhouette />
       </main>
 
-      {/* 6. Single Bottom Floating Carol On/Off Player */}
-      <CarolAudioPlayer
-        isPlaying={carol.isPlaying}
-        volume={carol.volume}
-        onToggle={carol.toggle}
-        onVolumeChange={carol.setVolume}
-      />
-
-      {/* 7. Royal RSVP & Digital Entry Pass Modal */}
+      {/* 6. Royal RSVP & Digital Entry Pass Modal */}
       <RsvpModal
         open={rsvpOpen}
         onClose={() => setRsvpOpen(false)}

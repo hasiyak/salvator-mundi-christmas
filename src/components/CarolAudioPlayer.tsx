@@ -4,6 +4,7 @@ import { Pause, Play, Volume2, VolumeX } from "lucide-react";
 
 interface CarolAudioPlayerProps {
   isPlaying: boolean;
+  needsInteraction?: boolean;
   volume: number;
   onToggle: () => void;
   onVolumeChange: (val: number) => void;
@@ -15,6 +16,7 @@ interface CarolAudioPlayerProps {
  */
 export default function CarolAudioPlayer({
   isPlaying,
+  needsInteraction = false,
   volume,
   onToggle,
   onVolumeChange,
@@ -25,7 +27,13 @@ export default function CarolAudioPlayer({
       aria-label="Christmas Carol Audio Player"
       className="fixed right-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-40 max-w-[calc(100vw-1.5rem)] sm:right-6 sm:bottom-5"
     >
-      <div className="flex items-center gap-2.5 sm:gap-3 rounded-full border border-[#c6d7e6]/28 bg-[#050d1d]/88 px-2.5 py-1.5 sm:px-3.5 sm:py-2 shadow-[0_14px_38px_rgba(2,6,16,0.88)] backdrop-blur-xl transition-colors hover:border-[#dceaf6]/50">
+      <div
+        className={`flex items-center gap-2.5 sm:gap-3 rounded-full border bg-[#050d1d]/88 px-2.5 py-1.5 sm:px-3.5 sm:py-2 shadow-[0_14px_38px_rgba(2,6,16,0.88)] backdrop-blur-xl transition-colors hover:border-[#dceaf6]/50 ${
+          needsInteraction && !isPlaying
+            ? "border-[#fce7b2]/65 shadow-[0_0_24px_rgba(252,231,178,0.28),0_14px_38px_rgba(2,6,16,0.88)]"
+            : "border-[#c6d7e6]/28"
+        }`}
+      >
         {/* Crisp Play / Pause Toggle */}
         <button
           type="button"
@@ -34,7 +42,9 @@ export default function CarolAudioPlayer({
           className={`flex h-7 w-7 sm:h-8 sm:w-8 shrink-0 cursor-pointer items-center justify-center rounded-full border transition ${
             isPlaying
               ? "border-[#fce7b2]/70 bg-[#122a4d]/85 text-[#fce7b2]"
-              : "border-[#c6d7e6]/35 bg-[#091832]/85 text-[#eef7fb] hover:border-[#eef7fb]"
+              : needsInteraction
+                ? "animate-pulse border-[#fce7b2]/80 bg-[#16325c]/90 text-[#fce7b2]"
+                : "border-[#c6d7e6]/35 bg-[#091832]/85 text-[#eef7fb] hover:border-[#eef7fb]"
           }`}
         >
           {isPlaying ? (
@@ -48,7 +58,11 @@ export default function CarolAudioPlayer({
         <div className="min-w-[96px] sm:min-w-[116px] pr-1">
           <div className="flex items-center justify-between gap-2">
             <span className="font-display text-[8px] sm:text-[8.5px] uppercase tracking-[0.2em] text-[#8ea4b8]">
-              {isPlaying ? "Now Playing" : "Carol Music"}
+              {isPlaying
+                ? "Now Playing"
+                : needsInteraction
+                  ? "Tap for Sound"
+                  : "Carol Music"}
             </span>
             {isPlaying && (
               <span
