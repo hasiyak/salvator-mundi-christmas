@@ -47,15 +47,21 @@ export default function FooterSnowSilhouette() {
         <p className="mt-1 font-display text-[10px] sm:text-xs uppercase tracking-[0.18em] text-[#fce7b2]/90 drop-shadow-[0_2px_10px_rgba(2,6,16,1)]">
           Dharmaloka Hall &middot; University of Kelaniya &middot; 21 December 2026 &middot; 6:30 PM
         </p>
-        <p className="mt-2 font-body text-sm sm:text-base text-[#dceaf6] drop-shadow-[0_2px_10px_rgba(2,6,16,1)]">
-          {INVITATION_CONTACTS.map((c, idx) => (
-            <span key={c.role}>
-              {idx > 0 && " · "}
+        <div className="mt-2.5 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 font-body text-sm sm:text-base text-[#dceaf6] drop-shadow-[0_2px_10px_rgba(2,6,16,1)]">
+          {INVITATION_CONTACTS.map((c) => (
+            <a
+              key={c.role}
+              href={`tel:${c.tel}`}
+              className="transition hover:text-[#fce7b2]"
+            >
               <span className="italic text-[#b9cde0]">{c.role}:</span>{" "}
-              <span className="font-medium text-white">{c.name}</span>
-            </span>
+              <span className="font-medium text-white">{c.name}</span>{" "}
+              <span className="text-xs sm:text-sm tabular-nums text-[#dceaf6]/90">
+                ({c.phone})
+              </span>
+            </a>
           ))}
-        </p>
+        </div>
         <p className="mt-2 font-body text-base sm:text-lg italic text-[#eef7fb] drop-shadow-[0_2px_12px_rgba(2,6,16,1)]">
           {EVENT_INFO.footerNote}
         </p>

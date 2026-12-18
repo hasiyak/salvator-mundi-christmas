@@ -19,17 +19,6 @@ interface SparkleDot {
   twinkle: number;
 }
 
-interface PreloaderFlake {
-  x: number;
-  y: number;
-  r: number;
-  vy: number;
-  vx: number;
-  swayPhase: number;
-  swaySpeed: number;
-  alpha: number;
-}
-
 /**
  * Compact, Silky 60/120fps Christmas Preloader:
  * - A little walking Santa Claus ("podi naththal siya") & the loading bar share
@@ -128,17 +117,6 @@ export default function SleighPreloader({
     }
 
     const sparkles: SparkleDot[] = [];
-    const flakeCount = width < 640 ? 48 : 78;
-    const flakes: PreloaderFlake[] = Array.from({ length: flakeCount }, () => ({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      r: 0.9 + Math.random() * 2.1,
-      vy: 0.45 + Math.random() * 0.95,
-      vx: -0.18 + Math.random() * 0.36,
-      swayPhase: Math.random() * Math.PI * 2,
-      swaySpeed: 0.012 + Math.random() * 0.018,
-      alpha: 0.28 + Math.random() * 0.56,
-    }));
     const duration = 3200;
     const holdAtFullMs = 460;
     const partingDurationMs = 1320;
@@ -251,42 +229,9 @@ export default function SleighPreloader({
         treeStarFlareRef.current.style.transform = `translate(-50%, -50%) scale(${(0.4 + starReveal * 0.7).toFixed(3)})`;
       }
 
-      // 4. Draw gentle falling snowflakes + golden stardust behind Little Santa + tree burst!
+      // 4. Emit matching warm golden stardust behind Little Santa + tree burst (Real snow comes from CrystalSnowfall!)
       if (ctx) {
         ctx.clearRect(0, 0, width, height);
-
-        // Gentle crystalline snow falling across the loading screen
-        ctx.save();
-        for (let i = 0; i < flakes.length; i++) {
-          const f = flakes[i];
-          f.swayPhase += f.swaySpeed * dtScale;
-          f.x += (f.vx + Math.sin(f.swayPhase) * 0.28) * dtScale;
-          f.y += f.vy * dtScale;
-          if (f.y > height + 8) {
-            f.y = -8;
-            f.x = Math.random() * width;
-          }
-          if (f.x < -8) f.x = width + 8;
-          if (f.x > width + 8) f.x = -8;
-
-          ctx.fillStyle = `rgba(232, 244, 255, ${f.alpha.toFixed(3)})`;
-          ctx.beginPath();
-          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-          ctx.fill();
-
-          // Tiny delicate crystal cross sparkle on larger flakes
-          if (f.r > 2.15) {
-            ctx.strokeStyle = `rgba(255, 255, 255, ${(f.alpha * 0.55).toFixed(3)})`;
-            ctx.lineWidth = 0.65;
-            ctx.beginPath();
-            ctx.moveTo(f.x - f.r * 1.45, f.y);
-            ctx.lineTo(f.x + f.r * 1.45, f.y);
-            ctx.moveTo(f.x, f.y - f.r * 1.45);
-            ctx.lineTo(f.x, f.y + f.r * 1.45);
-            ctx.stroke();
-          }
-        }
-        ctx.restore();
 
         if (raw < 0.96) {
           sparkleAcc += dtScale * (1.2 + walkSpeed * 0.9);

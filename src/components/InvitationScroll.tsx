@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { CalendarPlus, Share2, Ticket } from "lucide-react";
+import { CalendarPlus, Phone, Share2, Ticket } from "lucide-react";
 import { CHIEF_GUEST, EVENT_INFO, INVITATION_CONTACTS } from "@/data/eventData";
 
 interface InvitationScrollProps {
@@ -360,24 +360,26 @@ export default function InvitationScroll({
               </p>
             )}
 
-            {/* Organizing Contact Details at the Bottom of the Invitation */}
-            <div className="mt-2 sm:mt-3 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-0.5 border-t border-[#c6d7e6]/20 pt-2 text-center">
-              <span className="font-display text-[7px] sm:text-[8.5px] uppercase tracking-[0.22em] text-[#fce7b2]/90">
-                Contact
-              </span>
+            {/* Organizing Contact Details With Clickable Phone Numbers at Bottom of Invitation */}
+            <div className="mt-2 sm:mt-3 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 border-t border-[#c6d7e6]/20 pt-2 text-center">
               {INVITATION_CONTACTS.map((person, idx) => (
-                <span
+                <a
                   key={person.role}
-                  className="inline-flex items-center gap-1 font-body text-[10.5px] sm:text-[12.5px] text-[#e6f1fa] drop-shadow-[0_2px_8px_rgba(2,8,20,0.95)]"
+                  href={`tel:${person.tel}`}
+                  className="inline-flex items-center gap-1 font-body text-[9.5px] min-[400px]:text-[10.5px] sm:text-[12px] text-[#e6f1fa] drop-shadow-[0_2px_8px_rgba(2,8,20,0.95)] transition hover:text-[#fce7b2]"
                 >
                   {idx > 0 && (
-                    <span aria-hidden="true" className="mr-1 text-[#c6d7e6]/55">
+                    <span aria-hidden="true" className="mr-1 hidden sm:inline text-[#c6d7e6]/50">
                       &middot;
                     </span>
                   )}
-                  <span className="italic text-[#b9cde0]">{person.role}:</span>{" "}
+                  <Phone className="h-2.5 w-2.5 shrink-0 text-[#fce7b2]/85" />
+                  <span className="italic text-[#b9cde0]">{person.role}:</span>
                   <span className="font-medium text-white">{person.name}</span>
-                </span>
+                  <span className="tabular-nums text-[#dceaf6]/90">
+                    ({person.phone})
+                  </span>
+                </a>
               ))}
             </div>
           </footer>

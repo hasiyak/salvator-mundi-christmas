@@ -196,28 +196,28 @@ export default function HeaderNav({
         <nav
           ref={navRef}
           aria-label="Primary Navigation"
-          className="mx-auto flex min-h-[64px] sm:min-h-[76px] max-w-6xl items-center justify-between gap-2 sm:gap-4 px-4 py-3 sm:px-8 sm:py-3.5"
+          className="mx-auto flex min-h-[60px] sm:min-h-[68px] max-w-6xl items-center justify-between gap-2 sm:gap-3 px-4 py-2.5 sm:px-6 lg:px-8"
         >
           {/* Brand Crest Matching Hero Salvator Mundi Ornate Calligraphic Lettering + Silver Shimmer on Hover */}
           <a
             href="#top"
             onClick={(e) => handleNavigate(e, "top")}
-            className="font-morris-roman-alt nav-brand-silver shrink-0 text-[1.55rem] min-[400px]:text-[1.75rem] sm:text-[2.1rem] leading-none font-normal tracking-[0.04em] drop-shadow-[0_2px_12px_rgba(3,8,18,0.85)]"
+            className="font-morris-roman-alt nav-brand-silver shrink-0 whitespace-nowrap text-[1.45rem] min-[400px]:text-[1.65rem] sm:text-[1.85rem] lg:text-[2rem] leading-none font-normal tracking-[0.04em] drop-shadow-[0_2px_12px_rgba(3,8,18,0.85)]"
           >
             Salvator Mundi
           </a>
 
-          {/* Clean Centered Desktop Section Links */}
-          <ul className="hidden items-center gap-6 lg:gap-9 md:flex">
+          {/* Clean Single-Line Centered Desktop Section Links (Zero Wrapping!) */}
+          <ul className="hidden items-center gap-4 lg:gap-7 md:flex">
             {NAV_ITEMS.map((item) => {
               const isActive = activeId === item.id;
               return (
-                <li key={item.href}>
+                <li key={item.href} className="shrink-0">
                   <a
                     href={item.href}
                     onClick={(e) => handleNavigate(e, item.id)}
                     aria-current={isActive ? "location" : undefined}
-                    className={`relative inline-block py-1.5 font-display text-[11px] sm:text-[11.5px] font-medium uppercase tracking-[0.2em] transition-colors duration-200 ${
+                    className={`relative inline-block whitespace-nowrap py-1 font-display text-[10px] lg:text-[11px] font-medium uppercase tracking-[0.15em] lg:tracking-[0.2em] transition-colors duration-200 ${
                       isActive
                         ? "text-[#fff8e3] drop-shadow-[0_0_12px_rgba(252,231,178,0.45)]"
                         : "text-[#c6d7e6]/80 hover:text-[#eef7fb]"
@@ -234,26 +234,26 @@ export default function HeaderNav({
                 </li>
               );
             })}
-            <li>
+            <li className="shrink-0">
               <Link
                 href="/orchestra"
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#fce7b2]/35 bg-[#0c2142]/65 px-3.5 py-1.5 font-display text-[10.5px] font-medium uppercase tracking-[0.2em] text-[#fce7b2] transition hover:border-[#fce7b2]/80 hover:bg-[#14305e] hover:text-[#fff8e3]"
+                className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[#fce7b2]/35 bg-[#0c2142]/65 px-2.5 py-1 lg:px-3 font-display text-[9.5px] lg:text-[10px] font-medium uppercase tracking-[0.15em] lg:tracking-[0.18em] text-[#fce7b2] transition hover:border-[#fce7b2]/80 hover:bg-[#14305e] hover:text-[#fff8e3]"
               >
-                <Music className="h-3 w-3" />
+                <Music className="h-3 w-3 shrink-0" />
                 <span>Orchestra</span>
               </Link>
             </li>
           </ul>
 
-          {/* Clean Minimal Ghost Controls */}
-          <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
+          {/* Compact Minimal Ghost Controls */}
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <button
               type="button"
               onClick={onCycleSnow}
-              className="inline-flex h-8 sm:h-9 cursor-pointer items-center gap-1.5 sm:gap-2 rounded-full border border-[#c6d7e6]/22 bg-[#08152b]/50 px-3 sm:px-4 font-display text-[9.5px] sm:text-[10.5px] uppercase tracking-[0.14em] sm:tracking-[0.16em] text-[#dceaf6]/90 backdrop-blur-md transition-all duration-200 hover:border-[#fce7b2]/55 hover:bg-[#0e2244]/65 hover:text-white"
+              className="inline-flex h-7 sm:h-7.5 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full border border-[#c6d7e6]/22 bg-[#08152b]/50 px-2.5 sm:px-3 font-display text-[8.5px] sm:text-[9.5px] uppercase tracking-[0.12em] sm:tracking-[0.14em] text-[#dceaf6]/90 backdrop-blur-md transition-all duration-200 hover:border-[#fce7b2]/55 hover:bg-[#0e2244]/65 hover:text-white"
             >
               <Snowflake
-                className={`h-3.5 w-3.5 shrink-0 text-[#dceaf6] ${
+                className={`h-3 w-3 shrink-0 text-[#dceaf6] ${
                   snowMode !== "off" ? "animate-spin" : "opacity-40"
                 }`}
                 style={{
@@ -261,7 +261,7 @@ export default function HeaderNav({
                 }}
               />
               <span>
-                <span className="hidden sm:inline">Snow: </span>
+                <span className="hidden lg:inline">Snow: </span>
                 {snowShortLabel}
               </span>
             </button>
@@ -271,9 +271,9 @@ export default function HeaderNav({
               onClick={onReplaySleigh}
               title="Replay Christmas Intro"
               aria-label="Replay Christmas Intro"
-              className="hidden sm:inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#c6d7e6]/22 bg-[#08152b]/50 text-[#c6d7e6]/90 backdrop-blur-md transition-all duration-200 hover:border-[#fce7b2]/55 hover:bg-[#0e2244]/65 hover:text-[#fff8e3]"
+              className="hidden sm:inline-flex h-7 w-7 sm:h-7.5 sm:w-7.5 cursor-pointer items-center justify-center rounded-full border border-[#c6d7e6]/22 bg-[#08152b]/50 text-[#c6d7e6]/90 backdrop-blur-md transition-all duration-200 hover:border-[#fce7b2]/55 hover:bg-[#0e2244]/65 hover:text-[#fff8e3]"
             >
-              <RotateCcw className="h-3.5 w-3.5" />
+              <RotateCcw className="h-3 w-3" />
             </button>
 
             <button
@@ -282,16 +282,16 @@ export default function HeaderNav({
               aria-expanded={mobileOpen}
               aria-controls="mobile-nav-drawer"
               aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-              className={`inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border backdrop-blur-md transition-all duration-200 md:hidden ${
+              className={`inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border backdrop-blur-md transition-all duration-200 md:hidden ${
                 mobileOpen
                   ? "border-[#fce7b2]/70 bg-[#142c54]/90 text-[#fff8e3]"
                   : "border-[#c6d7e6]/28 bg-[#08152b]/65 text-[#dceaf6] hover:border-[#fce7b2]/55 hover:text-white"
               }`}
             >
               {mobileOpen ? (
-                <X className="h-4 w-4" />
+                <X className="h-3.5 w-3.5" />
               ) : (
-                <Menu className="h-4 w-4" />
+                <Menu className="h-3.5 w-3.5" />
               )}
             </button>
           </div>

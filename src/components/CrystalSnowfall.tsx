@@ -605,7 +605,7 @@ export default function CrystalSnowfall({ mode }: CrystalSnowfallProps) {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-[60] h-full w-full"
+      className="pointer-events-none fixed inset-0 z-[110] h-full w-full"
     />
   );
 }

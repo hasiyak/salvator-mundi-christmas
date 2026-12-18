@@ -16,6 +16,8 @@ export interface EventDetail {
 export interface ContactPerson {
   role: string;
   name: string;
+  phone: string;
+  tel: string;
 }
 
 export const EVENT_INFO = {
@@ -51,8 +53,8 @@ export const CHIEF_GUEST = {
 };
 
 export const INVITATION_CONTACTS: ContactPerson[] = [
-  { role: "President", name: "Sasindu" },
-  { role: "Secretary", name: "Liyathma" },
+  { role: "President", name: "Sasindu", phone: "+94 75 498 6388", tel: "+94754986388" },
+  { role: "Secretary", name: "Liyathma", phone: "+94 74 363 4365", tel: "+94743634365" },
 ];
 
 export const EVENT_DETAILS: EventDetail[] = [
