@@ -22,30 +22,23 @@ interface HeaderNavProps {
 
 const NAV_ITEMS = [
   {
-    id: "countdown",
-    href: "#countdown",
-    numeral: "I",
-    label: "Countdown",
-    sub: "Mon 21 Dec · 6:30 PM",
-  },
-  {
     id: "invitation",
     href: "#invitation",
-    numeral: "II",
+    numeral: "I",
     label: "Invitation",
     sub: "Dharmaloka Hall · UOK",
   },
   {
     id: "programme",
     href: "#programme",
-    numeral: "III",
+    numeral: "II",
     label: "Order of Service",
     sub: "Sacred Readings & Carols",
   },
   {
     id: "candlelight",
     href: "#candlelight",
-    numeral: "IV",
+    numeral: "III",
     label: "Candlelight",
     sub: "Sanctuary Vigil & Prayers",
   },
