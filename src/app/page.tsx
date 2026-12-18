@@ -15,7 +15,6 @@ import ChristmasDecorations from "@/components/ChristmasDecorations";
 import CarolAudioPlayer from "@/components/CarolAudioPlayer";
 import CountdownSection from "@/components/CountdownSection";
 import InvitationScroll from "@/components/InvitationScroll";
-import ChiefGuestSection from "@/components/ChiefGuestSection";
 import OrderOfService from "@/components/OrderOfService";
 import CandlelightSanctuary from "@/components/CandlelightSanctuary";
 import FooterSnowSilhouette from "@/components/FooterSnowSilhouette";
@@ -107,8 +106,8 @@ export default function HomePage() {
 
       {/* 5. Main Sanctuary Content */}
       <main className="relative z-20">
-        {/* HERO SANCTUARY + IMMEDIATE TOP COUNTDOWN RIGHT WHERE THE SITE LOADS */}
-        <section className="relative flex flex-col items-center justify-center px-4 pt-6 pb-2 text-center sm:px-6 sm:pt-10 sm:pb-4">
+        {/* HERO SANCTUARY — TITLE + COMPACT 1-LINE COUNTDOWN RIGHT BELOW TITLE ON SCREEN 1 */}
+        <section className="relative flex min-h-[calc(100dvh-74px)] flex-col items-center justify-center px-4 pt-5 pb-6 text-center sm:px-6 sm:pt-7 sm:pb-8">
           <ChristmasDecorations />
 
           <div className="relative z-10 mx-auto flex w-full max-w-4xl flex-col items-center">
@@ -131,7 +130,7 @@ export default function HomePage() {
             {/* Majestic Shimmering "Salvator Mundi" Logo with Vivid Letter-by-Letter Glint */}
             <ShimmeringLogo revealKey={logoRevealKey} />
 
-            {/* Compact, Balanced Invitation Heading & Subtitle */}
+            {/* Hero Title + Immediate Single-Line Countdown Directly Below Title + CTAs */}
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={
@@ -140,15 +139,18 @@ export default function HomePage() {
                   : { opacity: 0, y: 12 }
               }
               transition={{ duration: 0.9, delay: 0.45 }}
-              className="mt-0.5 flex flex-col items-center"
+              className="mt-0.5 flex w-full flex-col items-center"
             >
               <h1 className="font-display text-xs sm:text-base md:text-lg font-medium uppercase tracking-[0.2em] sm:tracking-[0.24em] text-[#eef7fb] drop-shadow-[0_3px_14px_rgba(3,8,18,0.95)]">
                 {EVENT_INFO.heroHeading}
               </h1>
 
-              <p className="mt-2 max-w-xl px-1 font-body text-sm sm:text-base italic leading-relaxed text-[#dceaf6]/92 drop-shadow-[0_2px_10px_rgba(3,8,18,0.95)]">
+              <p className="mt-1.5 max-w-xl px-1 font-body text-sm sm:text-base italic leading-relaxed text-[#dceaf6]/92 drop-shadow-[0_2px_10px_rgba(3,8,18,0.95)]">
                 {EVENT_INFO.heroSubtitle}
               </p>
+
+              {/* Compact 4-in-a-Row Crystal Countdown Directly Underneath the Hero Title */}
+              <CountdownSection embedded />
 
               {/* Responsive Hero CTAs */}
               <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
@@ -179,37 +181,29 @@ export default function HomePage() {
                   className="inline-flex items-center gap-2 rounded-full border border-[#fce7b2]/45 bg-[#0a1d3d]/75 px-4 py-2 sm:px-5 sm:py-2.5 font-display text-[9.5px] sm:text-[11px] uppercase tracking-[0.15em] sm:tracking-[0.16em] text-[#fce7b2] backdrop-blur-md transition hover:border-[#fce7b2] hover:bg-[#14315e]"
                 >
                   <Music className="h-3.5 w-3.5 text-[#fce7b2]" />
-                  <span>Orchestra</span>
+                  <span>Choir &amp; Orchestra</span>
                 </Link>
               </div>
             </motion.div>
           </div>
-        </section>
 
-        {/* GATHERING COUNTDOWN RIGHT BENEATH THE HERO ON LOAD (Single-Line on Mobile + Completion Animation!) */}
-        <CountdownSection />
-
-        {/* Compact Scroll Cue Leading to the Formal Invitation */}
-        <div className="flex justify-center pb-4">
+          {/* Compact Scroll Cue Leading to the Formal Invitation */}
           <a
             href="#invitation"
             onClick={handleScrollToInvitation}
             aria-label="Scroll down to invitation details"
-            className="inline-flex flex-col items-center gap-0.5 font-display text-[9px] uppercase tracking-[0.26em] text-[#c6d7e6]/80 transition hover:text-[#eef7fb]"
+            className="mt-5 inline-flex flex-col items-center gap-0.5 font-display text-[9px] uppercase tracking-[0.26em] text-[#c6d7e6]/80 transition hover:text-[#eef7fb]"
           >
             <span>Open Invitation</span>
             <ChevronDown className="h-3.5 w-3.5 animate-bounce text-[#dceaf6]" />
           </a>
-        </div>
+        </section>
 
-        {/* LUXURY PER-DEVICE FORMAL INVITATION CARD */}
+        {/* LUXURY PER-DEVICE FORMAL INVITATION CARD (Includes Chief Guest & Contacts Inside!) */}
         <InvitationScroll
           onOpenRsvp={() => setRsvpOpen(true)}
           rsvpGuestName={savedRsvp?.name}
         />
-
-        {/* CHIEF GUEST OF HONOUR — REV. DR. W. P. ROSHAN FERNANDO */}
-        <ChiefGuestSection />
 
         {/* ORDER OF SERVICE LITURGY */}
         <OrderOfService />

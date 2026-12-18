@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import {
   ArrowLeft,
   Award,
+  Mic2,
   Music,
   Snowflake,
   Sparkles,
@@ -13,6 +14,7 @@ import {
 } from "lucide-react";
 import { CHIEF_GUEST, INVITATION_CONTACTS } from "@/data/eventData";
 import {
+  CHOIR_DIVISIONS,
   ORCHESTRA_INFO,
   ORCHESTRA_REPERTOIRE,
   ORCHESTRA_SECTIONS,
@@ -45,10 +47,10 @@ export default function OrchestraPage() {
       <JerusalemBackdrop />
       <CrystalSnowfall mode={snowMode} />
 
-      {/* Sticky Frosted Header Bar for Orchestra Page */}
+      {/* Sticky Frosted Header Bar for Choir & Orchestra Page */}
       <header className="sticky top-0 z-50 border-b border-[#c6d7e6]/12 bg-[#040a17]/84 shadow-[0_8px_32px_rgba(2,6,16,0.45)] backdrop-blur-xl">
         <nav
-          aria-label="Orchestra Page Navigation"
+          aria-label="Choir and Orchestra Page Navigation"
           className="mx-auto flex min-h-[64px] sm:min-h-[72px] max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-8"
         >
           <Link
@@ -89,7 +91,7 @@ export default function OrchestraPage() {
 
       <main className="relative z-20">
         {/* Hero Header */}
-        <section className="mx-auto max-w-5xl px-4 pt-12 pb-10 sm:px-6 sm:pt-16 sm:pb-14 text-center">
+        <section className="mx-auto max-w-5xl px-4 pt-11 pb-8 sm:px-6 sm:pt-15 sm:pb-12 text-center">
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
@@ -116,24 +118,92 @@ export default function OrchestraPage() {
               {ORCHESTRA_INFO.subtitle}
             </p>
 
-            <p className="mt-4 rounded-full border border-[#fce7b2]/30 bg-[#07152c]/70 px-4 py-1.5 font-display text-[9px] sm:text-[10.5px] uppercase tracking-[0.2em] text-[#fce7b2]/95 backdrop-blur-md">
+            <p className="mt-4 rounded-full border border-[#fce7b2]/30 bg-[#07152c]/70 px-4 py-1.5 font-display text-[9px] sm:text-[10.5px] uppercase tracking-[0.18em] text-[#fce7b2]/95 backdrop-blur-md">
               {ORCHESTRA_INFO.venueLine}
             </p>
           </motion.div>
         </section>
 
-        {/* Ensemble Sections Grid */}
-        <section className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-10">
+        {/* SECTION 1 (FIRST): THE CHOIR — SOPRANO, ALTO, TENOR, BASS */}
+        <section id="choir" className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-10">
           <div className="mb-8 text-center">
-            <p className="font-display text-[10px] sm:text-[11px] uppercase tracking-[0.3em] text-[#fce7b2]/85">
-              Ensemble Composition
+            <p className="inline-flex items-center gap-2 font-display text-[10px] sm:text-[11px] uppercase tracking-[0.3em] text-[#fce7b2]/90">
+              <Mic2 className="h-3.5 w-3.5" />
+              <span>Four-Part Sacred Polyphony</span>
             </p>
-            <h2 className="mt-1.5 font-display text-xl sm:text-3xl font-medium uppercase tracking-[0.12em] text-white">
-              Orchestra &amp; Choral Divisions
+            <h2 className="mt-1.5 font-display text-2xl sm:text-3xl md:text-4xl font-medium uppercase tracking-[0.12em] text-white drop-shadow-[0_3px_14px_rgba(2,6,16,0.9)]">
+              The Choir
             </h2>
+            <SilverDivider className="my-4" />
           </div>
 
-          <div className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 sm:gap-5">
+            {CHOIR_DIVISIONS.map((div, idx) => (
+              <motion.article
+                key={div.id}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.12 }}
+                transition={{ delay: idx * 0.07, duration: 0.65 }}
+                className="relative flex flex-col overflow-hidden rounded-2xl border border-[#fce7b2]/28 bg-gradient-to-b from-[#0f264c]/90 via-[#081733]/92 to-[#040c1c]/96 p-5 sm:p-6 shadow-[0_20px_50px_rgba(2,6,16,0.86),inset_0_1px_0_rgba(255,248,224,0.14)] backdrop-blur-xl transition hover:border-[#fce7b2]/55"
+              >
+                {/* Top Voice-Part Header */}
+                <div className="flex items-center justify-between gap-2">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full border border-[#fce7b2]/60 bg-[#142f5c]/85 font-display text-xs text-[#fce7b2]">
+                    {div.numeral}
+                  </span>
+                  <span className="rounded-full border border-[#c6d7e6]/25 bg-[#061328]/80 px-2.5 py-0.5 font-display text-[9px] uppercase tracking-[0.16em] text-[#dceaf6]">
+                    {div.members.length} Voices
+                  </span>
+                </div>
+
+                <h3 className="mt-4 font-display text-xl sm:text-2xl font-medium uppercase tracking-[0.14em] text-silver-gradient">
+                  {div.voicePart}
+                </h3>
+                <p className="mt-0.5 font-body text-xs sm:text-sm italic text-[#b9cde0]">
+                  {div.subtitle}
+                </p>
+
+                <div className="my-4 h-px bg-gradient-to-r from-[#fce7b2]/35 via-[#c6d7e6]/25 to-transparent" />
+
+                {/* Clean Member Roster */}
+                <ul className="space-y-2">
+                  {div.members.map((member, mIdx) => (
+                    <li
+                      key={`${div.id}-${mIdx}-${member}`}
+                      className="flex items-center gap-2.5 rounded-lg border border-[#c6d7e6]/10 bg-[#061226]/55 px-3 py-1.5 transition hover:border-[#fce7b2]/30 hover:bg-[#0d2244]/70"
+                    >
+                      <span className="font-display text-[9.5px] tabular-nums text-[#fce7b2]/75 w-4">
+                        {String(mIdx + 1).padStart(2, "0")}
+                      </span>
+                      <span className="font-body text-[15px] sm:text-base font-medium tracking-[0.02em] text-[#eef7fb]">
+                        {member}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </motion.article>
+            ))}
+          </div>
+        </section>
+
+        {/* SECTION 2 (SEPARATELY BELOW CHOIR): THE ORCHESTRA */}
+        <section id="orchestra" className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
+          <div className="mb-8 text-center">
+            <p className="inline-flex items-center gap-2 font-display text-[10px] sm:text-[11px] uppercase tracking-[0.3em] text-[#fce7b2]/90">
+              <Music className="h-3.5 w-3.5" />
+              <span>Instrumental Accompaniment</span>
+            </p>
+            <h2 className="mt-1.5 font-display text-2xl sm:text-3xl md:text-4xl font-medium uppercase tracking-[0.12em] text-white drop-shadow-[0_3px_14px_rgba(2,6,16,0.9)]">
+              The Orchestra
+            </h2>
+            <SilverDivider className="my-4" />
+            <p className="mx-auto max-w-xl font-body text-sm sm:text-base italic text-[#c6d7e6]/90">
+              Live chamber &amp; ceremonial musicians accompanying the Salvator Mundi Carol Service.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2">
             {ORCHESTRA_SECTIONS.map((sec, idx) => (
               <motion.article
                 key={sec.id}
@@ -160,6 +230,20 @@ export default function OrchestraPage() {
                   <p className="mt-2 font-body text-sm sm:text-base leading-relaxed text-[#c6d7e6]/90">
                     {sec.description}
                   </p>
+
+                  {/* Orchestra Musicians List (Renders automatically as soon as player names are added) */}
+                  {sec.members.length > 0 && (
+                    <div className="mt-4 flex flex-wrap gap-2">
+                      {sec.members.map((player) => (
+                        <span
+                          key={player}
+                          className="rounded-lg border border-[#fce7b2]/30 bg-[#0b1f3f]/75 px-3 py-1 font-body text-sm font-medium text-[#fff8e3]"
+                        >
+                          {player}
+                        </span>
+                      ))}
+                    </div>
+                  )}
                 </div>
 
                 {/* Instrumentation Chips */}
@@ -178,8 +262,8 @@ export default function OrchestraPage() {
           </div>
         </section>
 
-        {/* Featured Musical Repertoire */}
-        <section className="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-14">
+        {/* SECTION 3: FEATURED MUSICAL REPERTOIRE */}
+        <section className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
           <div className="mb-8 text-center">
             <p className="font-display text-[10px] sm:text-[11px] uppercase tracking-[0.3em] text-[#fce7b2]/85">
               Musical Programme

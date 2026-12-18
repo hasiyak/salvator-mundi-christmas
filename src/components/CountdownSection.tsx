@@ -169,12 +169,16 @@ function CelebrationCanvas() {
 }
 
 /**
- * Crystal Ice Cube Countdown — Positioned Right Beneath the Hero on Load:
+ * Crystal Ice Cube Countdown — Embedded Directly Beneath the Hero Title on Load:
  * - Single-row 4-column layout on ALL devices including narrow mobile phones!
  * - Automatically bursts into a golden-silver starlight celebration animation when
  *   the countdown completes (Monday, 21 December 2026 at 6:30 PM).
  */
-export default function CountdownSection() {
+export default function CountdownSection({
+  embedded = false,
+}: {
+  embedded?: boolean;
+}) {
   const targetMs = new Date(EVENT_INFO.isoDateTime).getTime();
   const [timeLeft, setTimeLeft] = useState<TimeLeft>({
     days: "--",
@@ -210,25 +214,32 @@ export default function CountdownSection() {
   ];
 
   return (
-    <section
+    <div
       id="countdown"
-      className="scroll-mt-20 relative mx-auto max-w-5xl px-3 pt-4 pb-12 sm:px-6 sm:pt-6 sm:pb-16 text-center"
+      className={
+        embedded
+          ? "scroll-mt-24 relative mx-auto mt-4 sm:mt-5 w-full max-w-2xl px-1 text-center"
+          : "scroll-mt-20 relative mx-auto max-w-5xl px-3 pt-4 pb-12 sm:px-6 sm:pt-6 sm:pb-16 text-center"
+      }
     >
       <motion.div
-        initial={{ opacity: 0, y: 18 }}
+        initial={{ opacity: 0, y: 14 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.15 }}
-        transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
         className="relative z-10"
       >
-        <p className="font-display text-[10px] sm:text-[11px] uppercase tracking-[0.3em] sm:tracking-[0.34em] text-[#fce7b2]/90 drop-shadow-[0_2px_10px_rgba(3,8,18,0.95)]">
-          {isCelebrating ? "The Bells Are Ringing" : "Countdown to the Carol Service"}
-        </p>
-        <h2 className="mt-1.5 font-display text-xl sm:text-3xl md:text-[2.1rem] font-medium tracking-[0.12em] uppercase text-white drop-shadow-[0_4px_18px_rgba(3,8,18,0.95)]">
-          {isCelebrating ? "The Sacred Evening Has Begun" : "Until the Sanctuary Bells Ring"}
-        </h2>
-
-        <SilverDivider className="my-3.5 sm:my-4" />
+        {!embedded && (
+          <>
+            <p className="font-display text-[10px] sm:text-[11px] uppercase tracking-[0.3em] sm:tracking-[0.34em] text-[#fce7b2]/90 drop-shadow-[0_2px_10px_rgba(3,8,18,0.95)]">
+              {isCelebrating ? "The Bells Are Ringing" : "Countdown to the Carol Service"}
+            </p>
+            <h2 className="mt-1.5 font-display text-xl sm:text-3xl md:text-[2.1rem] font-medium tracking-[0.12em] uppercase text-white drop-shadow-[0_4px_18px_rgba(3,8,18,0.95)]">
+              {isCelebrating ? "The Sacred Evening Has Begun" : "Until the Sanctuary Bells Ring"}
+            </h2>
+            <SilverDivider className="my-3.5 sm:my-4" />
+          </>
+        )}
 
         <AnimatePresence mode="wait">
           {isCelebrating ? (
@@ -239,7 +250,11 @@ export default function CountdownSection() {
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.96 }}
               transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-              className="relative mx-auto mt-5 max-w-3xl overflow-hidden rounded-3xl border border-[#fce7b2]/55 bg-gradient-to-b from-[#132d59]/90 via-[#081936]/92 to-[#040d1e]/95 px-5 py-9 sm:px-10 sm:py-12 shadow-[0_24px_70px_rgba(2,6,16,0.9),0_0_55px_rgba(252,231,178,0.2)] backdrop-blur-xl"
+              className={`relative mx-auto overflow-hidden rounded-3xl border border-[#fce7b2]/55 bg-gradient-to-b from-[#132d59]/90 via-[#081936]/92 to-[#040d1e]/95 shadow-[0_24px_70px_rgba(2,6,16,0.9),0_0_55px_rgba(252,231,178,0.2)] backdrop-blur-xl ${
+                embedded
+                  ? "mt-1 max-w-2xl px-4 py-6 sm:px-8 sm:py-7"
+                  : "mt-5 max-w-3xl px-5 py-9 sm:px-10 sm:py-12"
+              }`}
             >
               {/* Live Golden-Silver Fireworks & Bethlehem Starburst Canvas */}
               <CelebrationCanvas />
@@ -262,33 +277,33 @@ export default function CountdownSection() {
                 <motion.div
                   animate={{ rotate: [0, 8, -8, 0], scale: [1, 1.12, 1] }}
                   transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
-                  className="mb-3 flex h-14 w-14 sm:h-16 sm:w-16 items-center justify-center rounded-full border border-[#fce7b2]/75 bg-[#122d58]/80 shadow-[0_0_32px_rgba(252,231,178,0.55)]"
+                  className="mb-2.5 flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-full border border-[#fce7b2]/75 bg-[#122d58]/80 shadow-[0_0_32px_rgba(252,231,178,0.55)]"
                 >
                   <svg
                     viewBox="0 0 40 40"
-                    className="h-9 w-9 sm:h-10 sm:w-10 text-[#fff8e3] drop-shadow-[0_0_12px_rgba(255,248,224,0.95)]"
+                    className="h-7 w-7 sm:h-9 sm:w-9 text-[#fff8e3] drop-shadow-[0_0_12px_rgba(255,248,224,0.95)]"
                     fill="currentColor"
                   >
                     <path d="M20 1 L22.5 17.5 L39 20 L22.5 22.5 L20 39 L17.5 22.5 L1 20 L17.5 17.5 Z" />
                   </svg>
                 </motion.div>
 
-                <p className="inline-flex items-center gap-2 rounded-full border border-[#fce7b2]/45 bg-[#061328]/75 px-4 py-1 font-display text-[10px] uppercase tracking-[0.26em] text-[#fce7b2]">
+                <p className="inline-flex items-center gap-2 rounded-full border border-[#fce7b2]/45 bg-[#061328]/75 px-3.5 py-1 font-display text-[9px] sm:text-[10px] uppercase tracking-[0.24em] text-[#fce7b2]">
                   <Sparkles className="h-3 w-3" />
                   <span>Live Now · Salvator Mundi 2026</span>
                   <Sparkles className="h-3 w-3" />
                 </p>
 
-                <p className="mt-3 font-script text-4xl sm:text-6xl text-silver-gradient drop-shadow-[0_4px_18px_rgba(2,8,20,0.95)]">
+                <p className="mt-2 font-script text-3xl sm:text-5xl text-silver-gradient drop-shadow-[0_4px_18px_rgba(2,8,20,0.95)]">
                   Merry Christmas!
                 </p>
 
-                <p className="mt-2 max-w-xl font-body text-base sm:text-xl italic leading-relaxed text-[#eef7fb]">
+                <p className="mt-1.5 max-w-lg font-body text-sm sm:text-lg italic leading-relaxed text-[#eef7fb]">
                   The doors of{" "}
                   <span className="not-italic font-medium text-[#fce7b2]">
                     {EVENT_INFO.venueFull}
                   </span>{" "}
-                  are open in celebration. Join us in sacred carols and candlelight!
+                  are open in celebration. Welcome to the Carol Service!
                 </p>
               </div>
             </motion.div>
@@ -299,16 +314,26 @@ export default function CountdownSection() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="mx-auto mt-6 sm:mt-8 grid max-w-4xl grid-cols-4 gap-2 min-[400px]:gap-3 sm:gap-6 md:gap-7"
+              className={
+                embedded
+                  ? "mx-auto grid max-w-[330px] sm:max-w-[500px] grid-cols-4 gap-2 sm:gap-4"
+                  : "mx-auto mt-6 sm:mt-8 grid max-w-4xl grid-cols-4 gap-2 min-[400px]:gap-3 sm:gap-6 md:gap-7"
+              }
             >
               {units.map((u) => (
                 <div key={u.label} className="flex flex-col items-center">
                   {/* Responsive Crystal Ice Cube Stage (Fits 4-across cleanly down to 320px phones!) */}
-                  <div className="relative aspect-square w-full max-w-[78px] min-[380px]:max-w-[86px] min-[440px]:max-w-[98px] sm:max-w-[162px] md:max-w-[184px] select-none">
+                  <div
+                    className={`relative aspect-square w-full select-none ${
+                      embedded
+                        ? "max-w-[72px] min-[400px]:max-w-[78px] sm:max-w-[106px] md:max-w-[114px]"
+                        : "max-w-[78px] min-[380px]:max-w-[86px] min-[440px]:max-w-[98px] sm:max-w-[162px] md:max-w-[184px]"
+                    }`}
+                  >
                     {/* Soft Cool Icy-Blue Refraction Aura Behind Cube */}
                     <div
                       aria-hidden="true"
-                      className="pointer-events-none absolute inset-1.5 sm:inset-3 rounded-xl sm:rounded-2xl"
+                      className="pointer-events-none absolute inset-1.5 sm:inset-2.5 rounded-xl sm:rounded-2xl"
                       style={{
                         background:
                           "radial-gradient(circle at 50% 45%, rgba(168, 214, 250, 0.22) 0%, rgba(28, 66, 118, 0.28) 55%, transparent 82%)",
@@ -330,14 +355,18 @@ export default function CountdownSection() {
                       <AnimatePresence mode="popLayout" initial={false}>
                         <motion.span
                           key={u.value}
-                          initial={{ y: -12, opacity: 0, scale: 0.92 }}
+                          initial={{ y: -10, opacity: 0, scale: 0.92 }}
                           animate={{ y: 0, opacity: 1, scale: 1 }}
-                          exit={{ y: 12, opacity: 0, scale: 0.92 }}
+                          exit={{ y: 10, opacity: 0, scale: 0.92 }}
                           transition={{
                             duration: 0.34,
                             ease: [0.22, 1, 0.36, 1],
                           }}
-                          className="font-display text-[1.45rem] min-[380px]:text-[1.75rem] min-[440px]:text-[2rem] sm:text-5xl md:text-[3.75rem] font-medium tracking-[0.03em] text-silver-gradient tabular-nums drop-shadow-[0_3px_12px_rgba(2,8,20,0.95)]"
+                          className={`font-display font-medium tracking-[0.03em] text-silver-gradient tabular-nums drop-shadow-[0_3px_12px_rgba(2,8,20,0.95)] ${
+                            embedded
+                              ? "text-[1.35rem] min-[400px]:text-[1.55rem] sm:text-[2.25rem] md:text-[2.5rem]"
+                              : "text-[1.45rem] min-[380px]:text-[1.75rem] min-[440px]:text-[2rem] sm:text-5xl md:text-[3.75rem]"
+                          }`}
                         >
                           {u.value}
                         </motion.span>
@@ -357,7 +386,7 @@ export default function CountdownSection() {
                     {/* Soft Icy Surface Glow Beneath Cube */}
                     <div
                       aria-hidden="true"
-                      className="pointer-events-none absolute -bottom-1.5 sm:-bottom-2 left-1/2 h-2 sm:h-3 w-3/4 -translate-x-1/2 rounded-full opacity-55"
+                      className="pointer-events-none absolute -bottom-1 left-1/2 h-2 w-3/4 -translate-x-1/2 rounded-full opacity-55"
                       style={{
                         background:
                           "radial-gradient(ellipse at center, rgba(188, 226, 255, 0.55) 0%, transparent 74%)",
@@ -367,7 +396,13 @@ export default function CountdownSection() {
                   </div>
 
                   {/* Crisp Label Below Ice Cube */}
-                  <span className="mt-2 sm:mt-3.5 font-display text-[8.5px] min-[400px]:text-[9.5px] sm:text-xs md:text-sm font-medium uppercase tracking-[0.14em] sm:tracking-[0.26em] text-[#eef7fb] drop-shadow-[0_2px_10px_rgba(2,6,16,0.95)]">
+                  <span
+                    className={`font-display font-medium uppercase text-[#eef7fb] drop-shadow-[0_2px_10px_rgba(2,6,16,0.95)] ${
+                      embedded
+                        ? "mt-1.5 text-[8px] sm:text-[10px] tracking-[0.16em] sm:tracking-[0.22em]"
+                        : "mt-2 sm:mt-3.5 text-[8.5px] min-[400px]:text-[9.5px] sm:text-xs md:text-sm tracking-[0.14em] sm:tracking-[0.26em]"
+                    }`}
+                  >
                     <span className="sm:hidden">{u.shortLabel}</span>
                     <span className="hidden sm:inline">{u.label}</span>
                   </span>
@@ -377,13 +412,19 @@ export default function CountdownSection() {
           )}
         </AnimatePresence>
 
-        <p className="mt-6 sm:mt-8 font-display text-[9.5px] sm:text-[11px] uppercase leading-relaxed tracking-[0.2em] sm:tracking-[0.28em] text-[#fce7b2]/90 drop-shadow-[0_2px_10px_rgba(3,8,18,0.95)]">
+        <p
+          className={`font-display uppercase leading-relaxed text-[#fce7b2]/90 drop-shadow-[0_2px_10px_rgba(3,8,18,0.95)] ${
+            embedded
+              ? "mt-3 text-[8.5px] sm:text-[10px] tracking-[0.18em] sm:tracking-[0.24em]"
+              : "mt-6 sm:mt-8 text-[9.5px] sm:text-[11px] tracking-[0.2em] sm:tracking-[0.28em]"
+          }`}
+        >
           Monday &middot; 21 December 2026 &middot; 6:30 PM &middot;{" "}
           <span className="block sm:inline mt-0.5 sm:mt-0">
             Dharmaloka Hall, University of Kelaniya
           </span>
         </p>
       </motion.div>
-    </section>
+    </div>
   );
 }
