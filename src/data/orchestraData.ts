@@ -76,10 +76,16 @@ export const CHOIR_DIVISIONS: ChoirDivision[] = [
 
 /**
  * Orchestra Musicians — Person Name + Instrument
- * Add real musician entries here, e.g.:
- *   { name: "Kasun Perera", instrument: "Violin" }
  */
-export const ORCHESTRA_MUSICIANS: OrchestraMusician[] = [];
+export const ORCHESTRA_MUSICIANS: OrchestraMusician[] = [
+  { name: "Kevan", instrument: "Keyboard" },
+  { name: "Sheveen", instrument: "Keyboard" },
+  { name: "Bro. Shyan", instrument: "Rhythm Guitar" },
+  { name: "Vibhu", instrument: "Rhythm Guitar" },
+  { name: "Enosh", instrument: "Rhythm Guitar" },
+  { name: "Hiran", instrument: "Bass Guitar" },
+  { name: "Chanul", instrument: "Drums" },
+];
 
 /**
  * Featured instruments displayed cleanly until individual player names are provided.

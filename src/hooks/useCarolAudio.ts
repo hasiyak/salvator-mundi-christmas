@@ -40,6 +40,7 @@ export function useCarolAudio() {
   const activeOscsRef = useRef<Set<OscillatorNode>>(new Set());
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const playingRef = useRef(false);
+  const userPausedRef = useRef(false);
   const trackIndexRef = useRef(0);
   const noteIndexRef = useRef(0);
 
@@ -142,7 +143,10 @@ export function useCarolAudio() {
     }
 
     if (audioCtxRef.current.state === "suspended") {
-      await audioCtxRef.current.resume();
+      await Promise.race([
+        audioCtxRef.current.resume().catch(() => {}),
+        new Promise((resolve) => setTimeout(resolve, 120)),
+      ]);
     }
     return audioCtxRef.current;
   }, [volume]);
@@ -402,14 +406,17 @@ export function useCarolAudio() {
 
   const start = useCallback(async () => {
     const ctx = await ensureAudioGraph();
-    if (!ctx) return;
-    if (playingRef.current) return;
+    if (!ctx || ctx.state !== "running") return false;
+    if (playingRef.current) return true;
+    userPausedRef.current = false;
     playingRef.current = true;
     setIsPlaying(true);
     scheduleNext();
+    return true;
   }, [ensureAudioGraph, scheduleNext]);
 
   const stop = useCallback(() => {
+    userPausedRef.current = true;
     playingRef.current = false;
     setIsPlaying(false);
     if (timerRef.current) {
@@ -423,6 +430,7 @@ export function useCarolAudio() {
     if (playingRef.current) {
       stop();
     } else {
+      userPausedRef.current = false;
       await start();
     }
   }, [start, stop]);
@@ -431,6 +439,7 @@ export function useCarolAudio() {
     const ctx = await ensureAudioGraph();
     if (!ctx) return;
 
+    userPausedRef.current = false;
     if (timerRef.current) {
       clearTimeout(timerRef.current);
       timerRef.current = null;
@@ -488,6 +497,47 @@ export function useCarolAudio() {
       );
     }
   }, [volume]);
+
+  // Auto-play carol music on entry (or unlock immediately on the first user tap/click/key if browser policy suspends audio)
+  useEffect(() => {
+    let cancelled = false;
+
+    const cleanupUnlockers = () => {
+      window.removeEventListener("pointerdown", handleUnlock, true);
+      window.removeEventListener("touchstart", handleUnlock, true);
+      window.removeEventListener("keydown", handleUnlock, true);
+    };
+
+    const handleUnlock = (e: Event) => {
+      if (cancelled || playingRef.current || userPausedRef.current) {
+        cleanupUnlockers();
+        return;
+      }
+      // Let direct clicks on the audio player dock handle play/pause cleanly without double-toggling
+      const target = e.target as HTMLElement | null;
+      if (target?.closest?.('[aria-label="Christmas Carol Audio Player"]')) {
+        cleanupUnlockers();
+        return;
+      }
+      start().then((started) => {
+        if (started) cleanupUnlockers();
+      });
+    };
+
+    // Attempt immediate autoplay first (works when browser permits autoplay)
+    start().then((started) => {
+      if (!cancelled && !started && !userPausedRef.current) {
+        window.addEventListener("pointerdown", handleUnlock, true);
+        window.addEventListener("touchstart", handleUnlock, true);
+        window.addEventListener("keydown", handleUnlock, true);
+      }
+    });
+
+    return () => {
+      cancelled = true;
+      cleanupUnlockers();
+    };
+  }, [start]);
 
   // Cleanup on unmount
   useEffect(() => {

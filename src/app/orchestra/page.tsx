@@ -80,7 +80,7 @@ export default function OrchestraPage() {
 
           <Link
             href="/"
-            className="hidden sm:inline-block font-morris-roman-alt nav-brand-silver text-[1.85rem] leading-none tracking-[0.04em]"
+            className="hidden sm:inline-block shrink-0 whitespace-nowrap font-morris-roman-alt nav-brand-silver text-[1.45rem] md:text-[1.8rem] leading-none tracking-[0.04em]"
           >
             Salvator Mundi
           </Link>
@@ -306,8 +306,8 @@ export default function OrchestraPage() {
           </div>
 
           {ORCHESTRA_MUSICIANS.length > 0 ? (
-            /* Concert-Programme Musician Grid: Person Name + Instrument */
-            <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3 sm:gap-4">
+            /* Balanced Centered Concert-Programme Musician Cards: Person Name + Instrument */
+            <div className="flex flex-wrap items-stretch justify-center gap-3.5 sm:gap-4">
               {ORCHESTRA_MUSICIANS.map((musician, idx) => (
                 <motion.article
                   key={`${musician.name}-${musician.instrument}-${idx}`}
@@ -315,13 +315,13 @@ export default function OrchestraPage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.15 }}
                   transition={{ delay: idx * 0.04, duration: 0.45 }}
-                  className="relative flex items-center justify-between gap-3 overflow-hidden rounded-2xl border border-[#fce7b2]/25 bg-gradient-to-r from-[#0e2449]/88 via-[#081733]/92 to-[#040c1d]/95 px-5 py-4 shadow-[0_14px_34px_rgba(2,6,16,0.82)] backdrop-blur-xl transition hover:border-[#fce7b2]/55"
+                  className="relative flex w-full sm:w-[calc(50%-0.5rem)] lg:w-[calc(33.333%-0.7rem)] items-center justify-between gap-3 overflow-hidden rounded-2xl border border-[#fce7b2]/28 bg-gradient-to-r from-[#0e2449]/88 via-[#081733]/92 to-[#040c1d]/95 px-5 py-4 shadow-[0_14px_34px_rgba(2,6,16,0.82)] backdrop-blur-xl transition hover:border-[#fce7b2]/60"
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#fce7b2]/50 bg-[#122a52]/85 font-display text-[10px] tabular-nums text-[#fce7b2]">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#fce7b2]/55 bg-[#122a52]/85 font-display text-[10px] tabular-nums text-[#fce7b2]">
                       {String(idx + 1).padStart(2, "0")}
                     </span>
-                    <div className="min-w-0">
+                    <div className="min-w-0 text-left">
                       <h3 className="truncate font-display text-sm sm:text-base font-medium tracking-[0.06em] text-[#eef7fb]">
                         {musician.name}
                       </h3>
