@@ -38,7 +38,7 @@ export const CHOIR_DIVISIONS: ChoirDivision[] = [
       "Yasuri",
       "Imasha",
       "Pawani",
-      "Shakya",
+      "Amanda",
       "Pramila",
       "Nethuni",
       "Imash",
