@@ -25,9 +25,9 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/images/invitation-desktop-lit-v3.jpg",
-        width: 1024,
-        height: 860,
+        url: "/images/invitation-bethlehem-lit.jpg",
+        width: 1058,
+        height: 1500,
         alt: "Salvator Mundi — Annual Christmas Carol Service Invitation",
       },
     ],
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     title: "Salvator Mundi — Annual Christmas Carol Service",
     description:
       "You are cordially invited to an evening of sacred carols, candlelight, and royal Jerusalem stillness.",
-    images: ["/images/invitation-desktop-lit-v3.jpg"],
+    images: ["/images/invitation-bethlehem-lit.jpg"],
   },
   appleWebApp: {
     capable: true,
