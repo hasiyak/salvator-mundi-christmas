@@ -88,7 +88,7 @@ export default function InvitationScroll({
         onMouseEnter={() => setIsCardHovered(true)}
         onMouseLeave={() => setIsCardHovered(false)}
         onTouchStart={() => setIsCardHovered((v) => !v)}
-        className={`relative mx-auto w-full max-w-[440px] min-h-[640px] aspect-[818/1496] sm:min-h-0 sm:max-w-[650px] lg:max-w-[740px] sm:aspect-[1058/1500] overflow-hidden rounded-2xl border bg-[#061124] transition-all duration-700 ${
+        className={`relative mx-auto w-full max-w-[440px] min-h-[640px] aspect-[818/1496] sm:min-h-0 sm:max-w-[640px] lg:max-w-[700px] sm:aspect-[1058/1500] overflow-hidden rounded-2xl border bg-[#061124] transition-all duration-700 ${
           isCardHovered
             ? "border-[#dceaf6]/50 shadow-[0_34px_95px_rgba(2,6,16,0.96),0_0_42px_rgba(252,214,132,0.16)]"
             : "border-[#c6d7e6]/25 shadow-[0_30px_86px_rgba(2,6,16,0.92)]"
@@ -164,8 +164,8 @@ export default function InvitationScroll({
           />
         </div>
 
-        {/* Formal Invitation Content Framed Cleanly in the Upper Starry Sky (100% Clear of Village & Wise Men!) */}
-        <div className="relative z-10 flex h-full flex-col items-center justify-between px-7 pt-[9.5%] pb-[24%] text-center sm:px-14 sm:pt-[9%] sm:pb-[26%] lg:px-16 lg:pt-[9%] lg:pb-[26.5%]">
+        {/* Formal Invitation Content Framed Cleanly in the Upper Starry Sky (Tight Balanced Spacing on PC + Clear of Village & Wise Men!) */}
+        <div className="relative z-10 flex h-full flex-col items-center justify-between px-7 pt-[9.5%] pb-[24%] text-center sm:justify-center sm:gap-5 sm:px-14 sm:pt-[8.5%] sm:pb-[29.5%] lg:gap-5.5 lg:px-16 lg:pt-[8.5%] lg:pb-[30%]">
           {/* Upper Header: Two-Line Eyebrow + Hero-Style Brushed Silver "Salvator Mundi" Logo + Invite Line */}
           <header className="flex w-full max-w-[540px] flex-col items-center">
             <p className="font-display text-[8px] min-[400px]:text-[9px] sm:text-[10px] font-medium uppercase leading-[1.55] tracking-[0.22em] sm:tracking-[0.32em] text-[#dceaf6]/92 drop-shadow-[0_2px_8px_rgba(2,8,20,0.95)]">
@@ -174,7 +174,7 @@ export default function InvitationScroll({
             </p>
 
             {/* Hero-Style Brushed Silver Calligraphic "Salvator Mundi" Logo */}
-            <h2 className="mt-1 sm:mt-2 w-[132px] min-[400px]:w-[152px] sm:w-[210px] lg:w-[235px]">
+            <h2 className="mt-1 sm:mt-1.5 w-[132px] min-[400px]:w-[152px] sm:w-[196px] lg:w-[212px]">
               <span className="sr-only">Salvator Mundi</span>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
